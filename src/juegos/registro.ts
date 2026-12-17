@@ -10,6 +10,8 @@ export const JUEGOS: Record<string, Juego> = {
   michi: lazy(() => import('./Michi')),
   trivia: lazy(() => import('./Trivia')),
   engano: lazy(() => import('./Engano')),
+  esquiva: lazy(() => import('./Esquiva')),
+  makis: lazy(() => import('./Makis')),
   shooter: lazy(() => import('./Shooter')),
 };
 
@@ -18,6 +20,8 @@ export const NOMBRES_JUEGO: Record<string, string> = {
   michi: 'La michi y los perros',
   trivia: 'Trivia Marvel',
   engano: 'Detecta el engaño',
+  esquiva: 'Ni una Mike\'s',
+  makis: 'El pedido de makis',
   shooter: 'Puntería de agente',
 };
 
@@ -27,5 +31,7 @@ export const CARTUCHOS: Record<string, { icono: string; color: string }> = {
   michi: { icono: 'gata', color: 'var(--rosa)' },
   trivia: { icono: 'estrella', color: 'var(--fresa)' },
   engano: { icono: 'lata', color: 'var(--girasol-oscuro)' },
+  esquiva: { icono: 'lata', color: 'var(--girasol-oscuro)' },
+  makis: { icono: 'makis', color: 'var(--fresa)' },
   shooter: { icono: 'blanco', color: 'var(--azul-noche)' },
 };

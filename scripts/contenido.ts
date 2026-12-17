@@ -36,6 +36,8 @@ const COMUNES = ['dificultad'];
 export const CAMPOS: Record<string, Campos> = {
   penales: { obligatorios: ['enunciado'], opcionales: ['tiros'], habilidad: true },
   michi: { obligatorios: ['enunciado', 'duracion_seg'], opcionales: [], habilidad: true },
+  esquiva: { obligatorios: ['enunciado', 'duracion_seg'], opcionales: ['tragos'], habilidad: true },
+  makis: { obligatorios: ['enunciado', 'duracion_seg'], opcionales: ['secuencias', 'frases'], habilidad: true },
   trivia: { obligatorios: ['enunciado'], opcionales: ['preguntas', 'segundos', 'fallos_max'], habilidad: false },
   engano: { obligatorios: ['enunciado'], opcionales: ['meta', 'latas', 'segundos'], habilidad: false },
   shooter: { obligatorios: ['enunciado', 'duracion_seg'], opcionales: ['precision_min'], habilidad: true },

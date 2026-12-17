@@ -9,8 +9,8 @@ el caballero oscuro tiene que hacer un sacrificio:
 | 21 dic | Penales contra el arquero oscuro: 5 de 5 | Un solo favor |
 | 22 dic | La michi no se queda en la esquina: 70 s esquivando perros | Una sola cosa de la bodega |
 | 23 dic | Trivia Marvel: 10 preguntas, 12 s, un error | Una entrada al cine |
-| 24 dic | ¿Te están engañando?: frases y trilero; cada error, una lata de Mike's | Una sola confesión |
-| 25 dic | Puntería de agente: 45 s, 45 puntos, 75 % de precisión | Un pedido de makis |
+| 24 dic | Ni una Mike's: esquiva las latas que lanza el caballero (45 s, 3 tragos) | Una sola confesión |
+| 25 dic | El pedido de makis: repite de memoria la secuencia (9 rondas, 3 vidas) | Un pedido de makis |
 
 - Entrada: el caballero pregunta «Ni recta ni constante. ¿Qué somos?» (respuesta en el secreto `FRASE_ENTRADA`).
 - Pistas: solo después de 5 derrotas, y luego una cada 3. No hay botón de ayuda.

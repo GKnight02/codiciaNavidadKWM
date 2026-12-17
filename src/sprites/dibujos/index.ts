@@ -25,6 +25,11 @@ import {
   rehen,
   sardina,
   vaso,
+  bolaRoja,
+  bolaAzul,
+  bolaDorada,
+  bolaRosa,
+  bolaHueso,
 } from './sacrificios';
 
 /** Sprites por nombre: así premio_sprite y las configs los piden como texto. */
@@ -78,6 +83,11 @@ export const SPRITES: Record<string, Dibujo> = {
   baston,
   campana,
   nieve,
+  bola_roja: bolaRoja,
+  bola_azul: bolaAzul,
+  bola_dorada: bolaDorada,
+  bola_rosa: bolaRosa,
+  bola_hueso: bolaHueso,
   // la guerra de nieve del fondo
   bola_nieve: bolaNieve,
   muneco_caballero: munecoCaballero,

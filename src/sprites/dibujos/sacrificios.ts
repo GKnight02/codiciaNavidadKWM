@@ -254,32 +254,54 @@ function dibujarRehen() {
 
 /* ---------------- El árbol ---------------- */
 
-const ANCHO_ARBOL = 48;
-const ALTO_ARBOL = 64;
+const ANCHO_ARBOL = 64;
+const ALTO_ARBOL = 88;
+const CX = 32;
+const PISOS = 5;
+/** Altura del borde superior de cada piso de la copa (0 arriba, 4 abajo). */
+const pisoY = (t: number) => 12 + t * 13;
+/** Media anchura de la copa a la altura y, para el piso t. */
+function mitadArbol(y: number, t: number): number {
+  return Math.round(2 + t * 3.3 + (y - pisoY(t)) * (0.72 + 0.035 * t));
+}
+/** Cuánto cuelga cada rama bajo el borde del piso (dientes de sierra). */
+function diente(x: number, t: number): number {
+  const k = (x + t * 2 + 70) % 7;
+  return k < 3 ? 2 : k === 3 || k === 6 ? 1 : 0;
+}
 
-/** Las luces del árbol: cada regalo superado enciende las suyas. */
+/** Cada luz del árbol pertenece al guirnalda de un piso; cada regalo superado enciende las suyas. */
+function curvaGuirnalda(x: number, t: number): number {
+  const m = Math.max(3, mitadArbol(pisoY(t) + 8, t) - 2);
+  const u = Math.max(-1, Math.min(1, (x - CX) / m));
+  return pisoY(t) + 4 + Math.round(5 * (1 - u * u));
+}
+
 export const LUCES_ARBOL: { x: number; y: number; dia: number }[] = (() => {
   const luces: { x: number; y: number; dia: number }[] = [];
-  const filas = [12, 17, 23, 28, 34, 39, 45, 50];
-  filas.forEach((y, f) => {
-    const t = Math.floor(f / 2);
-    const mitad = mitadArbol(y, t) - 2;
-    const n = 2 + Math.floor(f / 2);
+  for (let t = 0; t < PISOS; t++) {
+    const m = Math.max(3, mitadArbol(pisoY(t) + 8, t) - 2);
+    const n = 1 + Math.round(m / 5.5);
     for (let i = 0; i < n; i++) {
-      const x = Math.round(24 - mitad + ((i + 0.5) * (mitad * 2)) / n + (f % 2 ? 1.5 : -1.5));
-      luces.push({ x, y, dia: ((luces.length * 3) % 5) + 1 });
+      const x = Math.round(CX - m + ((i + 0.5) * (m * 2)) / n);
+      luces.push({ x, y: curvaGuirnalda(x, t), dia: ((luces.length * 3) % 5) + 1 });
     }
-  });
+  }
   return luces;
 })();
 
-/** Media anchura de la copa a la altura y, para el piso t (0 arriba, 3 abajo). */
-function mitadArbol(y: number, t: number): number {
-  const arriba = 8 + t * 11;
-  return Math.round(2 + t * 3 + (y - arriba) * 0.8);
-}
-
 const COLORES_LUZ = ['R', 'Y', 'C', 'P', 'W'];
+
+/** Bolas colgadas de las ramas: x relativa al centro en la mitad de su piso, y absoluta, y color. */
+const ADORNOS: { t: number; f: number; dy: number; c: string }[] = [
+  { t: 0, f: 0.0, dy: 11, c: 'R' },
+  { t: 1, f: -0.55, dy: 12, c: 'C' },
+  { t: 2, f: 0.55, dy: 13, c: 'Y' },
+  { t: 3, f: -0.6, dy: 13, c: 'Y' },
+  { t: 3, f: 0.35, dy: 14, c: 'C' },
+  { t: 4, f: -0.5, dy: 13, c: 'R' },
+  { t: 4, f: 0.55, dy: 13, c: 'Y' },
+];
 
 /** Estrella de la punta (13x10): Y = cuerpo, w = brillo, N = contorno. */
 const ESTRELLA = [
@@ -295,55 +317,142 @@ const ESTRELLA = [
   '.NNN.....NNN.',
 ];
 
-/**
- * El árbol de 48x64: copa en cuatro pisos, guirnalda dorada, luces y estrella.
- * `encendidos` = regalos superados (0 a 5); `destello` alterna el color de las luces (titilar).
- */
-export function generarArbol(encendidos: number, destello: 0 | 1 = 0): string[] {
-  const l = lienzo(ANCHO_ARBOL, ALTO_ARBOL);
-  // tronco
-  l.caja(20, 55, 8, 7, 'M');
-  l.rect(21, 55, 2, 7, 'K');
-  // copa: cuatro pisos de abajo hacia arriba (el de arriba tapa al de abajo)
-  for (let t = 3; t >= 0; t--) {
-    const arriba = 8 + t * 11;
-    for (let y = arriba; y < arriba + 15; y++) {
-      const m = mitadArbol(y, t);
-      l.rect(24 - m - 1, y, m * 2 + 2, 1, 'N');
-      l.rect(24 - m, y, m * 2, 1, 'H');
-      // sombra del lado derecho, tramada (sin verde oscuro en la paleta), y nieve en las puntas
-      for (let x = 24 + Math.ceil(m * 0.4); x < 24 + m; x++) if ((x + y) % 2 === 0 || x >= 24 + m - 1) l.px(x, y, 'A');
-      if (y === arriba + 14) {
-        for (let x = 24 - m; x < 24 + m; x += 3) l.px(x, y, 'W');
-      }
-    }
-    l.rect(24 - mitadArbol(arriba + 15, t) - 1, arriba + 15, mitadArbol(arriba + 15, t) * 2 + 2, 1, 'N');
-    // guirnalda en diagonal
-    for (let i = 0; i < 12; i++) {
-      const y = arriba + 4 + Math.floor(i * 0.8);
-      const x = 24 - mitadArbol(y, t) + 2 + i * Math.max(1, Math.floor((mitadArbol(y, t) * 2 - 3) / 12));
-      if (x < 24 + mitadArbol(y, t) - 1) l.px(x, y, i % 2 ? 'O' : 'Y');
+type Capas = { fondo: string[]; cuerpo: string[]; frente: string[]; estrella: string[] };
+
+function copaEn(l: Lienzo, t: number, relleno: 'completa' | 'sombra') {
+  const y0 = pisoY(t);
+  for (let y = y0; y < y0 + 16; y++) {
+    const m = mitadArbol(y, t);
+    l.rect(CX - m - 1, y, m * 2 + 2, 1, 'N');
+    l.rect(CX - m, y, m * 2, 1, relleno === 'sombra' ? 'A' : 'H');
+    if (relleno === 'sombra') continue;
+    for (let x = CX - m; x < CX + m; x++) {
+      const der = x >= CX + Math.ceil(m * 0.62);
+      // sombra tramada solo en el borde derecho y unas pocas agujas sueltas
+      if (der && x % 2 === 0 && y % 2 === 0) l.px(x, y, 'A');
+      else if ((x * 3 + y * 5) % 23 === 0) l.px(x, y, 'A');
+      else if (!der && (x * 7 + y * 3) % 31 === 0) l.px(x, y, 'W');
     }
   }
-  // luces
+  // ramas caídas: dientes de sierra con nieve en las puntas
+  const mb = mitadArbol(y0 + 15, t);
+  for (let x = CX - mb; x < CX + mb; x++) {
+    const d = diente(x, t);
+    for (let k = 0; k < d; k++) l.px(x, y0 + 16 + k, relleno === 'sombra' ? 'A' : 'H');
+    l.px(x, y0 + 16 + d, 'N');
+    if (relleno === 'completa' && d >= 2) l.px(x, y0 + 16 + d - 1, 'W');
+    else if (relleno === 'completa' && d === 1 && x % 2 === 0) l.px(x, y0 + 16, 'W');
+  }
+  l.px(CX - mb - 1, y0 + 16, 'N');
+  l.px(CX + mb, y0 + 16, 'N');
+  if (relleno === 'completa') {
+    // nieve sobre el borde de arriba y sombra del piso sobre el de abajo
+    for (let x = CX - mitadArbol(y0 + 1, t); x < CX + mitadArbol(y0 + 1, t); x += 2) l.px(x, y0, 'W');
+    if (t < PISOS - 1) for (let x = CX - mb + 1; x < CX + mb - 1; x++) for (let k = 1; k <= 2; k++) if ((x + k) % 2 === 0) l.px(x, y0 + 16 + diente(x, t) + k, 'A');
+  }
+}
+
+function tronco(l: Lienzo, sombra: boolean) {
+  l.rect(CX - 5, 82, 10, 5, 'N');
+  l.rect(CX - 4, 82, 8, 5, sombra ? 'A' : 'M');
+  if (!sombra) {
+    l.rect(CX - 3, 82, 2, 5, 'K');
+    l.rect(CX + 2, 82, 2, 5, 'A');
+  }
+}
+
+/** Las cuatro capas del árbol (cada una del mismo tamaño, para apilarlas con profundidad). */
+export function generarArbolCapas(encendidos: number, destello: 0 | 1 = 0): Capas {
+  // fondo: la silueta oscura, que se asoma al girar y le da volumen
+  const fondo = lienzo(ANCHO_ARBOL, ALTO_ARBOL);
+  tronco(fondo, true);
+  for (let t = PISOS - 1; t >= 0; t--) copaEn(fondo, t, 'sombra');
+
+  // cuerpo: los pisos con agujas, nieve y el montículo de nieve
+  const cuerpo = lienzo(ANCHO_ARBOL, ALTO_ARBOL);
+  tronco(cuerpo, false);
+  for (let t = PISOS - 1; t >= 0; t--) copaEn(cuerpo, t, 'completa');
+  for (let x = 4; x < ANCHO_ARBOL - 4; x++) {
+    const borde = Math.abs(x - CX) / (CX - 4);
+    const alto = Math.round(3 * (1 - borde * borde));
+    for (let k = 0; k < alto; k++) cuerpo.px(x, 86 - k, k === alto - 1 && alto > 1 ? 'W' : 'E');
+    if (alto > 0) cuerpo.px(x, 87, 'C');
+  }
+  cuerpo.rect(CX - 12, 85, 4, 1, 'W');
+
+  // frente: guirnaldas, luces y bolas (lo que más se despega al girar)
+  const frente = lienzo(ANCHO_ARBOL, ALTO_ARBOL);
+  for (let t = 0; t < PISOS; t++) {
+    const m = Math.max(3, mitadArbol(pisoY(t) + 8, t) - 2);
+    for (let x = CX - m; x <= CX + m; x++) frente.px(x, curvaGuirnalda(x, t), x % 2 ? 'O' : 'Y');
+  }
+  for (const a of ADORNOS) {
+    const y = pisoY(a.t) + a.dy;
+    const x = CX + Math.round(a.f * mitadArbol(y, a.t));
+    frente.circulo(x, y, 1.9, a.c, 'N');
+    frente.px(x - 1, y - 1, 'W');
+  }
   LUCES_ARBOL.forEach((luz, i) => {
     const prendida = luz.dia <= encendidos;
     const color = prendida ? COLORES_LUZ[(i + destello) % COLORES_LUZ.length] : 'B';
-    l.px(luz.x, luz.y, color);
-    l.px(luz.x, luz.y + 1, prendida ? color : 'A');
-    l.px(luz.x - 1, luz.y, 'N');
+    frente.rect(luz.x, luz.y + 1, 2, 2, color);
+    frente.rect(luz.x, luz.y, 2, 1, 'N');
+    if (!prendida) frente.px(luz.x, luz.y + 2, 'A');
+    // destello en cruz sobre algunas luces prendidas
+    if (prendida && (i + destello) % 3 === 0) {
+      frente.px(luz.x - 2, luz.y + 1, 'W');
+      frente.px(luz.x + 3, luz.y + 1, 'W');
+      frente.px(luz.x, luz.y - 1, 'W');
+      frente.px(luz.x + 1, luz.y + 3, 'W');
+    }
   });
-  // estrella: apagada hasta el último sacrificio
+
+  // estrella aparte, para que pueda girar sola
+  const estrella = lienzo(13, 10);
   const e = encendidos >= 5 ? (destello ? 'W' : 'Y') : 'A';
   const brillo = encendidos >= 5 ? 'W' : 'B';
   ESTRELLA.forEach((fila, y) =>
     [...fila].forEach((c, x) => {
       if (c === '.') return;
-      l.px(18 + x, y, c === 'N' ? 'N' : c === 'w' ? brillo : e);
+      estrella.px(x, y, c === 'N' ? 'N' : c === 'w' ? brillo : e);
     }),
   );
+  return { fondo: fondo.fin(), cuerpo: cuerpo.fin(), frente: frente.fin(), estrella: estrella.fin() };
+}
+
+/** El árbol entero en un solo dibujo (64x88): cuerpo, adornos y estrella. Sirve para miniaturas y pruebas. */
+export function generarArbol(encendidos: number, destello: 0 | 1 = 0): string[] {
+  const { cuerpo, frente, estrella } = generarArbolCapas(encendidos, destello);
+  const g = cuerpo.map((f) => [...f]);
+  for (let y = 0; y < ALTO_ARBOL; y++) for (let x = 0; x < ANCHO_ARBOL; x++) if (frente[y][x] !== '.') g[y][x] = frente[y][x];
+  estrella.forEach((fila, y) =>
+    [...fila].forEach((c, x) => {
+      if (c !== '.' && y < ALTO_ARBOL && x + 25 < ANCHO_ARBOL) g[y + 1][x + 25] = c;
+    }),
+  );
+  return g.map((f) => f.join(''));
+}
+
+/** Bola de Navidad colgante (16x16): gorro dorado, brillo y una franja. */
+function dibujarBola(color: string, franja: string) {
+  const l = lienzo(16, 16);
+  l.rect(7, 0, 2, 2, 'N');
+  l.rect(6, 2, 4, 2, 'N');
+  l.rect(7, 2, 2, 2, 'Y');
+  l.circulo(8, 10, 5.4, color, 'N');
+  l.rect(4, 10, 8, 2, franja);
+  for (let x = 4; x < 12; x += 2) l.px(x, 10, color);
+  l.rect(5, 6, 2, 2, 'W');
+  l.px(5, 8, 'W');
+  l.px(11, 13, 'A');
+  l.px(10, 14, 'A');
   return l.fin();
 }
+export const bolaRoja = dibujarBola('R', 'Y');
+export const bolaAzul = dibujarBola('C', 'W');
+export const bolaDorada = dibujarBola('Y', 'R');
+export const bolaRosa = dibujarBola('P', 'W');
+export const bolaHueso = dibujarBola('W', 'R');
 
 export const favor = dibujarFavor();
 export const bolsaBodega = dibujarBolsa();

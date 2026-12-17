@@ -23,6 +23,8 @@ caballero oscuro (yelmo cerrado, nunca se le ve la cara) entrega un «sacrificio
 | `michi` | La gata blanca de moño rosa y gafas esquiva perros que la quieren dejar en la esquina | sobrevivir 70 s | partida de un uso, ≥ 70 s reales, máx. segundos transcurridos |
 | `trivia` | Marvel, 12 s por pregunta | 10 aciertos, 1 error perdonado | el servidor manda una pregunta a la vez y guarda la respuesta |
 | `engano` | Frases (¿verdad o engaño?) y trilero; cada error es una lata de Mike's y marea más | 8 aciertos antes de la 4.ª lata | igual que trivia; el trile lo sortea el servidor |
+| `esquiva` | Latas de Mike's de mango caen con sombra de aviso; cada golpe es un trago, 3 y pierdes | aguantar 45 s | partida de un uso, ≥ 45 s reales, máx. segundos transcurridos |
+| `makis` | Secuencia de makis que se canta y se repite (1 maki más por ronda), 3 vidas | 9 rondas | partida de un uso, ≥ 40 s reales, rondas acotadas por el tiempo |
 | `shooter` | Blancos que se asoman; cabeza 2, cuerpo 1, rehén −3 | 45 puntos con ≥ 75 % de precisión | partida de un uso, ≥ 45 s reales, máx. 3 puntos por segundo |
 
 Además: máximo 15 partidas por minuto por regalo, y ganar exige que el día esté abierto según el servidor.

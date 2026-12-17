@@ -20,7 +20,7 @@ Cada bloque JSON de un día es una fila de la tabla `dias`. **Este archivo es la
 - Todo es **difícil**. La primera pista aparece recién tras **5 partidas perdidas**; la siguiente, 3 derrotas después.
   No hay botón de "pedir ayuda".
 - Cada juego empieza pidiéndole una **partida** al servidor:
-  - `penales`, `michi`, `shooter` (habilidad): el servidor solo acepta el puntaje si pasó el tiempo real del juego
+  - `penales`, `michi`, `esquiva`, `makis`, `shooter` (habilidad): el servidor solo acepta el puntaje si pasó el tiempo real del juego
     y cada partida sirve una sola vez. `puntaje_min` es la meta.
   - `trivia`, `engano` (rondas): el servidor manda una pregunta a la vez, con reloj, y guarda la respuesta.
     `respuestas` es la lista privada de preguntas o frases; nunca llega al navegador.
@@ -31,8 +31,8 @@ Cada bloque JSON de un día es una fila de la tabla `dias`. **Este archivo es la
 | 1 | 21 dic | penales | Penales contra el arquero oscuro (5 de 5) | Un solo favor |
 | 2 | 22 dic | michi | La michi no se queda en la esquina (70 s) | Una sola cosa de la bodega |
 | 3 | 23 dic | trivia | Trivia del multiverso (10 preguntas, 12 s, 1 error) | Una entrada al cine |
-| 4 | 24 dic | engano | ¿Te están engañando? (8 aciertos, 4 latas) | Una sola confesión |
-| 5 | 25 dic | shooter | Puntería de agente (45 s, 45 puntos, 75 %) | Un pedido de makis |
+| 4 | 24 dic | esquiva | Ni una Mike's: esquiva las latas (45 s, 3 tragos) | Una sola confesión |
+| 5 | 25 dic | makis | El pedido de makis: 5 etapas con 3 vidas cada una | Un pedido de makis |
 
 ### Día 1 · penales
 
@@ -134,73 +134,99 @@ Cada bloque JSON de un día es una fila de la tabla `dias`. **Este archivo es la
 }
 ```
 
-### Día 4 · engano
+### Día 4 · esquiva
 
-Las rondas alternan: una **frase** (¿verdad o engaño?) y un **trilero** (seguir la lata de Mike's bajo tres vasos).
-Cada error es una lata: la pantalla se marea más, los vasos van más rápido y a la cuarta lata pierde.
+La cabeza del caballero lanza latas de Mike's de mango desde arriba y por los lados. Hay que moverse para
+no «tomarlas»: cada lata que te pega es un trago. A los 3 tragos quedas fuera. Aguanta `duracion_seg` segundos.
 
 ```json
 {
   "dia": 4,
-  "titulo": "¿Te están engañando?",
-  "tipo": "engano",
+  "titulo": "Ni una Mike's",
+  "tipo": "esquiva",
   "config": {
-    "enunciado": "Detecta el engaño y sigue la lata. Cada error es una lata de Mike's de mango: a la cuarta, quedas fuera.",
-    "meta": 8,
-    "latas": 4,
-    "segundos": 15
-  },
-  "respuestas": [
-    { "texto": "\"Ya estoy en camino\", dice. Su ubicación en tiempo real no se ha movido en 40 minutos.", "correcta": "engano" },
-    { "texto": "\"Te pago mañana\". Al día siguiente, a las 9 a. m., te llega su Yape con captura y todo.", "correcta": "verdad" },
-    { "texto": "\"No toqué tu comida\". Tiene salsa en la comisura y tu táper está vacío.", "correcta": "engano" },
-    { "texto": "\"La entrada es libre\". En la puerta te piden un consumo mínimo de 50 soles.", "correcta": "engano" },
-    { "texto": "\"Fue sin querer\". Lo hizo tres veces seguidas mirándote a los ojos.", "correcta": "engano" },
-    { "texto": "\"Estoy a cinco minutos\". El mapa dice que está a cinco minutos y la ves doblar la esquina.", "correcta": "verdad" },
-    { "texto": "\"Llevo horas estudiando\". Su historial tiene tres horas seguidas de videos de gatos.", "correcta": "engano" },
-    { "texto": "\"Ya casi termino\". La barra de carga está en 99 % desde hace una hora.", "correcta": "engano" },
-    { "texto": "\"No me molesta para nada\". Lo dijo con los brazos cruzados y sin mirarte.", "correcta": "engano" },
-    { "texto": "\"Esta lata de Mike's es la última\". Detrás de la refri hay un six-pack escondido.", "correcta": "engano" },
-    { "texto": "\"Es la última vez que te pido un favor\". Es su duodécima \"última vez\" del mes.", "correcta": "engano" },
-    { "texto": "\"Me quedé dormido\". Su última conexión fue hace dos minutos.", "correcta": "engano" },
-    { "texto": "\"La torta la hice yo\". La caja de la pastelería sigue en la basura.", "correcta": "engano" },
-    { "texto": "\"Te guardé el último maki\". Lo ves en el táper, con tu nombre escrito encima.", "correcta": "verdad" },
-    { "texto": "\"Ya pagué la cuenta\". Te enseña el voucher, con la hora de hace un minuto.", "correcta": "verdad" },
-    { "texto": "\"Llegué temprano\". Te manda foto del cine cerrado y del horario: abre en 30 minutos.", "correcta": "verdad" },
-    { "texto": "\"El caballero oscuro no te extraña\". Él mismo armó cinco juegos para que vuelvas cada día.", "correcta": "engano" },
-    { "texto": "\"Está en oferta 2x1\". El 2x1 cuesta lo mismo que dos unidades sueltas.", "correcta": "engano" },
-    { "texto": "\"Ya salí de casa\". Te manda una foto suya en el paradero, con el bus llegando.", "correcta": "verdad" },
-    { "texto": "\"Hoy no tomo nada\". Lo dice con una lata de Mike's de mango en la mano.", "correcta": "engano" }
-  ],
-  "puntaje_min": null,
-  "pistas": [
-    "Busca la contradicción entre lo que dicen y lo que se ve.",
-    "En el trilero no mires los tres vasos: sigue solo uno con la mirada."
-  ],
-  "premio": "Sacrificio: una sola confesión",
-  "premio_sprite": "confesion",
-  "media_premio": null,
-  "mensaje": "Bien, no te dejas engañar… ni con Mike's encima. Una confesión. Pregunta con cuidado, que solo tienes una."
-}
-```
-
-### Día 5 · shooter
-
-```json
-{
-  "dia": 5,
-  "titulo": "Puntería de agente",
-  "tipo": "shooter",
-  "config": {
-    "enunciado": "45 segundos. Haz 45 puntos con al menos 75 % de precisión. Cabeza vale 2, cuerpo 1 y si le das a un rehén pierdes 3.",
+    "enunciado": "Llueven latas de Mike's de mango. Esquívalas todas: con tres tragos, quedas fuera. Aguanta 45 segundos.",
     "duracion_seg": 45,
-    "precision_min": 75
+    "tragos": 3
   },
   "respuestas": null,
   "puntaje_min": 45,
   "pistas": [
-    "Apunta a la cabeza: vale el doble.",
-    "No dispares por si acaso: cada tiro al aire te baja la precisión."
+    "Las latas avisan con una sombra en el piso antes de caer.",
+    "Quédate cerca del centro: desde ahí llegas a los dos lados."
+  ],
+  "premio": "Sacrificio: una sola confesión",
+  "premio_sprite": "confesion",
+  "media_premio": null,
+  "mensaje": "Bien, esquivaste cada lata de Mike's… qué fuerza de voluntad. Una confesión. Pregunta con cuidado, que solo tienes una."
+}
+```
+
+### Día 5 · makis
+
+Una sola partida con **5 etapas**, cada una con sus 3 vidas (se reponen en cada etapa). Si pierdes las 3 vidas en
+cualquier etapa, la partida se acaba y el siguiente intento vuelve a empezar desde la etapa 1.
+A la persona que juega le encantan los makis; al caballero oscuro **no**, y es el saboteador.
+
+1. **Memoria**: el caballero canta una secuencia de makis y se repite de memoria (6 secuencias, una más cada vez).
+2. **Pedidos al vuelo**: 5 clientes piden makis y se arma cada bandeja antes de que se acabe su paciencia; el caballero hace de mesero.
+3. **Enrollar a tiempo**: 5 makis con una barra de presión; el «asco» del caballero sube con cada maki bien hecho.
+4. **Hora pico**: 3 clientes a la vez, 8 pedidos; el caballero sabotea los pedidos si no lo regañas a tiempo.
+5. **El maki del caballero**: receta de 10 pasos con reloj y sabotajes, un maki final perfecto y el caballero tiene que probarlo.
+
+Los textos del caballero van en `config.frases` (etapas, acierto, fallo, sabotaje, bloqueo, asco y final): cámbialos aquí.
+
+```json
+{
+  "dia": 5,
+  "titulo": "El pedido de makis",
+  "tipo": "makis",
+  "config": {
+    "enunciado": "Cinco turnos en la cocina de makis. Cada turno tiene 3 vidas; si pierdes todas, vuelves al primero. Y el caballero oscuro odia los makis: cuidado con él.",
+    "duracion_seg": 80,
+    "secuencias": 6,
+    "frases": {
+      "etapas": [
+        "Te canto el pedido. Mango, salmón, pepino… pescado crudo envuelto en alga. ¿Quién come eso?",
+        "Ahora yo soy el mesero. Sí, yo, cargando esa cosa que huele a mar. Apúrate.",
+        "A enrollar. Y no me mires: no pienso probarlos. Aunque se vean… bien. Digo, mal.",
+        "Hora pico. Si toco otro maki, me quedo sin dignidad. Tú atiende, yo solo estorbo.",
+        "El último. Dicen que debo probarlo. Prepáralo bien, o me niego… y si sale bueno, también."
+      ],
+      "acierto": [
+        "Bien. No es que me importe.",
+        "Tsk. Sigue.",
+        "Otro más… qué asco. Digo, qué bien.",
+        "Ya, ya. No te emociones."
+      ],
+      "fallo": [
+        "Se cayó. Mejor, así no lo como.",
+        "Eso no parece un maki. Ni de lejos.",
+        "Cuidado, que me ensucias el yelmo."
+      ],
+      "sabotaje": [
+        "Ups. Mi mano resbaló. Sin querer. Queriendo.",
+        "¿Eso es wasabi? Fuera.",
+        "Esto no pertenece aquí."
+      ],
+      "bloqueo": [
+        "¡Oye! Solo ordenaba…",
+        "Tsk, me descubriste.",
+        "Está bien, está bien. Ya lo suelto."
+      ],
+      "asco": [
+        "Puaj…",
+        "Ugh… ese olor.",
+        "No respires cerca de mí."
+      ],
+      "final": "…No está mal. Y no lo digo por los makis. Bueno, también por los makis. Tómalos y vete."
+    }
+  },
+  "respuestas": null,
+  "puntaje_min": 5,
+  "pistas": [
+    "Si el caballero levanta la mano, tócalo antes de que se acabe el aviso.",
+    "En la barra de enrollar, no esperes la franja: suelta un poquito antes."
   ],
   "premio": "Sacrificio: un pedido de makis",
   "premio_sprite": "makis",

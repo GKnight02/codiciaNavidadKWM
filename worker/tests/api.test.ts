@@ -215,7 +215,14 @@ describe('trivia', () => {
   });
 });
 
-describe('engaño', () => {
+describe('engaño (mecánica aún disponible, el día 4 ahora es «esquiva»)', () => {
+  beforeEach(async () => {
+    const frases = Array.from({ length: 12 }, (_, i) => ({ texto: `Frase ${i + 1}`, correcta: i % 3 === 0 ? 'verdad' : 'engano' }));
+    await env.DB.prepare(`UPDATE dias SET tipo = 'engano', config = ?, respuestas = ?, puntaje_min = NULL WHERE dia = 4`)
+      .bind(JSON.stringify({ enunciado: 'x', meta: 8, latas: 4, segundos: 15 }), JSON.stringify(frases))
+      .run();
+  });
+
   it('alterna frase y trilero; el trilero revela dónde estaba la lata', async () => {
     const cookie = await entrar(env);
     const p = await json(env, '/api/dias/4/partida', cookie, {});
@@ -248,6 +255,47 @@ describe('engaño', () => {
     const cookie = await entrar(env);
     const r = await ganarDia(env, cookie, '/api/dias', 4);
     expect(r.vale?.premio).toBe('Sacrificio: una sola confesión');
+  });
+});
+
+describe('esquiva y makis (días 4 y 5)', () => {
+  it('son juegos de habilidad con partida de un uso', async () => {
+    const cookie = await entrar(env);
+    expect((await json(env, '/api/dias/4', cookie)).tipo).toBe('esquiva');
+    expect((await json(env, '/api/dias/5', cookie)).tipo).toBe('makis');
+  });
+
+  it('esquiva: ganar antes de los 45 s reales no vale', async () => {
+    const cookie = await entrar(env);
+    const p = await json(env, '/api/dias/4/partida', cookie, {});
+    adelantar(10_000);
+    expect((await json(env, '/api/dias/4/puntaje', cookie, { puntaje: 45, partida: p.id })).error).toBe('muy_pronto');
+  });
+
+  it('esquiva: no se puede sacar más puntaje que segundos pasaron', async () => {
+    const cookie = await entrar(env);
+    const p = await json(env, '/api/dias/4/partida', cookie, {});
+    adelantar(20_000);
+    expect((await json(env, '/api/dias/4/puntaje', cookie, { puntaje: 40, partida: p.id })).error).toBe('puntaje_invalido');
+  });
+
+  it('makis: las 5 etapas no se pasan en pocos segundos', async () => {
+    const cookie = await entrar(env);
+    const p = await json(env, '/api/dias/5/partida', cookie, {});
+    adelantar(25_000);
+    expect((await json(env, '/api/dias/5/puntaje', cookie, { puntaje: 5, partida: p.id })).error).toBe('muy_pronto');
+    const q = await json(env, '/api/dias/5/partida', cookie, {});
+    adelantar(25_000);
+    expect((await json(env, '/api/dias/5/puntaje', cookie, { puntaje: 3, partida: q.id })).error).toBe('puntaje_invalido');
+    const r = await json(env, '/api/dias/5/partida', cookie, {});
+    adelantar(80_100);
+    expect(await json(env, '/api/dias/5/puntaje', cookie, { puntaje: 5, partida: r.id })).toMatchObject({ correcto: true });
+  });
+
+  it('ganar esquiva da la confesión y ganar makis da el pedido', async () => {
+    const cookie = await entrar(env);
+    expect((await ganarDia(env, cookie, '/api/dias', 4)).vale?.premio).toBe('Sacrificio: una sola confesión');
+    expect((await ganarDia(env, cookie, '/api/dias', 5)).vale?.premio).toBe('Sacrificio: un pedido de makis');
   });
 });
 

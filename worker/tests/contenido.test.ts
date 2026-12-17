@@ -9,7 +9,7 @@ const dias = leerContenido(readFileSync(join(raiz, 'docs/CONTENIDO.md'), 'utf8')
 
 describe('docs/CONTENIDO.md', () => {
   it('tiene los 5 días y cada config cumple el contrato de su juego', () => {
-    expect(dias.map((d) => d.tipo)).toEqual(['penales', 'michi', 'trivia', 'engano', 'shooter']);
+    expect(dias.map((d) => d.tipo)).toEqual(['penales', 'michi', 'trivia', 'esquiva', 'makis']);
     expect(revisar(dias)).toEqual({ errores: [], avisos: [] });
   });
 
@@ -43,7 +43,7 @@ describe('docs/CONTENIDO.md', () => {
     malos[1].respuestas = [];
     (malos[2].respuestas as { correcta: number }[])[0].correcta = 9;
     malos[2].respuestas = malos[2].respuestas!.slice(0, 5);
-    malos[3].respuestas = (malos[3].respuestas as { correcta: string }[]).map((f) => ({ ...f, correcta: 'engano' }));
+    malos[3].respuestas = [{ texto: 'x', correcta: 'verdad' }];
     const { errores } = revisar(malos);
     expect(errores).toEqual(
       expect.arrayContaining([
@@ -51,7 +51,7 @@ describe('docs/CONTENIDO.md', () => {
         expect.stringMatching(/^Día 2: .*"respuestas" debe ser null/),
         expect.stringMatching(/^Día 3: hacen falta al menos 11 preguntas/),
         expect.stringMatching(/^Día 3: la pregunta 1: "correcta"/),
-        expect.stringMatching(/^Día 4: debe haber frases de verdad y de engaño/),
+        expect.stringMatching(/^Día 4: .*"respuestas" debe ser null/),
       ]),
     );
   });
