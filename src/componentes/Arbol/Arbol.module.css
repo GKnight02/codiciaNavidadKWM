@@ -1,0 +1,87 @@
+/* El árbol (48x64 a x6), el caballero de guardia a la derecha y los regalos al pie. */
+.escena {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  padding-top: 8px;
+  padding-bottom: 4px;
+}
+
+/* luz cálida que respira detrás del árbol; con los 5 sacrificios brilla más */
+.halo {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 40%;
+  width: 360px;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--girasol) 14%, transparent) 0 24%,
+    color-mix(in srgb, var(--fresa) 8%, transparent) 24% 42%,
+    transparent 42%
+  );
+  animation: respirar 5s var(--ola) infinite;
+  pointer-events: none;
+}
+
+.completo .halo {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--girasol) 30%, transparent) 0 26%,
+    color-mix(in srgb, var(--girasol) 14%, transparent) 26% 46%,
+    transparent 46%
+  );
+}
+
+.arbol {
+  --escala: 6;
+  filter: drop-shadow(6px 6px 0 color-mix(in srgb, var(--noche) 70%, transparent));
+  animation: aparecer 900ms var(--suave) both;
+}
+
+.completo .arbol {
+  filter:
+    drop-shadow(6px 6px 0 color-mix(in srgb, var(--noche) 70%, transparent))
+    drop-shadow(0 0 18px var(--luz-girasol));
+}
+
+.guardia {
+  position: absolute;
+  right: 0;
+  bottom: 52px;
+  animation: aparecer 900ms var(--suave) 400ms both;
+}
+
+/* los regalos se apoyan en la base del árbol, delante del tronco */
+.regalos {
+  --escala: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  margin: -112px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hueco {
+  animation: aparecer 700ms var(--rebote) calc(500ms + var(--i) * 110ms) both;
+}
+
+/* el del centro un poco adelante: así parece una pila al pie del árbol */
+.hueco:nth-child(2),
+.hueco:nth-child(4) {
+  margin-bottom: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .halo,
+  .arbol,
+  .guardia,
+  .hueco {
+    animation: none;
+  }
+}

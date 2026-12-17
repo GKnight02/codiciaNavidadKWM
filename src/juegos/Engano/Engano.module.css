@@ -1,0 +1,116 @@
+/* el bar: cada lata (--mareo) mece y nubla más la pantalla */
+.bar {
+  overflow: hidden;
+}
+
+.mareado {
+  display: grid;
+  gap: var(--e3);
+  justify-items: center;
+  filter: blur(calc(var(--mareo, 0) * 0.45px)) hue-rotate(calc(var(--mareo, 0) * 25deg));
+  animation: mecer calc(3.2s - var(--mareo, 0) * 0.5s) ease-in-out infinite alternate;
+}
+
+.bar[data-mareo='0'] .mareado {
+  animation: none;
+  filter: none;
+}
+
+@keyframes mecer {
+  from {
+    transform: translateX(calc(var(--mareo, 0) * -5px)) rotate(calc(var(--mareo, 0) * -0.9deg));
+  }
+  to {
+    transform: translateX(calc(var(--mareo, 0) * 5px)) rotate(calc(var(--mareo, 0) * 0.9deg));
+  }
+}
+
+.etiqueta {
+  margin: 0;
+  font-size: var(--t-s);
+  color: var(--azul-claro);
+}
+
+.frase {
+  max-width: 32ch;
+  min-height: 3.6em;
+  margin: 0;
+  font-family: var(--titulo);
+  font-weight: 700;
+  font-size: var(--t-m);
+  text-align: center;
+  animation: aparecer 220ms steps(4) both;
+}
+
+.botones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--e3);
+  width: min(100%, 420px);
+}
+
+.latas {
+  display: flex;
+  gap: 4px;
+}
+
+.llena {
+  opacity: 0.35;
+}
+
+.vacia {
+  opacity: 1;
+}
+
+/* la mesa del trilero */
+.mesa {
+  position: relative;
+  width: 300px;
+  height: 140px;
+  background: linear-gradient(transparent 70%, var(--madera) 70%, var(--madera) 100%);
+}
+
+.vaso {
+  position: absolute;
+  left: calc(50% - 32px);
+  bottom: 30px;
+  z-index: 2;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: transform var(--ms, 300ms) ease-in-out;
+}
+
+.vaso:disabled {
+  cursor: default;
+}
+
+.vaso:not(:disabled):hover .taza {
+  filter: brightness(1.2);
+}
+
+.levantado {
+  bottom: 84px;
+}
+
+.lataMesa {
+  position: absolute;
+  left: calc(50% - 24px);
+  bottom: 30px;
+  z-index: 1;
+}
+
+.veredicto {
+  min-height: 1.4em;
+  margin: 0;
+  text-align: center;
+  font-size: var(--t-s);
+  color: var(--girasol);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mareado {
+    animation: none;
+  }
+}

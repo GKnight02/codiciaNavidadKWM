@@ -1,0 +1,69 @@
+.numero {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  font-family: var(--titulo);
+  font-weight: 700;
+  font-size: var(--t-s);
+  color: var(--girasol);
+}
+
+.titulo {
+  font-size: var(--t-l);
+  color: var(--hueso);
+}
+
+.pistas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e3);
+  animation: aparecer 480ms var(--suave);
+}
+
+.anteriores {
+  list-style: none;
+  padding: 0 var(--e3);
+  font-size: var(--t-s);
+  color: var(--azul-claro);
+}
+
+.ayuda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e4);
+  font-size: var(--t-m);
+  color: var(--crema);
+  text-align: center;
+}
+
+.juego {
+  position: relative;
+}
+
+.sinJuego {
+  padding: var(--e5);
+  color: var(--noche);
+  background: var(--crema);
+}
+
+/* Pantalla de «no hagas trampa»: el caballero oscuro niega con la cabeza */
+.trampa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--e4);
+  padding: var(--e8) var(--e4);
+  text-align: center;
+  color: var(--crema);
+  font-size: var(--t-m);
+}
+
+.trampaTitulo {
+  font-size: var(--t-xl);
+  color: var(--girasol);
+  text-shadow:
+    0 2px 0 var(--girasol-oscuro),
+    0 6px 0 var(--azul-noche);
+}

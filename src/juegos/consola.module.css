@@ -1,0 +1,139 @@
+/* Piezas comunes de los 5 juegos: portada, marcador y lienzo. */
+.portada {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--e3);
+  text-align: center;
+  padding: var(--e4) var(--e3);
+}
+
+.enunciado {
+  max-width: 34ch;
+  margin: 0;
+  font-family: var(--titulo);
+  font-weight: 700;
+  font-size: var(--t-m);
+}
+
+.reglas {
+  display: grid;
+  gap: var(--e1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-s);
+  color: var(--tinta-suave, var(--crema));
+}
+
+.reglas li::before {
+  content: '▸ ';
+  color: var(--fresa);
+}
+
+.anterior {
+  display: grid;
+  gap: var(--e1);
+  max-width: 36ch;
+  padding: var(--e3) var(--e4);
+  background: color-mix(in srgb, var(--fresa) 18%, transparent);
+  box-shadow: 0 0 0 2px var(--fresa);
+}
+
+.anterior p {
+  margin: 0;
+  font-size: var(--t-s);
+}
+
+.anteriorTitulo {
+  font-family: var(--titulo);
+  font-weight: 700;
+  font-size: var(--t-m) !important;
+  color: var(--hueso);
+}
+
+.error {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: var(--t-s);
+  color: var(--fresa);
+}
+
+.marcador {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--e2) var(--e4);
+  margin-bottom: var(--e2);
+  font-family: var(--titulo);
+  font-weight: 700;
+  font-size: var(--t-s);
+}
+
+.marcador b {
+  font-family: var(--digitos, inherit);
+  font-size: var(--t-m);
+  color: var(--girasol);
+}
+
+.lienzo {
+  display: block;
+  width: 100%;
+  max-width: min(640px, calc((100dvh - 220px) * 4 / 3));
+  margin: 0 auto;
+  height: auto;
+  image-rendering: pixelated;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--azul-noche);
+  box-shadow:
+    0 -4px 0 0 var(--noche),
+    0 4px 0 0 var(--noche),
+    -4px 0 0 0 var(--noche),
+    4px 0 0 0 var(--noche);
+}
+
+/* barra de tiempo que se vacía */
+.reloj {
+  height: 8px;
+  background: var(--azul);
+  box-shadow: 0 0 0 2px var(--noche);
+  overflow: hidden;
+}
+
+.reloj span {
+  display: block;
+  height: 100%;
+  background: var(--girasol);
+  transform-origin: left;
+}
+
+.reloj.urgente span {
+  background: var(--fresa);
+}
+
+/* marco de cada juego: panel de noche con borde pixelado */
+.consola {
+  position: relative;
+  display: grid;
+  gap: var(--e3);
+  padding: var(--e4);
+  color: var(--hueso);
+  background: color-mix(in srgb, var(--noche) 88%, var(--azul-noche));
+  box-shadow:
+    0 -4px 0 0 var(--noche),
+    0 4px 0 0 var(--noche),
+    -4px 0 0 0 var(--noche),
+    4px 0 0 0 var(--noche),
+    inset 0 0 0 2px var(--azul-noche),
+    8px 8px 0 4px color-mix(in srgb, var(--noche) 60%, transparent);
+}
+
+.ayudita {
+  margin: 0;
+  font-size: var(--t-xs);
+  text-align: center;
+  color: var(--azul-claro);
+}

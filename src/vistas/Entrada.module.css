@@ -1,0 +1,539 @@
+/*
+ * Puerta de entrada. Todo reacciona al puntero (--px y --py, de usePuntero): el regalo se inclina,
+ * los sprites de los lados se desplazan a distinta profundidad y la tarjeta de la frase se ladea.
+ * Sin puntero (celular) el movimiento deriva solo.
+ */
+.entrada {
+  --px: 0;
+  --py: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 72px) var(--gutter) 48px;
+  text-align: center;
+}
+
+/* sprites flotantes a lo ancho de la ventana, detrás del contenido */
+.flotantes {
+  position: fixed;
+  z-index: 0;
+}
+
+.entrada > :not(.flotantes) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Escenario del regalo ---------- */
+.escenario {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: calc(var(--e5) + 40px);
+  transform: perspective(900px) rotateY(calc(var(--px) * 9deg)) rotateX(calc(var(--py) * -6deg));
+}
+
+/* halo de luz detrás del regalo */
+.escenario::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 40%;
+  width: 280px;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--girasol) 26%, transparent) 0 24%,
+    color-mix(in srgb, var(--girasol) 12%, transparent) 24% 40%,
+    color-mix(in srgb, var(--violeta-claro) 10%, transparent) 40% 60%,
+    transparent 60%
+  );
+  animation: respirar 3.2s var(--ola) infinite;
+}
+
+.regalo {
+  --escala: 5;
+  animation: levitar 3.2s var(--ola) infinite;
+  filter: drop-shadow(0 0 12px var(--luz-girasol));
+}
+
+@keyframes levitar {
+  0% {
+    transform: perspective(500px) translateY(0) rotateY(0) rotateX(8deg);
+  }
+  50% {
+    transform: perspective(500px) translateY(-14px) rotateY(180deg) rotateX(-6deg);
+  }
+  100% {
+    transform: perspective(500px) translateY(0) rotateY(360deg) rotateX(8deg);
+  }
+}
+
+/* Disco en el suelo: anillos con borde duro y una cinta de marcas que gira despacio */
+.disco,
+.ondas {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: calc(100% - 4px);
+  width: 260px;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  transform: perspective(600px) rotateX(72deg);
+  pointer-events: none;
+}
+
+.disco {
+  background:
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--girasol) 30%, transparent) 0 14%,
+      transparent 14% 30%,
+      color-mix(in srgb, var(--girasol) 16%, transparent) 30% 33%,
+      transparent 33% 62%,
+      color-mix(in srgb, var(--azul-claro) 20%, transparent) 62% 65%,
+      transparent 65%
+    );
+}
+
+.disco::before {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  background: repeating-conic-gradient(var(--girasol) 0 3deg, transparent 3deg 12deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 80%, #000 80% 88%, transparent 88%);
+  mask: radial-gradient(circle, transparent 0 80%, #000 80% 88%, transparent 88%);
+  opacity: 0.55;
+  animation: rodar 24s linear infinite;
+}
+
+.disco::after {
+  content: '';
+  position: absolute;
+  inset: 24%;
+  background: repeating-conic-gradient(var(--hueso) 0 5deg, transparent 5deg 30deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 74%, #000 74% 86%, transparent 86%);
+  mask: radial-gradient(circle, transparent 0 74%, #000 74% 86%, transparent 86%);
+  opacity: 0.45;
+  animation: rodar 14s linear reverse infinite;
+}
+
+@keyframes rodar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ondas que se abren desde el regalo, una tras otra */
+.ondas > span {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, transparent 0 66%, var(--girasol) 66% 72%, transparent 72%);
+  animation: onda 4.8s var(--suave) infinite;
+}
+
+.ondas > span:nth-child(2) {
+  animation-delay: 1.6s;
+}
+
+.ondas > span:nth-child(3) {
+  animation-delay: 3.2s;
+}
+
+@keyframes onda {
+  from {
+    transform: scale(0.15);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* chispas que suben desde la base y se encogen al llegar arriba */
+.chispas {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 6px;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.chispas > span {
+  position: absolute;
+  width: calc(var(--p) / 2);
+  height: calc(var(--p) / 2);
+  background: var(--hueso);
+  box-shadow: 0 0 8px 1px var(--luz-girasol);
+  animation: subir var(--dur) var(--suave) var(--retraso) infinite;
+}
+
+.chispas > .chispaGrande {
+  width: var(--p);
+  height: var(--p);
+  background: var(--girasol);
+}
+
+@keyframes subir {
+  from {
+    transform: translate(var(--x), 0) scale(1);
+  }
+  to {
+    transform: translate(calc(var(--x) * 1.5 + 14px), -210px) scale(0);
+  }
+}
+
+/* órbitas inclinadas: las chispas pasan por delante y por detrás del regalo */
+.orbita {
+  --r: 78px;
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: perspective(600px) rotateX(70deg);
+  animation: girar 6s linear infinite;
+}
+
+.orbita > span {
+  position: absolute;
+  width: var(--p);
+  height: var(--p);
+  background: var(--hueso);
+  box-shadow: 0 0 10px 2px var(--luz-girasol);
+  transform: rotate(var(--a)) translateX(var(--r));
+}
+
+.orbita > span:nth-child(even) {
+  background: var(--girasol);
+}
+
+@keyframes girar {
+  to {
+    transform: perspective(600px) rotateX(70deg) rotateZ(360deg);
+  }
+}
+
+.orbitaContraria {
+  --r: 108px;
+  transform: perspective(600px) rotateX(58deg) rotateY(22deg);
+  animation: girarContra 9s linear infinite;
+}
+
+.orbitaContraria > span {
+  background: var(--azul-claro);
+  box-shadow: 0 0 10px 2px color-mix(in srgb, var(--azul-claro) 55%, transparent);
+}
+
+.orbitaContraria > span:nth-child(even) {
+  background: var(--fresa);
+  box-shadow: 0 0 10px 2px var(--luz-fresa);
+}
+
+@keyframes girarContra {
+  to {
+    transform: perspective(600px) rotateX(58deg) rotateY(22deg) rotateZ(-360deg);
+  }
+}
+
+.suelo {
+  width: 72px;
+  height: 8px;
+  margin-top: 8px;
+  background: color-mix(in srgb, var(--cielo-alto) 70%, transparent);
+  animation: sombra 3.2s var(--ola) infinite;
+}
+
+@keyframes sombra {
+  50% {
+    transform: scaleX(0.7);
+    opacity: 0.6;
+  }
+}
+
+/* ---------- Título: cada letra de «sacrificios» entra girando y luego hace la ola ---------- */
+.titulo {
+  font-size: var(--t-xxl);
+  color: var(--hueso);
+  text-shadow:
+    0 2px 0 var(--azul-claro),
+    0 4px 0 var(--azul),
+    0 7px 0 var(--azul-noche),
+    0 14px 24px color-mix(in srgb, var(--cielo-alto) 80%, transparent);
+  transform: translate3d(calc(var(--px) * -5px), calc(var(--py) * -3px), 0);
+}
+
+.para {
+  display: inline-block;
+  animation: brotar 800ms var(--rebote) 150ms both;
+}
+
+.titulo em {
+  display: inline-block;
+  font-style: normal;
+  color: var(--girasol);
+  text-shadow:
+    0 2px 0 var(--girasol-oscuro),
+    0 4px 0 var(--caramelo),
+    0 7px 0 var(--madera),
+    0 0 30px var(--luz-girasol);
+}
+
+.letra {
+  display: inline-block;
+  animation:
+    letraEntra 700ms var(--rebote) calc(300ms + var(--i) * 80ms) both,
+    letraOla 4.2s var(--ola) calc(2s + var(--i) * 160ms) infinite;
+}
+
+@keyframes letraEntra {
+  from {
+    opacity: 0;
+    transform: perspective(400px) translateY(26px) rotateX(-90deg) scale(0.6);
+  }
+}
+
+@keyframes letraOla {
+  0%,
+  34%,
+  100% {
+    transform: perspective(300px) translateY(0) translateZ(0) rotateX(0);
+    color: var(--girasol);
+  }
+  17% {
+    transform: perspective(300px) translateY(-8px) translateZ(22px) rotateX(-14deg);
+    color: var(--hueso);
+  }
+}
+
+.sub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e3);
+  animation: aparecer 600ms var(--suave) 400ms both;
+  margin: var(--e3) 0 var(--e6);
+  font-size: var(--t-m);
+  color: var(--azul-claro);
+}
+
+.adornoSub {
+  filter: drop-shadow(0 0 6px var(--luz-girasol));
+  animation: centellear 2.4s var(--ola) infinite;
+}
+
+.adornoSubB {
+  animation-delay: -1.2s;
+}
+
+@keyframes centellear {
+  0%,
+  100% {
+    transform: perspective(200px) rotateY(0) scale(1);
+  }
+  50% {
+    transform: perspective(200px) rotateY(180deg) scale(1.5);
+  }
+}
+
+.dialogo {
+  width: 100%;
+  text-align: left;
+  margin-bottom: var(--e6);
+}
+
+/* ---------- Tarjeta de la frase: se ladea hacia el puntero y una luz la cruza de vez en cuando ---------- */
+.form {
+  animation: aparecer 600ms var(--suave) 600ms backwards;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e3);
+  width: 100%;
+  padding: var(--e5);
+  margin: var(--p);
+  text-align: left;
+  overflow: hidden;
+  background: var(--velo);
+  backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  transform: perspective(900px) rotateY(calc(var(--px) * -5deg)) rotateX(calc(var(--py) * 4deg));
+  transition: transform 500ms var(--suave);
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--azul-claro) 40%, transparent),
+    inset 0 3px 0 0 color-mix(in srgb, var(--hueso) 16%, transparent),
+    0 calc(var(--p) * -1) 0 0 var(--azul),
+    0 var(--p) 0 0 var(--azul),
+    calc(var(--p) * -1) 0 0 0 var(--azul),
+    var(--p) 0 0 0 var(--azul),
+    0 24px 48px -18px color-mix(in srgb, var(--cielo-alto) 95%, transparent);
+}
+
+.form::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, color-mix(in srgb, var(--hueso) 14%, transparent) 46% 54%, transparent 60%);
+  transform: translateX(-130%);
+  animation: brillar 7s var(--suave) 2.5s infinite;
+}
+
+@keyframes brillar {
+  0% {
+    transform: translateX(-130%);
+  }
+  30%,
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+/* esquinas de luz que parpadean */
+.form::after {
+  content: '';
+  position: absolute;
+  inset: var(--e2);
+  pointer-events: none;
+  background:
+    linear-gradient(var(--girasol), var(--girasol)) 0 0 / 12px 4px no-repeat,
+    linear-gradient(var(--girasol), var(--girasol)) 0 0 / 4px 12px no-repeat,
+    linear-gradient(var(--girasol), var(--girasol)) 100% 100% / 12px 4px no-repeat,
+    linear-gradient(var(--girasol), var(--girasol)) 100% 100% / 4px 12px no-repeat;
+  animation: parpadeoEsquinas 3.4s var(--ola) infinite;
+}
+
+@keyframes parpadeoEsquinas {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.etiqueta {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+}
+
+.candado {
+  transform-origin: 50% 20%;
+  filter: drop-shadow(0 0 6px var(--luz-girasol));
+  animation: balancearCandado 3.6s var(--ola) infinite alternate;
+}
+
+.candadoError {
+  filter: drop-shadow(0 0 8px var(--luz-fresa));
+  animation: sacudir 520ms var(--suave);
+}
+
+@keyframes balancearCandado {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes sacudir {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(-22deg);
+  }
+  40% {
+    transform: rotate(18deg);
+  }
+  60% {
+    transform: rotate(-12deg);
+  }
+  80% {
+    transform: rotate(6deg);
+  }
+}
+
+.label {
+  font-family: var(--titulo);
+  font-weight: 700;
+  font-size: var(--t-s);
+  color: var(--crema);
+}
+
+.campo {
+  min-height: 56px;
+  padding: var(--e2) var(--e4);
+  margin: var(--p) var(--p) var(--e2);
+  font-size: var(--t-l);
+  color: var(--noche);
+  background: var(--hueso);
+  transition: box-shadow var(--medio) var(--suave);
+  box-shadow:
+    inset 0 var(--p) 0 0 var(--crema),
+    0 calc(var(--p) * -1) 0 0 var(--noche),
+    0 var(--p) 0 0 var(--noche),
+    calc(var(--p) * -1) 0 0 0 var(--noche),
+    var(--p) 0 0 0 var(--noche),
+    0 0 0 calc(var(--p) * 2) var(--azul);
+}
+
+.campo::placeholder {
+  color: var(--caramelo);
+}
+
+.campo:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 var(--p) 0 0 var(--crema),
+    0 calc(var(--p) * -1) 0 0 var(--noche),
+    0 var(--p) 0 0 var(--noche),
+    calc(var(--p) * -1) 0 0 0 var(--noche),
+    var(--p) 0 0 0 var(--noche),
+    0 0 0 calc(var(--p) * 2) var(--girasol),
+    0 0 28px 6px var(--luz-girasol);
+}
+
+.error {
+  min-height: 1.3em;
+  font-size: var(--t-m);
+  color: var(--fresa);
+  text-align: center;
+}
+
+@media (max-width: 559px) {
+  .flotantes > :nth-child(n + 6) {
+    display: none;
+  }
+  .disco,
+  .ondas {
+    width: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escenario,
+  .titulo,
+  .form {
+    transform: none;
+  }
+  .chispas {
+    display: none;
+  }
+}

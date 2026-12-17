@@ -1,0 +1,61 @@
+.mapa {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.peligro {
+  color: var(--fresa);
+  animation: parpadeo 400ms steps(2) infinite;
+}
+
+.turbo {
+  color: var(--girasol);
+}
+
+/* cruceta para el celular: cuatro botones en cruz */
+.cruceta {
+  display: grid;
+  grid-template-columns: repeat(3, 56px);
+  grid-template-rows: repeat(2, 48px);
+  grid-template-areas:
+    '. arriba .'
+    'izquierda abajo derecha';
+  justify-content: center;
+  gap: 6px;
+}
+
+.cruceta button {
+  font: inherit;
+  font-size: var(--t-m);
+  color: var(--hueso);
+  background: var(--azul);
+  border: 0;
+  box-shadow:
+    0 0 0 2px var(--noche),
+    0 4px 0 0 var(--azul-noche);
+  touch-action: none;
+}
+
+.cruceta button:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 2px var(--noche);
+}
+
+.arriba {
+  grid-area: arriba;
+}
+.abajo {
+  grid-area: abajo;
+}
+.izquierda {
+  grid-area: izquierda;
+}
+.derecha {
+  grid-area: derecha;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cruceta {
+    display: none;
+  }
+}
