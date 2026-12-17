@@ -114,14 +114,27 @@
 .ficha:focus-visible {
   transform: translateY(-5px) rotate(-1deg);
 }
-.ficha[data-modelo='boleto'] {
-  background: linear-gradient(90deg, var(--crema) 0 86%, var(--girasol) 86% 88%, var(--crema) 88%);
+.ficha[data-modelo='pergamino'] {
+  background: linear-gradient(90deg, var(--caramelo) 0 6%, var(--crema) 6% 94%, var(--caramelo) 94%);
 }
-.ficha[data-modelo='postal'] {
-  background: var(--hueso);
+.ficha[data-modelo='rollo'] {
+  background: linear-gradient(to bottom, var(--caramelo) 0 8%, var(--crema) 8% 92%, var(--caramelo) 92%);
 }
-.ficha[data-modelo='sobre'] {
-  background: linear-gradient(to bottom, var(--crema) 0 22%, var(--hueso) 22%);
+.ficha[data-modelo='lacre'] {
+  background: linear-gradient(90deg, var(--hueso) 0 40%, var(--fresa) 40% 46%, var(--hueso) 46% 54%, var(--fresa) 54% 60%, var(--hueso) 60%);
+}
+.ficha[data-modelo='quemado'] {
+  background: var(--crema);
+  box-shadow:
+    inset 0 0 0 3px var(--caramelo),
+    0 -2px 0 0 var(--noche),
+    0 2px 0 0 var(--noche),
+    -2px 0 0 0 var(--noche),
+    2px 0 0 0 var(--noche),
+    4px 4px 0 0 var(--noche);
+}
+.ficha[data-modelo='estandarte'] {
+  background: linear-gradient(to bottom, var(--madera) 0 6%, var(--hueso) 6%);
 }
 
 .disponible {

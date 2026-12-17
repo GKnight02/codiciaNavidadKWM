@@ -1,5 +1,5 @@
 /* ============================================================
-   Vale de papel. Cuatro modelos (boleto, postal, sobre, cupón)
+   Vale de pergamino. Cinco modelos (pergamino, rollo, lacre, quemado, estandarte)
    cambian solo estas variables y sus adornos:
    --papel     fondo del cuerpo
    --talon     fondo del talón (donde va el premio)
@@ -348,116 +348,7 @@
    Modelos
    ============================================================ */
 
-/* Boleto: talón amarillo con perforación y muescas */
-.boleto {
-}
-
-.boleto .talon::after {
-  content: '';
-  position: absolute;
-  top: var(--e2);
-  bottom: var(--e2);
-  right: -2px;
-  width: var(--p);
-  background: repeating-linear-gradient(180deg, var(--noche) 0 var(--p), transparent var(--p) calc(var(--p) * 3));
-}
-
-.boleto .talon::before {
-  content: '';
-  position: absolute;
-  right: -8px;
-  top: calc(var(--p) * -1);
-  z-index: 1;
-  width: 12px;
-  height: calc(100% + var(--p) * 2);
-  background:
-    linear-gradient(var(--noche), var(--noche)) top / 12px 8px no-repeat,
-    linear-gradient(var(--noche), var(--noche)) bottom / 12px 8px no-repeat;
-}
-
-/* Postal: borde de correo aéreo y el premio como estampilla */
-.postal {
-  border: var(--e2) solid transparent;
-  border-image: repeating-linear-gradient(
-      -45deg,
-      var(--acento) 0 10px,
-      var(--hueso) 10px 16px,
-      var(--cinta) 16px 26px,
-      var(--hueso) 26px 32px
-    )
-    1;
-}
-
-.postal .marcoSprite {
-  /* bordes dentados de estampilla */
-  outline: var(--p) dashed var(--hueso);
-  outline-offset: calc(var(--p) * -1 + 1px);
-  background: var(--azul-claro);
-  rotate: 4deg;
-}
-
-/* matasellos: líneas onduladas que cruzan la estampilla */
-.postal .talon::after {
-  content: '';
-  position: absolute;
-  left: var(--e2);
-  right: var(--e2);
-  top: calc(var(--e4) + var(--e6));
-  height: 18px;
-  rotate: -8deg;
-  background: repeating-linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--noche) 55%, transparent) 0 2px,
-    transparent 2px 6px
-  );
-  pointer-events: none;
-}
-
-.postal .talon {
-  box-shadow: inset -2px 0 0 0 color-mix(in srgb, var(--noche) 25%, transparent);
-}
-
-/* Sobre: solapa escalonada arriba y el premio como lacre */
-.sobre {
-  padding-top: var(--e6);
-}
-
-.sobre::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: var(--e10);
-  background: color-mix(in srgb, var(--acento) 55%, var(--caramelo));
-  /* triángulo hecho con escalones de 4 px */
-  clip-path: polygon(
-    0 0, 100% 0, 100% 10%, 92% 10%, 92% 30%, 82% 30%, 82% 50%, 70% 50%, 70% 70%, 58% 70%, 58% 90%, 42% 90%,
-    42% 70%, 30% 70%, 30% 50%, 18% 50%, 18% 30%, 8% 30%, 8% 10%, 0 10%
-  );
-  pointer-events: none;
-}
-
-.sobre .marcoSprite {
-  background: var(--acento);
-  box-shadow:
-    0 -2px 0 0 var(--noche),
-    0 2px 0 0 var(--noche),
-    -2px 0 0 0 var(--noche),
-    2px 0 0 0 var(--noche),
-    inset 0 0 0 3px color-mix(in srgb, var(--noche) 25%, var(--acento));
-}
-
-/* Cupón: borde de "recórtame" y talón verde */
-.cupon {
-  position: relative;
-}
-
-.cupon .cuerpo {
-  outline: 3px dashed color-mix(in srgb, var(--acento) 70%, var(--papel));
-  outline-offset: calc(var(--e2) * -1);
-}
-
+/* ---- Pergaminos de ritual: cinco formas de papel enrollado, ninguna repite ---- */
 
 /* Pergamino: rollos a los lados, como un decreto del reino */
 .pergamino {
@@ -489,51 +380,161 @@
   right: calc(var(--e5) * -1);
 }
 
-.pergamino .rotulo {
-  justify-content: center;
+/* Rollo: varas arriba y abajo, con los pomos que sobresalen */
+.rollo {
+  margin-block: calc(var(--e5) + var(--p));
 }
 
-.pergamino .premio {
-  text-align: center;
-}
-
-/* Polaroid: el premio como foto instantánea y el texto abajo */
-.polaroid {
-  grid-template-columns: 1fr;
-  rotate: calc(var(--inclinacion, 0deg) * 0.4);
-}
-
-.polaroid .talon {
-  flex-direction: row;
-  justify-content: center;
-  padding: var(--e4) var(--e4) var(--e3);
-}
-
-.polaroid .talon::before {
+.rollo::before,
+.rollo::after {
   content: '';
   position: absolute;
-  left: 50%;
-  top: calc(var(--e2) * -1);
-  width: 72px;
+  left: calc(var(--e3) * -1);
+  right: calc(var(--e3) * -1);
   height: var(--e4);
-  translate: -50% 0;
-  rotate: -3deg;
-  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--cinta) 85%, transparent) 0 6px, color-mix(in srgb, var(--cinta) 60%, transparent) 6px 12px);
-}
-
-.polaroid .marcoSprite {
-  padding: var(--e4);
-  background: var(--hueso);
+  background: repeating-linear-gradient(180deg, var(--caramelo) 0 4px, var(--madera) 4px 8px);
   box-shadow:
     0 -2px 0 0 var(--noche),
     0 2px 0 0 var(--noche),
-    -2px 0 0 0 var(--noche),
-    2px 0 0 0 var(--noche),
-    inset 0 0 0 var(--e2) color-mix(in srgb, var(--acento) 30%, var(--hueso));
+    -4px 0 0 0 var(--noche),
+    4px 0 0 0 var(--noche),
+    -8px 0 0 -1px var(--girasol-oscuro),
+    8px 0 0 -1px var(--girasol-oscuro);
+  pointer-events: none;
 }
 
-.polaroid .cuerpo {
-  padding: var(--e2) var(--e4) var(--e4);
+.rollo::before {
+  top: calc(var(--e4) * -1);
+}
+
+.rollo::after {
+  bottom: calc(var(--e4) * -1);
+}
+
+/* Lacre: cinta que lo ata y sello de cera con una marquita */
+.lacre .talon {
+  background: linear-gradient(90deg, var(--talon) 0 34%, var(--cinta) 34% 40%, var(--talon) 40% 60%, var(--cinta) 60% 66%, var(--talon) 66%);
+}
+
+.lacre .talon::after {
+  content: '';
+  position: absolute;
+  right: var(--e1);
+  bottom: calc(var(--e2) * -1);
+  width: 20px;
+  height: 20px;
+  background: var(--fresa);
+  box-shadow:
+    -4px 0 0 0 var(--fresa),
+    4px 0 0 0 var(--fresa),
+    0 -4px 0 0 var(--fresa),
+    0 4px 0 0 var(--fresa),
+    -4px -4px 0 -2px var(--noche),
+    inset 4px 4px 0 0 color-mix(in srgb, var(--hueso) 40%, var(--fresa)),
+    inset -4px -4px 0 0 color-mix(in srgb, var(--noche) 35%, var(--fresa));
+  rotate: 8deg;
+  pointer-events: none;
+}
+
+.lacre {
+  border-inline: var(--e2) double color-mix(in srgb, var(--acento) 60%, var(--noche));
+}
+
+/* Quemado: bordes chamuscados y la luz de una vela que titila */
+.quemado {
+  margin-block: var(--e3);
+  box-shadow:
+    inset 0 0 0 4px color-mix(in srgb, var(--madera) 55%, var(--papel)),
+    inset 0 0 0 8px color-mix(in srgb, var(--caramelo) 35%, var(--papel)),
+    0 -4px 0 0 var(--noche),
+    0 4px 0 0 var(--noche),
+    -4px 0 0 0 var(--noche),
+    4px 0 0 0 var(--noche),
+    8px 12px 0 0 color-mix(in srgb, var(--cielo-alto) 80%, transparent);
+}
+
+.quemado::before,
+.quemado::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, var(--noche) 0 6px, transparent 6px 10px, var(--madera) 10px 14px, transparent 14px 20px);
+  pointer-events: none;
+}
+
+.quemado::before {
+  top: -8px;
+}
+
+.quemado::after {
+  bottom: -8px;
+  background-position: 7px 0;
+}
+
+.quemado .marcoSprite {
+  animation: titila 2.4s var(--ola) infinite;
+}
+
+@keyframes titila {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 6px var(--luz-girasol));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px var(--luz-girasol));
+  }
+}
+
+/* Estandarte: tela colgada de una vara, con flecos abajo */
+.estandarte {
+  margin-block: calc(var(--e6) + var(--p)) calc(var(--e5) + var(--p));
+  border-inline: 4px solid color-mix(in srgb, var(--acento) 60%, var(--noche));
+}
+
+.estandarte::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--e4) * -1);
+  right: calc(var(--e4) * -1);
+  top: calc(var(--e4) * -1);
+  height: var(--e3);
+  background: repeating-linear-gradient(180deg, var(--caramelo) 0 4px, var(--madera) 4px 8px);
+  box-shadow:
+    0 -2px 0 0 var(--noche),
+    0 2px 0 0 var(--noche),
+    -4px 0 0 0 var(--noche),
+    4px 0 0 0 var(--noche),
+    -8px 0 0 -2px var(--girasol),
+    8px 0 0 -2px var(--girasol);
+  pointer-events: none;
+}
+
+.estandarte::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--e4) * -1);
+  height: var(--e4);
+  background:
+    repeating-linear-gradient(90deg, var(--acento) 0 4px, transparent 4px 8px),
+    repeating-linear-gradient(90deg, var(--cinta) 0 2px, transparent 2px 8px) 4px 0;
+  box-shadow: 0 -2px 0 0 var(--noche);
+  pointer-events: none;
+}
+
+.pergamino .rotulo,
+.rollo .rotulo,
+.estandarte .rotulo {
+  justify-content: center;
+}
+
+.pergamino .premio,
+.rollo .premio,
+.estandarte .premio {
+  text-align: center;
 }
 
 /* ---- Texturas del papel (franjas de color del acento, bordes duros) ---- */
@@ -683,26 +684,7 @@
     justify-content: flex-start;
     padding: var(--e3) var(--e4);
   }
-  .boleto .talon::after {
-    top: auto;
-    left: var(--e2);
-    right: var(--e2);
-    bottom: -2px;
-    width: auto;
-    height: var(--p);
-    background: repeating-linear-gradient(90deg, var(--noche) 0 var(--p), transparent var(--p) calc(var(--p) * 3));
-  }
-  .boleto .talon::before {
-    display: none;
-  }
   .sello {
     top: var(--e3);
-  }
-  .postal .talon {
-    box-shadow: none;
-  }
-  .postal .talon::after {
-    right: auto;
-    width: calc(16px * var(--escala) + var(--e6));
   }
 }

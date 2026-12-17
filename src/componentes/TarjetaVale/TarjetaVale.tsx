@@ -14,11 +14,11 @@ type Props = {
 };
 
 /**
- * Cada día tiene su propio vale: una forma de papel (modelo), una paleta, una textura,
+ * Cada día tiene su propio vale, un pergamino de ritual navideño (modelo), una paleta, una textura,
  * un adorno y un rótulo. Ningún par de días repite la combinación.
  * Para cambiar uno: edita su fila. Para un modelo o textura nuevos, defínelos también en el CSS.
  */
-type Modelo = 'boleto' | 'postal' | 'sobre' | 'cupon' | 'pergamino' | 'polaroid';
+type Modelo = 'pergamino' | 'rollo' | 'lacre' | 'quemado' | 'estandarte';
 type Textura = 'ninguna' | 'puntos' | 'cuadros' | 'rayas' | 'diagonal' | 'olas' | 'ladrillos' | 'estrellas' | 'cruces';
 
 type Diseno = {
@@ -37,11 +37,11 @@ const HUESO = 'var(--hueso)';
 const CREMA = 'var(--crema)';
 
 export const DISENOS_VALE: Diseno[] = [
-  { modelo: 'boleto', rotulo: 'Sacrificio de favor', papel: HUESO, talon: 'var(--fresa)', acento: 'var(--fresa)', cinta: 'var(--girasol)', textura: 'cuadros', adorno: 'pelota' },
-  { modelo: 'cupon', rotulo: 'Cupón de bodega', papel: CREMA, talon: 'var(--caramelo)', acento: 'var(--madera)', cinta: 'var(--rosa)', textura: 'ladrillos', adorno: 'gata' },
-  { modelo: 'polaroid', rotulo: 'Función doble', papel: CREMA, talon: 'var(--azul-noche)', acento: 'var(--fresa)', cinta: 'var(--girasol)', textura: 'estrellas', adorno: 'palomitas' },
-  { modelo: 'sobre', rotulo: 'Confesión sellada', papel: mezcla('var(--girasol)', 30), talon: 'var(--girasol-oscuro)', acento: 'var(--girasol-oscuro)', cinta: 'var(--fresa)', textura: 'rayas', adorno: 'lata' },
-  { modelo: 'pergamino', rotulo: 'Decreto del caballero', papel: mezcla('var(--hoja)', 20), talon: 'var(--azul-noche)', acento: 'var(--hoja)', cinta: 'var(--fresa)', textura: 'cruces', adorno: 'estrella' },
+  { modelo: 'pergamino', rotulo: 'Ritual del penal sagrado', papel: CREMA, talon: 'var(--fresa)', acento: 'var(--fresa)', cinta: 'var(--girasol)', textura: 'diagonal', adorno: 'pelota' },
+  { modelo: 'rollo', rotulo: 'Ofrenda de la bodega', papel: mezcla('var(--hoja)', 18), talon: 'var(--hoja)', acento: 'var(--hoja)', cinta: 'var(--fresa)', textura: 'cruces', adorno: 'campana' },
+  { modelo: 'lacre', rotulo: 'Rito de la función', papel: HUESO, talon: 'var(--azul)', acento: 'var(--azul)', cinta: 'var(--fresa)', textura: 'estrellas', adorno: 'estrella' },
+  { modelo: 'quemado', rotulo: 'Juramento a la vela', papel: mezcla('var(--girasol)', 28), talon: 'var(--girasol-oscuro)', acento: 'var(--madera)', cinta: 'var(--girasol)', textura: 'puntos', adorno: 'luna' },
+  { modelo: 'estandarte', rotulo: 'Banquete del solsticio', papel: CREMA, talon: 'var(--azul-noche)', acento: 'var(--fresa)', cinta: 'var(--hoja)', textura: 'rayas', adorno: 'baston' },
 ];
 
 /** El diseño de un día (si el día no existe, rota entre los que hay). */

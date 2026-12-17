@@ -13,7 +13,7 @@ const T = 16;
 const LADO = N * T;
 const ESQUINAS: [number, number][] = [[0, 0], [N - 1, 0], [0, N - 1], [N - 1, N - 1]];
 /** Segundos que la michi aguanta pegada a una esquina del mapa antes de quedarse ahí. */
-const AGUANTE_ESQUINA = 1.5;
+const AGUANTE_ESQUINA = 2.2;
 
 type Dir = [number, number];
 const DIRS: Dir[] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
@@ -31,7 +31,32 @@ type Estado = {
   susto: number;
   esquina: number;
   fin: null | 'atrapada' | 'esquina' | 'ganada';
+  duracion: number;
+  partículas: Particula[];
+  /** Segundos de sacudida de cámara. */
+  temblor: number;
+  /** Segundos desde que se acabó la partida (para dejar ver el final antes de cerrar). */
+  cierre: number;
+  /** Aviso "¡llegó otro!" y su posición. */
+  aviso: { t: number; x: number; y: number } | null;
+  polvo: number;
+  ultimaSardina: number;
 };
+
+type Particula = { x: number; y: number; vx: number; vy: number; vida: number; max: number; color: string; tam: number; g: number };
+const rnd = (a: number, b: number) => a + Math.random() * (b - a);
+const CONFETI = [COLOR.Y, COLOR.R, COLOR.W, COLOR.C, COLOR.H];
+
+/** Estallido de cuadritos en coordenadas de casilla (se pintan en píxeles). */
+function chispas(s: Estado, x: number, y: number, n: number, colores: string[], o: { v?: number; arriba?: number; g?: number; vida?: number; tam?: number } = {}) {
+  for (let i = 0; i < n; i++) {
+    const ang = rnd(0, Math.PI * 2);
+    const v = rnd(0.3, 1) * (o.v ?? 40);
+    const vida = rnd(0.5, 1) * (o.vida ?? 0.7);
+    s.partículas.push({ x: x * T + T / 2, y: y * T + T / 2, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v - (o.arriba ?? 0), vida, max: vida, color: colores[i % colores.length], tam: o.tam ?? (Math.random() < 0.3 ? 3 : 2), g: o.g ?? 60 });
+  }
+  if (s.partículas.length > 160) s.partículas.splice(0, s.partículas.length - 160);
+}
 
 const pos = (c: Cuerpo) => ({ x: c.tx + (c.nx - c.tx) * c.p, y: c.ty + (c.ny - c.ty) * c.p });
 
@@ -71,7 +96,7 @@ function nuevoPerro(x: number, y: number, tipo: number): Perro {
 /**
  * La michi no se queda en la esquina: la gata blanca de moño rosa y gafas recorre la cuadra
  * mientras los perros la persiguen. Si la alcanzan, o si se queda pegada a una esquina del mapa,
- * pierde. Hay que aguantar `duracion_seg` segundos. Llega un perro más a los 20 y a los 40.
+ * pierde. Hay que aguantar `duracion_seg` segundos. Llega un perro más a los 25 y a los 50.
  */
 export default function Michi({ config, iniciarPartida, enviarPuntaje }: PropsJuego<Config>) {
   const duracion = config.duracion_seg;
@@ -94,13 +119,20 @@ export default function Michi({ config, iniciarPartida, enviarPuntaje }: PropsJu
       deseo: null,
       perros: [nuevoPerro(0, 0, 0), nuevoPerro(N - 1, N - 1, 1)],
       sardina: null,
-      proximaSardina: 8,
+      proximaSardina: 6,
       susto: 0,
       esquina: 0,
       fin: null,
+      duracion,
+      partículas: [],
+      temblor: 0,
+      cierre: 0,
+      aviso: null,
+      polvo: 0,
+      ultimaSardina: -9,
     };
     setJugando(true);
-  }, [empezar]);
+  }, [empezar, duracion]);
 
   const terminar = useCallback(
     async (s: Estado) => {
@@ -141,11 +173,21 @@ export default function Michi({ config, iniciarPartida, enviarPuntaje }: PropsJu
     const c = lienzo.current?.getContext('2d');
     if (!s || !c) return;
     if (!s.fin) actualizar(s, dt, azar.current);
+    efectosVivos(s, dt);
     dibujar(c, s);
     if (s.fin) {
-      est.current = null;
-      tocar(s.fin === 'ganada' ? 'exito' : 'ladrido');
-      void terminar(s);
+      if (s.cierre === 0) {
+        tocar(s.fin === 'ganada' ? 'exito' : 'ladrido');
+        s.temblor = s.fin === 'ganada' ? 0 : 0.35;
+        const pm = pos(s.michi);
+        if (s.fin === 'ganada') for (let i = 0; i < 4; i++) chispas(s, pm.x + rnd(-2, 2), pm.y + rnd(-2, 1), 14, CONFETI, { v: 70, arriba: 50, g: 90, vida: 1.4 });
+        else chispas(s, pm.x, pm.y, 26, [COLOR.R, COLOR.W, COLOR.Y], { v: 90, g: 70, vida: 0.8 });
+      }
+      s.cierre += dt;
+      if (s.cierre > 0.9) {
+        est.current = null;
+        void terminar(s);
+      }
       return;
     }
     if (s.t >= duracion) s.fin = 'ganada';
@@ -270,12 +312,16 @@ function actualizar(s: Estado, dt: number, azar: () => number) {
   s.susto = Math.max(0, s.susto - dt);
 
   // llegan más perros
-  if (s.perros.length < 3 && s.t >= 20) {
+  if (s.perros.length < 3 && s.t >= 25) {
     s.perros.push(nuevoPerro(N - 1, 0, 2));
+    s.aviso = { t: 0, x: N - 1, y: 0 };
+    chispas(s, N - 1, 0, 12, [COLOR.W, COLOR.C], { v: 50 });
     tocar('ladrido');
   }
-  if (s.perros.length < 4 && s.t >= 40) {
+  if (s.perros.length < 4 && s.t >= 50) {
     s.perros.push(nuevoPerro(0, N - 1, 3));
+    s.aviso = { t: 0, x: 0, y: N - 1 };
+    chispas(s, 0, N - 1, 12, [COLOR.W, COLOR.C], { v: 50 });
     tocar('ladrido');
   }
 
@@ -288,7 +334,7 @@ function actualizar(s: Estado, dt: number, azar: () => number) {
     m.p = 1 - m.p;
     m.dir = deseo;
   }
-  avanzar(m, s.susto > 0 ? 7 : 5, dt, (x, y, dir) => {
+  avanzar(m, s.susto > 0 ? 7.5 : 5.3, dt, (x, y, dir) => {
     if (deseo && calle(x + deseo[0], y + deseo[1])) return deseo;
     if ((dir[0] || dir[1]) && calle(x + dir[0], y + dir[1])) return dir;
     return null;
@@ -300,6 +346,13 @@ function actualizar(s: Estado, dt: number, azar: () => number) {
     m.p = 0;
   }
   const pm = pos(m);
+
+  // polvito de las patas y bolitas de nieve que levantan al correr
+  s.polvo -= dt;
+  if (s.polvo <= 0 && (m.dir[0] || m.dir[1])) {
+    s.polvo = s.susto > 0 ? 0.05 : 0.11;
+    chispas(s, pm.x - m.dir[0] * 0.3, pm.y - m.dir[1] * 0.3 + 0.35, s.susto > 0 ? 2 : 1, s.susto > 0 ? [COLOR.Y, COLOR.W] : [COLOR.W, COLOR.C], { v: 14, g: -10, vida: 0.45, tam: 2 });
+  }
 
   // esquina: pegada a una esquina del mapa demasiado tiempo
   const cerca = ESQUINAS.some(([x, y]) => Math.abs(pm.x - x) + Math.abs(pm.y - y) <= 1.01);
@@ -316,16 +369,19 @@ function actualizar(s: Estado, dt: number, azar: () => number) {
         break;
       }
     }
-    s.proximaSardina = s.t + 11;
+    s.proximaSardina = s.t + 9;
   }
   if (s.sardina && Math.hypot(s.sardina.x - pm.x, s.sardina.y - pm.y) < 0.6) {
+    chispas(s, s.sardina.x, s.sardina.y, 22, [COLOR.Y, COLOR.W, COLOR.C], { v: 60, arriba: 20, vida: 0.8 });
     s.sardina = null;
-    s.susto = 3.5;
+    s.susto = 4.5;
+    s.ultimaSardina = s.t;
+    s.temblor = 0.12;
     tocar('bonus');
   }
 
   // perros
-  const velPerro = s.susto > 0 ? 2.4 : Math.min(4.7, 3.3 + s.t * 0.022);
+  const velPerro = s.susto > 0 ? 2.2 : Math.min(4.1, 2.9 + s.t * 0.016);
   const mt = aCalle(pm.x, pm.y);
   for (const p of s.perros) {
     avanzar(p, velPerro, dt, (x, y, dir) => {
@@ -344,8 +400,11 @@ function actualizar(s: Estado, dt: number, azar: () => number) {
         objetivo = lejos ? ESQUINAS[Math.floor(s.t / 6) % 4] : mt;
       }
       const d = distancias(objetivo[0], objetivo[1]);
+      // a veces se distraen y dan una vuelta cualquiera (la michi respira un poquito)
+      const distraido = azar() < 0.1;
       const opciones = DIRS.filter(([dx, dy]) => calle(x + dx, y + dy) && !(dx === -dir[0] && dy === -dir[1] && (dir[0] || dir[1])));
       const lista = opciones.length ? opciones : DIRS.filter(([dx, dy]) => calle(x + dx, y + dy));
+      if (distraido) return lista[Math.floor(azar() * lista.length)];
       let mejor = lista[0];
       let menor = Infinity;
       for (const o of lista) {
@@ -358,7 +417,23 @@ function actualizar(s: Estado, dt: number, azar: () => number) {
       return mejor;
     });
     const pp = pos(p);
-    if (Math.hypot(pp.x - pm.x, pp.y - pm.y) < 0.62) s.fin = 'atrapada';
+    if (Math.hypot(pp.x - pm.x, pp.y - pm.y) < 0.5) s.fin = 'atrapada';
+  }
+}
+
+/** Partículas, cámara y avisos: siguen aunque la partida ya haya terminado. */
+function efectosVivos(s: Estado, dt: number) {
+  s.temblor = Math.max(0, s.temblor - dt);
+  for (const q of s.partículas) {
+    q.vida -= dt;
+    q.vy += q.g * dt;
+    q.x += q.vx * dt;
+    q.y += q.vy * dt;
+  }
+  s.partículas = s.partículas.filter((q) => q.vida > 0);
+  if (s.aviso) {
+    s.aviso.t += dt;
+    if (s.aviso.t > 1.6) s.aviso = null;
   }
 }
 
@@ -366,10 +441,12 @@ const TECHOS = ['M', 'K', 'B', 'R', 'O', 'A'];
 
 function dibujar(c: CanvasRenderingContext2D, s: Estado) {
   c.imageSmoothingEnabled = false;
+  c.save();
+  if (s.temblor > 0) c.translate(Math.round(rnd(-1, 1) * s.temblor * 12), Math.round(rnd(-1, 1) * s.temblor * 12));
   // asfalto
   c.fillStyle = COLOR.A;
-  c.fillRect(0, 0, LADO, LADO);
-  // líneas de la pista
+  c.fillRect(-4, -4, LADO + 8, LADO + 8);
+  // líneas de la pista: se mueven despacito, como si hubiera tránsito
   c.fillStyle = COLOR.B;
   for (let i = 0; i < N; i += 3) {
     for (let k = 2; k < LADO; k += 8) {
@@ -377,7 +454,7 @@ function dibujar(c: CanvasRenderingContext2D, s: Estado) {
       c.fillRect(k, i * T + 7, 4, 2);
     }
   }
-  // manzanas: casitas con ventanas
+  // manzanas: casitas con techo nevado, luces navideñas y chimenea que humea
   let n = 0;
   for (let by = 1; by < N; by += 3)
     for (let bx = 1; bx < N; bx += 3) {
@@ -387,36 +464,180 @@ function dibujar(c: CanvasRenderingContext2D, s: Estado) {
       c.fillRect(x, y, T * 2, T * 2);
       c.fillStyle = COLOR[TECHOS[n % TECHOS.length]];
       c.fillRect(x + 2, y + 2, T * 2 - 4, T * 2 - 4);
+      // nieve en el techo, con bordes mordidos
+      c.fillStyle = COLOR.W;
+      c.fillRect(x + 2, y + 2, T * 2 - 4, 4);
+      for (let k = 0; k < 5; k++) c.fillRect(x + 2 + k * 6 + (n % 2) * 2, y + 6, 4, k % 2 ? 1 : 2);
       c.fillStyle = COLOR.N;
       c.fillRect(x + 2, y + 10, T * 2 - 4, 2);
+      // guirnalda de luces que parpadea
+      for (let k = 0; k < 6; k++) {
+        const luz = Math.floor(s.t * 2.5 + k + n) % 4;
+        c.fillStyle = [COLOR.R, COLOR.Y, COLOR.C, COLOR.H][luz];
+        c.fillRect(x + 4 + k * 5, y + 11 + (k % 2), 2, 2);
+      }
       for (let k = 0; k < 3; k++) {
-        c.fillStyle = (n + k) % 3 ? COLOR.Y : COLOR.N;
+        c.fillStyle = (n + k + Math.floor(s.t * 0.6)) % 3 ? COLOR.Y : COLOR.N;
         c.fillRect(x + 5 + k * 8, y + 16, 5, 5);
+      }
+      // chimenea con humito que sube
+      if (n % 2 === 0) {
+        c.fillStyle = COLOR.N;
+        c.fillRect(x + 22, y - 3, 5, 5);
+        c.fillStyle = COLOR.E;
+        for (let k = 0; k < 3; k++) {
+          const f = (s.t * 0.7 + k / 3 + n * 0.17) % 1;
+          const tam = 2 + Math.floor(f * 3);
+          c.fillRect(Math.round(x + 24 + Math.sin(f * 6 + n) * 3), Math.round(y - 4 - f * 12), tam, tam);
+        }
       }
       n++;
     }
-  // esquinas peligrosas
+  // esquinas peligrosas: marcas que avisan cuando la michi se acerca
+  const pm0 = pos(s.michi);
   for (const [x, y] of ESQUINAS) {
-    c.fillStyle = s.esquina > 0 && Math.floor(s.t * 8) % 2 ? COLOR.R : COLOR.N;
+    const cerca = Math.abs(pm0.x - x) + Math.abs(pm0.y - y) <= 1.01;
+    const alerta = s.esquina > 0 && cerca;
+    c.fillStyle = alerta && Math.floor(s.t * 10) % 2 ? COLOR.R : COLOR.N;
     c.fillRect(x * T + 2, y * T + 2, T - 4, T - 4);
     c.fillStyle = COLOR.A;
     c.fillRect(x * T + 4, y * T + 4, T - 8, T - 8);
+    c.fillStyle = alerta ? COLOR.R : COLOR.B;
+    c.fillRect(x * T + 7, y * T + 5, 2, 4);
+    c.fillRect(x * T + 7, y * T + 10, 2, 2);
   }
-  // sardina
-  if (s.sardina) pintar(c, 'sardina', s.sardina.x * T, s.sardina.y * T - (Math.floor(s.t * 4) % 2));
-  // perros
+  // sardina: salta, brilla y gira un destello alrededor
+  if (s.sardina) {
+    const sx = s.sardina.x * T;
+    const sy = s.sardina.y * T;
+    const bota = Math.round(Math.abs(Math.sin(s.t * 5)) * 3);
+    const pulso = Math.floor(s.t * 6) % 3;
+    c.fillStyle = COLOR.Y;
+    c.fillRect(sx + 2 - pulso, sy + 2 - pulso, 2, 2);
+    c.fillRect(sx + 12 + pulso, sy + 2 - pulso, 2, 2);
+    c.fillRect(sx + 2 - pulso, sy + 12 + pulso, 2, 2);
+    c.fillRect(sx + 12 + pulso, sy + 12 + pulso, 2, 2);
+    const a = s.t * 4;
+    c.fillStyle = COLOR.W;
+    c.fillRect(Math.round(sx + 7 + Math.cos(a) * 9), Math.round(sy + 7 + Math.sin(a) * 9), 2, 2);
+    c.fillStyle = COLOR.N;
+    c.fillRect(sx + 3, sy + 14, 10, 1);
+    pintar(c, 'sardina', sx, sy - bota);
+  }
+  // perros: sombra, saltito al correr, '!' cuando huyen
   const pasoAnim = Math.floor(s.t * 8) % 2;
   for (const p of s.perros) {
     const pp = pos(p);
-    pintar(c, pasoAnim ? `${p.tono}_paso` : p.tono, pp.x * T, pp.y * T, 1, p.dir[0] < 0);
+    const huyen = s.susto > 0;
+    const px = Math.round(pp.x * T + (huyen ? Math.sin(s.t * 40) : 0));
+    const py = Math.round(pp.y * T) - (pasoAnim && (p.dir[0] || p.dir[1]) ? 1 : 0);
+    c.fillStyle = COLOR.N;
+    c.fillRect(px + 3, Math.round(pp.y * T) + 14, 10, 2);
+    pintar(c, pasoAnim ? `${p.tono}_paso` : p.tono, px, py, 1, p.dir[0] < 0);
+    if (huyen) {
+      c.fillStyle = COLOR.Y;
+      c.fillRect(px + 7, py - 6 - (Math.floor(s.t * 6) % 2), 2, 4);
+      c.fillRect(px + 7, py - 1 - (Math.floor(s.t * 6) % 2), 2, 2);
+    }
   }
-  // michi
-  const pm = pos(s.michi);
+  // michi: sombra, rebotito al correr, aura de luz con la sardina y barrita de peligro
   const mueve = s.michi.dir[0] || s.michi.dir[1];
-  pintar(c, mueve && pasoAnim ? 'gata_paso' : 'gata', pm.x * T, pm.y * T, 1, s.michi.dir[0] < 0);
+  const salto = mueve ? Math.round(Math.abs(Math.sin(s.t * 14)) * 2) : Math.round(Math.abs(Math.sin(s.t * 3)) * 1);
+  const mx = Math.round(pm0.x * T);
+  const my = Math.round(pm0.y * T);
+  c.fillStyle = COLOR.N;
+  c.fillRect(mx + 3, my + 14, 10, 2);
   if (s.susto > 0) {
-    c.fillStyle = COLOR.Y;
-    c.fillRect(pm.x * T - 2, pm.y * T - 2, 2, 2);
-    c.fillRect(pm.x * T + T, pm.y * T + T, 2, 2);
+    // aura: cuadritos de luz que giran (se apagan de golpe al final)
+    const quedan = s.susto > 1 || Math.floor(s.t * 8) % 2;
+    if (quedan)
+      for (let k = 0; k < 6; k++) {
+        const a = s.t * 5 + (k * Math.PI) / 3;
+        c.fillStyle = k % 2 ? COLOR.Y : COLOR.W;
+        c.fillRect(Math.round(mx + 7 + Math.cos(a) * 11), Math.round(my + 7 + Math.sin(a) * 9 - salto), 2, 2);
+      }
   }
+  pintar(c, mueve && Math.floor(s.t * 8) % 2 ? 'gata_paso' : 'gata', mx, my - salto, 1, s.michi.dir[0] < 0);
+  if (s.esquina > 0) {
+    // barrita que se acaba: es el tiempo que le queda en la esquina
+    const llena = Math.max(0, 1 - s.esquina / AGUANTE_ESQUINA);
+    c.fillStyle = COLOR.N;
+    c.fillRect(mx, my - 6, 16, 4);
+    c.fillStyle = Math.floor(s.t * 10) % 2 ? COLOR.R : COLOR.Y;
+    c.fillRect(mx + 1, my - 5, Math.round(14 * llena), 2);
+  }
+
+  // copos de nieve delante de todo
+  c.fillStyle = COLOR.W;
+  for (let i = 0; i < 22; i++) {
+    const nx = (i * 41 + Math.sin(s.t * 0.9 + i) * 8 + LADO * 4) % LADO;
+    const ny = (s.t * (10 + (i % 4) * 5) + i * 37) % LADO;
+    c.fillRect(Math.round(nx), Math.round(ny), i % 5 === 0 ? 2 : 1, i % 5 === 0 ? 2 : 1);
+  }
+
+  // partículas: polvo, destellos y confeti (se encogen, no se funden)
+  for (const q of s.partículas) {
+    const tam = Math.max(1, Math.ceil(q.tam * Math.min(1, (q.vida / q.max) * 1.6)));
+    c.fillStyle = q.color;
+    c.fillRect(Math.round(q.x), Math.round(q.y), tam, tam);
+  }
+
+  // aviso de que llegó otro perro
+  if (s.aviso) {
+    const { x, y, t } = s.aviso;
+    const ax = Math.min(LADO - 40, Math.max(2, x * T - 12));
+    const ay = Math.min(LADO - 12, Math.max(2, y * T + (y === 0 ? 18 : -10) - Math.min(1, t * 4) * 0));
+    if (Math.floor(t * 8) % 2 === 0) {
+      c.fillStyle = COLOR.N;
+      c.fillRect(ax - 2, ay - 2, 40, 12);
+      c.fillStyle = COLOR.R;
+      c.font = 'bold 9px "Pixelify Sans", monospace';
+      c.textAlign = 'left';
+      c.fillText('¡OTRO PERRO!', ax, ay + 7);
+    }
+  }
+
+  // sardina cobrada: aviso grande un instante
+  if (s.t - s.ultimaSardina < 0.7) {
+    const k = (s.t - s.ultimaSardina) / 0.7;
+    c.font = 'bold 14px "Pixelify Sans", monospace';
+    c.textAlign = 'center';
+    c.fillStyle = COLOR.N;
+    c.fillText('¡SARDINA!', LADO / 2 + 1, 28 - k * 10 + 1);
+    c.fillStyle = COLOR.Y;
+    c.fillText('¡SARDINA!', LADO / 2, 28 - k * 10);
+  }
+
+  // barra de progreso: la cuadra se va iluminando
+  c.fillStyle = COLOR.N;
+  c.fillRect(0, 0, LADO, 3);
+  c.fillStyle = s.fin === 'ganada' || Math.floor(s.t * 6) % 6 ? COLOR.Y : COLOR.W;
+  c.fillRect(0, 0, Math.round(LADO * Math.min(1, s.t / s.duracion)), 2);
+
+  // marco de peligro en la esquina: corte duro, nada de transparencias a medias
+  if (s.esquina > 0 && Math.floor(s.t * 10) % 2) {
+    c.fillStyle = COLOR.R;
+    c.fillRect(0, 0, LADO, 3);
+    c.fillRect(0, LADO - 3, LADO, 3);
+    c.fillRect(0, 0, 3, LADO);
+    c.fillRect(LADO - 3, 0, 3, LADO);
+  }
+
+  // final: el cartel cae con rebote
+  if (s.fin) {
+    const k = Math.min(1, s.cierre / 0.35);
+    const esc = 0.3 + 0.7 * k + Math.sin(k * Math.PI) * 0.4;
+    const texto = s.fin === 'ganada' ? '¡SALVADA!' : s.fin === 'esquina' ? '¡ESQUINA!' : '¡ATRAPADA!';
+    c.save();
+    c.translate(LADO / 2, LADO / 2);
+    c.scale(esc, esc);
+    c.font = 'bold 26px "Pixelify Sans", monospace';
+    c.textAlign = 'center';
+    c.fillStyle = COLOR.N;
+    c.fillText(texto, 2, 10);
+    c.fillStyle = s.fin === 'ganada' ? COLOR.Y : COLOR.R;
+    c.fillText(texto, 0, 8);
+    c.restore();
+  }
+  c.restore();
 }
