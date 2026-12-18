@@ -2,9 +2,10 @@ import { type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { Sprite } from '../../sprites/Sprite';
 import { Confeti } from '../Confeti/Confeti';
+import { diaDelMes } from '../../fechas';
 import estilos from './NivelSuperado.module.css';
 
-const TEXTO = '¡Sacrificio ganado!';
+const TEXTO = '¡Codicia ganada!';
 
 /** Pantalla de victoria entre el acierto y el vale, como al pasar de nivel. */
 export function NivelSuperado({ dia, premio }: { dia: number; premio?: string }) {
@@ -26,7 +27,7 @@ export function NivelSuperado({ dia, premio }: { dia: number; premio?: string })
             </span>
           ))}
         </p>
-        <p className={estilos.dia}>Regalo del {20 + dia} de diciembre abierto</p>
+        <p className={estilos.dia}>Regalo del {diaDelMes(dia)} de diciembre abierto</p>
         {premio && <Sprite dibujo={premio} className={estilos.premio} />}
       </div>
     </div>,

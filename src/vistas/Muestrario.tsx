@@ -9,7 +9,7 @@ import { MarcoPixel } from '../componentes/MarcoPixel/MarcoPixel';
 import { TarjetaVale } from '../componentes/TarjetaVale/TarjetaVale';
 import { Sprite } from '../sprites/Sprite';
 import { SPRITES } from '../sprites/dibujos';
-import { generarArbol } from '../sprites/dibujos/sacrificios';
+import { generarArbol } from '../sprites/dibujos/codicias';
 import { PALETA } from '../sprites/paleta';
 import { DISENOS_REGALO } from '../sprites/dibujos/caja';
 import type { DiaResumen } from '../tipos';
@@ -19,15 +19,15 @@ import estilos from './Muestrario.module.css';
 const NOMBRES_DISENO = Object.keys(DISENOS_REGALO);
 const nada = () => {};
 
-const PREMIOS = ['favor', 'bolsa_bodega', 'entrada_cine', 'confesion', 'makis'];
-const ROTULOS = ['Sacrificio: un solo favor', 'Sacrificio: una sola cosa de la bodega', 'Sacrificio: una entrada al cine', 'Sacrificio: una sola confesión', 'Sacrificio: un pedido de makis'];
+const PREMIOS = ['chicles', 'galletas_rellenas', 'gomitas', 'chifles', 'helado', 'anticuchos', 'regalo', 'pollo', 'pizza', 'makis'];
+const ROTULOS = ['Codicia: 3 chicles', 'Codicia: 3 galletas rellenitas', 'Codicia: una bolsa de gomitas', 'Codicia: una bolsa grande de chifles', 'Codicia: 3 helados de menos de 5 soles', 'Codicia: 3 anticuchos', 'Codicia: una cosa a elección de la tienda', 'Codicia: 6 alitas', 'Codicia: una pizza', 'Codicia: un pedido de makis'];
 
-/** 5 días de prueba: 2 ganados, 1 por abrir y 2 cerrados. */
-const DIAS_PRUEBA: DiaResumen[] = Array.from({ length: 5 }, (_, i) => {
+/** 10 días de prueba: 2 ganados, 1 por abrir y 7 cerrados. */
+const DIAS_PRUEBA: DiaResumen[] = Array.from({ length: 10 }, (_, i) => {
   const n = i + 1;
   return {
     dia: n,
-    abre: `2026-12-${20 + n}`,
+    abre: `2026-12-${15 + n}`,
     estado: n <= 2 ? 'completado' : n === 3 ? 'disponible' : 'bloqueado',
     titulo: n <= 3 ? 'x' : null,
     tipo: n <= 3 ? 'penales' : null,
@@ -70,14 +70,14 @@ export function Muestrario() {
       </section>
 
       <section className={estilos.seccion}>
-        <h2>El árbol (2 sacrificios ganados)</h2>
-        <Arbol dias={DIAS_PRUEBA} completados={2} manana="2026-12-24" onAbrir={nada} onBloqueada={nada} />
+        <h2>El árbol (2 codicias ganadas)</h2>
+        <Arbol dias={DIAS_PRUEBA} completados={2} manana="2026-12-19" onAbrir={nada} onBloqueada={nada} />
       </section>
 
       <section className={estilos.seccion}>
-        <h2>El árbol de 0 a 5 luces</h2>
+        <h2>El árbol de 0 a 10 luces</h2>
         <div className={estilos.fila}>
-          {[0, 1, 2, 3, 4, 5].map((n) => (
+          {[0, 2, 4, 6, 8, 10].map((n) => (
             <Sprite key={n} dibujo={generarArbol(n)} escala={2} titulo={`${n} luces`} />
           ))}
         </div>
@@ -97,7 +97,7 @@ export function Muestrario() {
         <h2>Diseños de regalo</h2>
         <div className={estilos.cajas}>
           {NOMBRES_DISENO.map((d, i) => (
-            <CajaRegalo key={d} dia={{ ...DIAS_PRUEBA[2], dia: (i % 5) + 1 }} manana="" onAbrir={nada} onBloqueada={nada} diseno={d} />
+            <CajaRegalo key={d} dia={{ ...DIAS_PRUEBA[2], dia: (i % 10) + 1 }} manana="" onAbrir={nada} onBloqueada={nada} diseno={d} />
           ))}
         </div>
       </section>
@@ -136,7 +136,7 @@ export function Muestrario() {
       </section>
 
       <section className={estilos.seccion}>
-        <h2>Sacrificios</h2>
+        <h2>Codicias</h2>
         <div className={estilos.vales}>
           {PREMIOS.map((p, i) => (
             <TarjetaVale

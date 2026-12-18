@@ -1,6 +1,6 @@
-# Los 5 sacrificios bajo el árbol
-Web de 5 regalos (21 al 25 de diciembre) para Kinm, «la codicia de la loquita Kinm».
-Un árbol con 5 regalos al pie; cada regalo es un minijuego difícil y su premio es un «sacrificio»
+# Las 10 codicias bajo el árbol
+Web de 10 regalos (16 al 25 de diciembre) para Kinm, «la codicia de la loquita Kinm».
+Un árbol con 10 regalos al pie; los 5 primeros son minijuegos fáciles y medios, los 5 de Navidad difíciles, y su premio es una «codicia»
 que el caballero oscuro entrega a regañadientes. El plan está en docs/PLAN.md y el contenido en docs/CONTENIDO.md.
 
 ## Stack fijo
@@ -21,6 +21,6 @@ Pregunta antes de instalar cualquier dependencia nueva.
 ## Comandos
 - `npm run db:local` aplica migraciones a la D1 local (hazlo una vez antes de `npm run dev`).
 - `npm run dev` levanta web + API en http://localhost:5173 (usa `.dev.vars`).
-- `npm test` corre los tests del Worker (Node + `node:sqlite` como D1 falsa), incluido ganar los 5 regalos.
+- `npm test` corre los tests del Worker (Node + `node:sqlite` como D1 falsa), incluido ganar los 10 regalos.
 - `npm run contenido` revisa `docs/CONTENIDO.md` y genera `migrations/0004_dias.sql` (el contenido se cambia ahí, no en SQL).
 - `/admin` abre el panel (probar cada juego sin gastar intentos); `/muestrario` muestra sprites y componentes.

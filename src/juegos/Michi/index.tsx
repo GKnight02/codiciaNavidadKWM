@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import { aleatorio } from '../azar';
 import { COLOR, Marcador, pintar, Portada, textoDerrota, useBucle, usePartida, estilosConsola as e } from '../consola';
 import { tocar } from '../../hooks/useSonido';
+import { pintarCasa } from './casas';
 import type { PropsJuego } from '../../tipos';
 import estilos from './Michi.module.css';
 
@@ -437,8 +438,6 @@ function efectosVivos(s: Estado, dt: number) {
   }
 }
 
-const TECHOS = ['M', 'K', 'B', 'R', 'O', 'A'];
-
 function dibujar(c: CanvasRenderingContext2D, s: Estado) {
   c.imageSmoothingEnabled = false;
   c.save();
@@ -460,37 +459,7 @@ function dibujar(c: CanvasRenderingContext2D, s: Estado) {
     for (let bx = 1; bx < N; bx += 3) {
       const x = bx * T;
       const y = by * T;
-      c.fillStyle = COLOR.N;
-      c.fillRect(x, y, T * 2, T * 2);
-      c.fillStyle = COLOR[TECHOS[n % TECHOS.length]];
-      c.fillRect(x + 2, y + 2, T * 2 - 4, T * 2 - 4);
-      // nieve en el techo, con bordes mordidos
-      c.fillStyle = COLOR.W;
-      c.fillRect(x + 2, y + 2, T * 2 - 4, 4);
-      for (let k = 0; k < 5; k++) c.fillRect(x + 2 + k * 6 + (n % 2) * 2, y + 6, 4, k % 2 ? 1 : 2);
-      c.fillStyle = COLOR.N;
-      c.fillRect(x + 2, y + 10, T * 2 - 4, 2);
-      // guirnalda de luces que parpadea
-      for (let k = 0; k < 6; k++) {
-        const luz = Math.floor(s.t * 2.5 + k + n) % 4;
-        c.fillStyle = [COLOR.R, COLOR.Y, COLOR.C, COLOR.H][luz];
-        c.fillRect(x + 4 + k * 5, y + 11 + (k % 2), 2, 2);
-      }
-      for (let k = 0; k < 3; k++) {
-        c.fillStyle = (n + k + Math.floor(s.t * 0.6)) % 3 ? COLOR.Y : COLOR.N;
-        c.fillRect(x + 5 + k * 8, y + 16, 5, 5);
-      }
-      // chimenea con humito que sube
-      if (n % 2 === 0) {
-        c.fillStyle = COLOR.N;
-        c.fillRect(x + 22, y - 3, 5, 5);
-        c.fillStyle = COLOR.E;
-        for (let k = 0; k < 3; k++) {
-          const f = (s.t * 0.7 + k / 3 + n * 0.17) % 1;
-          const tam = 2 + Math.floor(f * 3);
-          c.fillRect(Math.round(x + 24 + Math.sin(f * 6 + n) * 3), Math.round(y - 4 - f * 12), tam, tam);
-        }
-      }
+      pintarCasa(c, x, y, n, s.t);
       n++;
     }
   // esquinas peligrosas: marcas que avisan cuando la michi se acerca

@@ -8,6 +8,7 @@ import { Trasfondo } from '../componentes/Trasfondo/Trasfondo';
 import { NotasCaballero, type Nota } from '../componentes/NotasCaballero/NotasCaballero';
 import { usePuntero } from '../hooks/usePuntero';
 import { useMediaQuery } from '../hooks/useMediaQuery';
+import { TOTAL_REGALOS } from '../fechas';
 import type { DiaResumen, Estado } from '../tipos';
 import comun from './vistas.module.css';
 import estilos from './Calendario.module.css';
@@ -23,7 +24,7 @@ function sumarUnDia(iso: string) {
   return new Date(Date.UTC(a, m - 1, d + 1)).toISOString().slice(0, 10);
 }
 
-/** El árbol con los 5 regalos, los sacrificios ganados y lo que se le escapó al caballero. */
+/** El árbol con los 10 regalos, las codicias ganadas y lo que se le escapó al caballero. */
 export function Calendario({ estado, onAbrir, onVales }: Props) {
   const [aviso, setAviso] = useState<{ texto: string; id: number } | null>(null);
   const [notas, setNotas] = useState<Nota[]>([]);
@@ -45,7 +46,7 @@ export function Calendario({ estado, onAbrir, onVales }: Props) {
     return () => window.removeEventListener('keydown', cerrar);
   }, [verNotas]);
 
-  // los mensajes del caballero llegan con los sacrificios ganados; se recargan al superar un día
+  // los mensajes del caballero llegan con las codicias ganadas; se recargan al superar un día
   useEffect(() => {
     let vivo = true;
     api
@@ -72,11 +73,11 @@ export function Calendario({ estado, onAbrir, onVales }: Props) {
   }
 
   const subtitulo =
-    estado.completados >= 5
-      ? 'Ganaste los 5 sacrificios. El árbol brilla (no te emociones).'
+    estado.completados >= TOTAL_REGALOS
+      ? 'Ganaste las 10 codicias. El árbol brilla (no te emociones).'
       : porAbrir === 0
         ? estado.completados === 0
-          ? 'Los regalos se abren del 21 al 25 de diciembre.'
+          ? 'Los regalos se abren del 16 al 25 de diciembre.'
           : 'Por hoy no hay más. Mañana se abre otro.'
         : porAbrir === 1
           ? 'Tienes 1 regalo por abrir'
@@ -87,7 +88,7 @@ export function Calendario({ estado, onAbrir, onVales }: Props) {
       <header className={estilos.cabecera}>
         <div className={comun.bloque}>
           <h1 className={comun.titulo}>
-            Los 5 sacrificios <em>bajo el árbol</em>
+            Las 10 codicias <em>bajo el árbol</em>
           </h1>
           <p className={comun.subtitulo}>
             La codicia de la loquita Kinm · {fechaLarga(estado.hoy)} · {subtitulo}
@@ -96,7 +97,7 @@ export function Calendario({ estado, onAbrir, onVales }: Props) {
       </header>
 
       <div className={estilos.escena}>
-        <section className={estilos.arbolZona} aria-label="Árbol con 5 regalos">
+        <section className={estilos.arbolZona} aria-label="Árbol con 10 regalos">
           <Trasfondo />
           <Ajustar ancho={ANCHO_ARBOL}>
             <Arbol dias={estado.dias} completados={estado.completados} manana={manana} onAbrir={onAbrir} onBloqueada={bloqueada} />
@@ -104,15 +105,15 @@ export function Calendario({ estado, onAbrir, onVales }: Props) {
         </section>
 
         <aside className={estilos.lado}>
-          <p className={estilos.cuenta} aria-label={`${estado.completados} de 5 sacrificios ganados`}>
-            {Array.from({ length: 5 }, (_, i) => (
+          <p className={estilos.cuenta} aria-label={`${estado.completados} de ${TOTAL_REGALOS} codicias ganadas`}>
+            {Array.from({ length: TOTAL_REGALOS }, (_, i) => (
               <span key={i} className={i < estado.completados ? estilos.luzPrendida : estilos.luz} />
             ))}
-            <span>{estado.completados}/5</span>
+            <span>{estado.completados}/{TOTAL_REGALOS}</span>
           </p>
           <div className={estilos.botones}>
             <BotonPixel icono="vale" variante="secundario" tamano={tamano} onClick={onVales} ancho>
-              Mis sacrificios
+              Mis codicias
               {estado.valesSinPedir > 0 && <span className={estilos.contador}>{estado.valesSinPedir}</span>}
             </BotonPixel>
             <BotonPixel icono="sobre" variante="noche" tamano={tamano} onClick={() => setVerNotas(true)} ancho className={estilos.soloCompacto}>

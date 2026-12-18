@@ -142,7 +142,7 @@ export function Admin({ onProbar, onSalir }: Props) {
         <>
           <div className={estilos.cifras}>
             <MarcoPixel variante="noche" relleno="chico">
-              <p className={estilos.cifra}>{completados}/5</p>
+              <p className={estilos.cifra}>{completados}/10</p>
               <p>días completados</p>
             </MarcoPixel>
             <MarcoPixel variante="noche" relleno="chico">
@@ -155,7 +155,7 @@ export function Admin({ onProbar, onSalir }: Props) {
             </MarcoPixel>
           </div>
 
-          <h2 className={estilos.seccion}>Los 5 regalos</h2>
+          <h2 className={estilos.seccion}>Los 10 regalos</h2>
           <ul className={estilos.dias}>
             {resumen.dias.map((d) => {
               const abierto = resumen.hoy >= d.abre;

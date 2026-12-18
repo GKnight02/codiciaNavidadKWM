@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PALETA } from './paleta';
 import { SPRITES } from './dibujos';
-import { generarArbol } from './dibujos/sacrificios';
+import { generarArbol } from './dibujos/codicias';
 import * as iconos from './dibujos/iconos';
 import * as caja from './dibujos/caja';
 
@@ -27,9 +27,9 @@ describe('sprites', () => {
     }
   });
 
-  it('el árbol se prende con cada sacrificio', () => {
-    for (let d = 0; d <= 5; d++) revisar(`arbol ${d}`, generarArbol(d));
-    const luces = (d: number) => generarArbol(d).join('').replace(/[^YRWC]/g, '').length;
-    for (let d = 1; d <= 5; d++) expect(luces(d)).toBeGreaterThan(luces(d - 1));
+  it('el árbol se prende con cada codicia', () => {
+    for (let d = 0; d <= 10; d++) revisar(`arbol ${d}`, generarArbol(d));
+    const luces = (d: number) => generarArbol(d).join('').replace(/[^YRWCP]/g, '').length;
+    for (let d = 1; d <= 10; d++) expect(luces(d)).toBeGreaterThan(luces(d - 1));
   });
 });

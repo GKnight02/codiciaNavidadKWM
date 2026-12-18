@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Sprite } from '../../sprites/Sprite';
-import { generarArbolCapas } from '../../sprites/dibujos/sacrificios';
+import { generarArbolCapas } from '../../sprites/dibujos/codicias';
 import { CajaRegalo } from '../CajaRegalo/CajaRegalo';
 import { Caballero } from '../Caballero/Caballero';
 import type { DiaResumen } from '../../tipos';
+import { TOTAL_REGALOS } from '../../fechas';
 import estilos from './Arbol.module.css';
 
 type Props = {
@@ -14,16 +15,21 @@ type Props = {
   onBloqueada: (d: DiaResumen) => void;
 };
 
-/** Forma de cada regalo al pie del árbol (diseños de sprites/dibujos/regalos3d.ts). */
-const FORMAS = ['clasica', 'alta', 'sombrerera', 'chata', 'pila'];
+/** Forma de cada regalo al pie del árbol (diseños de sprites/dibujos/regalos3d.ts): 10, que no se repiten en fila. */
+const FORMAS = ['clasica', 'alta', 'sombrerera', 'chata', 'pila', 'bolsa', 'sombrerera', 'larga', 'clasica', 'alta'];
 
-/** Las bolas que cuelgan delante de la copa: una por día, se prenden con el sacrificio ganado. */
+/** Las bolas que cuelgan delante de la copa: una por regalo, se prenden con la codicia ganada. */
 const COLGANTES = [
   { sprite: 'bola_roja', x: 138, y: 150, hilo: 18 },
   { sprite: 'bola_azul', x: 282, y: 196, hilo: 22 },
   { sprite: 'bola_dorada', x: 116, y: 262, hilo: 16 },
   { sprite: 'bola_rosa', x: 304, y: 306, hilo: 20 },
   { sprite: 'bola_hueso', x: 210, y: 236, hilo: 24 },
+  { sprite: 'bola_dorada', x: 232, y: 112, hilo: 14 },
+  { sprite: 'bola_rosa', x: 172, y: 196, hilo: 18 },
+  { sprite: 'bola_roja', x: 252, y: 268, hilo: 16 },
+  { sprite: 'bola_azul', x: 148, y: 332, hilo: 20 },
+  { sprite: 'bola_hueso', x: 276, y: 352, hilo: 14 },
 ];
 
 /** Copos que caen por delante del árbol, a distintas profundidades. */
@@ -43,10 +49,11 @@ function sinMovimiento() {
 }
 
 /**
- * El árbol de los 5 sacrificios, armado como cartas paradas en un mundo con profundidad: una capa
+ * El árbol de las 10 codicias, armado como cartas paradas en un mundo con profundidad: una capa
  * oscura al fondo, el cuerpo, las guirnaldas y luces al frente, la estrella que gira y las bolas que
  * se mecen. Sigue al puntero (o se mece solo). Sus luces se prenden con cada regalo superado y la
- * estrella con el último. Al pie, en arco sobre la nieve, los 5 regalos; y el caballero patrulla cerca.
+ * estrella con el último. Al pie, en dos arcos sobre la nieve (los 5 de esta semana adelante y los 5 de Navidad atrás),
+ * los 10 regalos; y el caballero patrulla cerca.
  */
 export function Arbol({ dias, completados, manana, onAbrir, onBloqueada }: Props) {
   const [destello, setDestello] = useState<0 | 1>(0);
@@ -76,7 +83,7 @@ export function Arbol({ dias, completados, manana, onAbrir, onBloqueada }: Props
 
   return (
     <div
-      className={`${estilos.escena} ${completados >= 5 ? estilos.completo : ''}`}
+      className={`${estilos.escena} ${completados >= TOTAL_REGALOS ? estilos.completo : ''}`}
       style={{ width: ANCHO_ARBOL } as CSSProperties}
       onPointerMove={seguir}
       onPointerLeave={soltar}
@@ -86,7 +93,7 @@ export function Arbol({ dias, completados, manana, onAbrir, onBloqueada }: Props
         <div className={estilos.vaiven}>
           <span className={estilos.suelo} aria-hidden="true" />
           <Sprite dibujo={capas.fondo} escala={5} className={`${estilos.capa} ${estilos.fondo}`} />
-          <Sprite dibujo={capas.cuerpo} escala={5} className={`${estilos.capa} ${estilos.cuerpo}`} titulo={`Árbol con ${completados} de 5 luces encendidas`} />
+          <Sprite dibujo={capas.cuerpo} escala={5} className={`${estilos.capa} ${estilos.cuerpo}`} titulo={`Árbol con ${completados} de 10 luces encendidas`} />
           <Sprite dibujo={capas.frente} escala={5} className={`${estilos.capa} ${estilos.frente}`} />
           <span className={estilos.laEstrella}>
             <Sprite dibujo={capas.estrella} escala={5} className={estilos.estrella} />
@@ -94,7 +101,7 @@ export function Arbol({ dias, completados, manana, onAbrir, onBloqueada }: Props
 
           {COLGANTES.map((c, i) => (
             <span
-              key={c.sprite}
+              key={i}
               className={`${estilos.colgante} ${completados > i ? estilos.prendida : ''}`}
               style={{ left: c.x, top: c.y, '--hilo': `${c.hilo}px`, '--i': i } as CSSProperties}
               aria-hidden="true"
@@ -109,13 +116,15 @@ export function Arbol({ dias, completados, manana, onAbrir, onBloqueada }: Props
             </span>
           </span>
 
-          <ol className={estilos.regalos} aria-label="Los 5 regalos">
-            {dias.map((d, i) => (
-              <li key={d.dia} className={estilos.hueco} style={{ '--i': i } as CSSProperties}>
-                <CajaRegalo dia={d} manana={manana} onAbrir={onAbrir} onBloqueada={onBloqueada} diseno={FORMAS[i % FORMAS.length]} />
-              </li>
-            ))}
-          </ol>
+          {[dias.slice(0, 5), dias.slice(5, 10)].map((fila, f) => (
+            <ol key={f} className={`${estilos.regalos} ${f === 0 ? estilos.delante : estilos.detras}`} aria-label={f === 0 ? 'Regalos del 16 al 20 de diciembre' : 'Regalos del 21 al 25 de diciembre'}>
+              {fila.map((d, i) => (
+                <li key={d.dia} className={estilos.hueco} style={{ '--i': i + f * 5 } as CSSProperties}>
+                  <CajaRegalo dia={d} manana={manana} onAbrir={onAbrir} onBloqueada={onBloqueada} diseno={FORMAS[(i + f * 5) % FORMAS.length]} />
+                </li>
+              ))}
+            </ol>
+          ))}
 
           <span className={estilos.nieve} aria-hidden="true">
             {COPOS.map((c, i) => (

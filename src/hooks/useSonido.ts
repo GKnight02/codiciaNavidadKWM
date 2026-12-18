@@ -84,6 +84,23 @@ export function tocar(nombre: NombreSonido) {
   }
 }
 
+/** Una nota suelta (para juegos con melodía propia, como los cascabeles). */
+export function tono(frecuencia: number, duracion = 0.18, tipo: OscillatorType = 'triangle', volumen = 0.09) {
+  if (silenciado) return;
+  const a = audio();
+  if (!a) return;
+  const t = a.currentTime + 0.005;
+  const osc = a.createOscillator();
+  const gan = a.createGain();
+  osc.type = tipo;
+  osc.frequency.setValueAtTime(frecuencia, t);
+  gan.gain.setValueAtTime(volumen, t);
+  gan.gain.exponentialRampToValueAtTime(0.0001, t + duracion);
+  osc.connect(gan).connect(a.destination);
+  osc.start(t);
+  osc.stop(t + duracion + 0.02);
+}
+
 export function alternarSilencio() {
   silenciado = !silenciado;
   if (!silenciado) tocar('click');

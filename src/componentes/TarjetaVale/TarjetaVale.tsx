@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { Sprite } from '../../sprites/Sprite';
 import { Caballero } from '../Caballero/Caballero';
 import type { Vale } from '../../tipos';
+import { diaDelMes } from '../../fechas';
 import estilos from './TarjetaVale.module.css';
 
 type Props = {
@@ -37,10 +38,17 @@ const HUESO = 'var(--hueso)';
 const CREMA = 'var(--crema)';
 
 export const DISENOS_VALE: Diseno[] = [
+  // regalos 1 a 5 (16 al 20 de dic): los fáciles y medios
+  { modelo: 'estandarte', rotulo: 'Tributo de la guerra de nieve', papel: mezcla('var(--fresa)', 14), talon: 'var(--fresa)', acento: 'var(--hoja)', cinta: 'var(--girasol)', textura: 'puntos', adorno: 'bola_roja' },
+  { modelo: 'lacre', rotulo: 'Pacto de la caja fuerte', papel: mezcla('var(--azul-claro)', 28), talon: 'var(--azul)', acento: 'var(--fresa)', cinta: 'var(--girasol)', textura: 'cuadros', adorno: 'corazon' },
+  { modelo: 'rollo', rotulo: 'Cuota del trineo', papel: HUESO, talon: 'var(--azul-noche)', acento: 'var(--azul)', cinta: 'var(--fresa)', textura: 'olas', adorno: 'trineo' },
+  { modelo: 'pergamino', rotulo: 'Cuota del horno', papel: CREMA, talon: 'var(--hoja)', acento: 'var(--hoja)', cinta: 'var(--fresa)', textura: 'ladrillos', adorno: 'arbolito' },
+  { modelo: 'quemado', rotulo: 'Concierto de cascabeles', papel: mezcla('var(--azul-claro)', 18), talon: 'var(--girasol)', acento: 'var(--azul-noche)', cinta: 'var(--azul)', textura: 'cruces', adorno: 'campana' },
+  // regalos 6 a 10 (21 al 25 de dic): los difíciles
   { modelo: 'pergamino', rotulo: 'Ritual del penal sagrado', papel: CREMA, talon: 'var(--fresa)', acento: 'var(--fresa)', cinta: 'var(--girasol)', textura: 'diagonal', adorno: 'pelota' },
-  { modelo: 'rollo', rotulo: 'Ofrenda de la bodega', papel: mezcla('var(--hoja)', 18), talon: 'var(--hoja)', acento: 'var(--hoja)', cinta: 'var(--fresa)', textura: 'cruces', adorno: 'campana' },
-  { modelo: 'lacre', rotulo: 'Rito de la función', papel: HUESO, talon: 'var(--azul)', acento: 'var(--azul)', cinta: 'var(--fresa)', textura: 'estrellas', adorno: 'estrella' },
-  { modelo: 'quemado', rotulo: 'Juramento a la vela', papel: mezcla('var(--girasol)', 28), talon: 'var(--girasol-oscuro)', acento: 'var(--madera)', cinta: 'var(--girasol)', textura: 'puntos', adorno: 'luna' },
+  { modelo: 'rollo', rotulo: 'Pacto de la michi', papel: mezcla('var(--hoja)', 18), talon: 'var(--hoja)', acento: 'var(--hoja)', cinta: 'var(--fresa)', textura: 'cruces', adorno: 'campana' },
+  { modelo: 'lacre', rotulo: 'Rito del escudo', papel: HUESO, talon: 'var(--azul)', acento: 'var(--azul)', cinta: 'var(--fresa)', textura: 'estrellas', adorno: 'estrella' },
+  { modelo: 'quemado', rotulo: "Brindis de la Mike's", papel: mezcla('var(--girasol)', 28), talon: 'var(--girasol-oscuro)', acento: 'var(--madera)', cinta: 'var(--girasol)', textura: 'puntos', adorno: 'luna' },
   { modelo: 'estandarte', rotulo: 'Banquete del solsticio', papel: CREMA, talon: 'var(--azul-noche)', acento: 'var(--fresa)', cinta: 'var(--hoja)', textura: 'rayas', adorno: 'baston' },
 ];
 
@@ -114,7 +122,7 @@ export function TarjetaVale({ vale, compacta, nueva, children }: Props) {
         <span className={estilos.marcoSprite}>
           <Sprite dibujo={vale.premio_sprite} titulo={vale.premio} className={estilos.sprite} />
         </span>
-        <span className={estilos.dia}>Dic {20 + vale.dia}</span>
+        <span className={estilos.dia}>Dic {diaDelMes(vale.dia)}</span>
       </div>
 
       <div className={estilos.cuerpo}>

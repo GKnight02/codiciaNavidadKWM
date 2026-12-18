@@ -1,5 +1,5 @@
 {
-  "name": "sacrificio-kinm",
+  "name": "codicia-kinm",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -9,8 +9,8 @@
     "preview": "npm run build && vite preview",
     "test": "vitest run",
     "contenido": "node scripts/contenido.ts",
-    "db:local": "wrangler d1 migrations apply sacrificio-kinm-db --local",
-    "db:remoto": "wrangler d1 migrations apply sacrificio-kinm-db --remote",
+    "db:local": "wrangler d1 migrations apply codicia-kinm-db --local",
+    "db:remoto": "wrangler d1 migrations apply codicia-kinm-db --remote",
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {

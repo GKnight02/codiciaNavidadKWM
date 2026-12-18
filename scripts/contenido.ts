@@ -1,5 +1,5 @@
 /**
- * Lee docs/CONTENIDO.md, revisa cada día y escribe la migración SQL con los 5 días.
+ * Lee docs/CONTENIDO.md, revisa cada día y escribe la migración SQL con los 10 días.
  *
  *   npm run contenido                                  → migrations/0004_dias.sql
  *   npm run contenido -- migrations/0005_cambios.sql   → otro archivo (para contenido ya publicado)
@@ -11,7 +11,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const TOTAL = 5;
+export const TOTAL = 10;
 
 export type DiaContenido = {
   dia: number;
@@ -41,6 +41,12 @@ export const CAMPOS: Record<string, Campos> = {
   trivia: { obligatorios: ['enunciado'], opcionales: ['preguntas', 'segundos', 'fallos_max'], habilidad: false },
   engano: { obligatorios: ['enunciado'], opcionales: ['meta', 'latas', 'segundos'], habilidad: false },
   shooter: { obligatorios: ['enunciado', 'duracion_seg'], opcionales: ['precision_min'], habilidad: true },
+  nieve: { obligatorios: ['enunciado', 'duracion_seg'], opcionales: ['vidas'], habilidad: true },
+  caja: { obligatorios: ['enunciado', 'intentos', 'minimo_seg'], opcionales: ['posiciones'], habilidad: true },
+  escudo: { obligatorios: ['enunciado', 'duracion_seg'], opcionales: ['vidas'], habilidad: true },
+  trineo: { obligatorios: ['enunciado', 'duracion_seg'], opcionales: ['vidas'], habilidad: true },
+  galletas: { obligatorios: ['enunciado', 'rondas', 'minimo_seg'], opcionales: ['fallos_max'], habilidad: true },
+  cascabeles: { obligatorios: ['enunciado', 'duracion_seg', 'notas'], opcionales: [], habilidad: true },
 };
 
 const DIFICULTADES = ['facil', 'medio', 'dificil'];

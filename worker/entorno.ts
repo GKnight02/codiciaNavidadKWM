@@ -27,4 +27,4 @@ export type FilaDia = {
   mensaje: string | null;
 };
 
-export const TOTAL_DIAS = 5;
+export const TOTAL_DIAS = 10;

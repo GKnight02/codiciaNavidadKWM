@@ -46,8 +46,8 @@ const sinSesionNecesaria = (v: Vista) =>
   v.v === 'admin' || v.v === 'muestrario' || (v.v === 'dia' && v.prueba);
 
 export function App() {
-  useMusica();
   const [vista, setVista] = useState<Vista>(() => rutaAVista(window.location.pathname));
+  useMusica(vista.v === 'dia');
   const { estado, cargando, sinSesion, error, recargar } = useEstado(!sinSesionNecesaria(vista));
 
   const ir = useCallback((v: Vista) => {

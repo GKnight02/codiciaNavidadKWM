@@ -1,6 +1,6 @@
 /*
  * El árbol en un mundo 3D: cada pieza es un sprite plano (carta parada) a su propia profundidad.
- * La escena mide 420 px de ancho; el árbol (64x88 a x5) mide 320x440 y los regalos van al pie, en arco.
+ * La escena mide 420 px de ancho; el árbol (64x88 a x5) mide 320x440 y los 10 regalos van al pie, en dos arcos.
  * Capas, de atrás hacia adelante: suelo de nieve, fondo oscuro, cuerpo, guirnaldas/luces, estrella,
  * bolas colgantes, caballero, regalos y nieve que cae.
  */
@@ -8,12 +8,12 @@
   --escala: 5;
   position: relative;
   isolation: isolate;
-  height: 520px;
+  height: 610px;
   perspective: 1100px;
   perspective-origin: 50% 55%;
 }
 
-/* luz cálida que respira detrás del árbol; con los 5 sacrificios brilla más */
+/* luz cálida que respira detrás del árbol; con las 5 codicias brilla más */
 .halo {
   position: absolute;
   z-index: -1;
@@ -61,22 +61,22 @@
   animation: vaiven 9s var(--ola) infinite;
 }
 
-/* piso de nieve donde se apoya todo, inclinado hacia atrás */
+/* piso de nieve donde se apoya todo: una elipse plana (no inclinada en 3D, así no corta a los regalos al cruzarlos) */
 .suelo {
   position: absolute;
   left: 50%;
-  top: 236px;
-  width: 400px;
-  height: 400px;
-  margin-left: -200px;
-  transform: rotateX(78deg) translateZ(-2px);
+  top: 430px;
+  width: 440px;
+  height: 156px;
+  margin-left: -220px;
+  transform: translateZ(-2px);
   background: radial-gradient(
-    circle,
-    var(--hueso) 0 34%,
-    var(--crema) 34% 52%,
-    color-mix(in srgb, var(--azul-claro) 70%, var(--crema)) 52% 66%,
-    color-mix(in srgb, var(--azul) 45%, transparent) 66% 72%,
-    transparent 72%
+    ellipse closest-side at 50% 50%,
+    var(--hueso) 0 48%,
+    var(--crema) 48% 74%,
+    color-mix(in srgb, var(--azul-claro) 70%, var(--crema)) 74% 93%,
+    color-mix(in srgb, var(--azul) 45%, transparent) 93% 100%,
+    transparent 100%
   );
 }
 
@@ -163,7 +163,7 @@
 .guardia {
   position: absolute;
   left: 322px;
-  top: 292px;
+  top: 246px;
   transform: translateZ(36px);
   animation: entrar 900ms var(--suave) 400ms both;
 }
@@ -173,13 +173,13 @@
   animation: patrulla 16s var(--ola) infinite;
 }
 
-/* los regalos van al pie, en arco sobre la nieve: el del medio más cerca de quien mira */
+/* los regalos van al pie, en dos arcos sobre la nieve: los 5 del 16 al 20 adelante y los 5 de Navidad atrás */
 .regalos {
   --escala: 3;
   position: absolute;
   left: 4px;
   right: 4px;
-  bottom: 64px;
+  bottom: 34px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -195,21 +195,41 @@
   animation: entrar 700ms var(--rebote) calc(500ms + var(--i) * 110ms) both;
 }
 
+/* fila de atrás: más arriba y más lejos, así los de adelante no la tapan */
+.detras {
+  bottom: 128px;
+}
+
 /* arco: ángulo y profundidad según el lugar (0 y 4 afuera, 2 al centro) */
-.hueco:nth-child(1) {
-  transform: translateZ(50px) translateY(-12px) rotateY(18deg);
+.delante .hueco:nth-child(1) {
+  transform: translateZ(60px) translateY(-12px) rotateY(18deg);
 }
-.hueco:nth-child(2) {
-  transform: translateZ(66px) translateY(-4px) rotateY(9deg);
+.delante .hueco:nth-child(2) {
+  transform: translateZ(76px) translateY(-4px) rotateY(9deg);
 }
-.hueco:nth-child(3) {
-  transform: translateZ(84px) rotateY(0deg);
+.delante .hueco:nth-child(3) {
+  transform: translateZ(94px) rotateY(0deg);
 }
-.hueco:nth-child(4) {
-  transform: translateZ(66px) translateY(-4px) rotateY(-9deg);
+.delante .hueco:nth-child(4) {
+  transform: translateZ(76px) translateY(-4px) rotateY(-9deg);
 }
-.hueco:nth-child(5) {
-  transform: translateZ(50px) translateY(-12px) rotateY(-18deg);
+.delante .hueco:nth-child(5) {
+  transform: translateZ(60px) translateY(-12px) rotateY(-18deg);
+}
+.detras .hueco:nth-child(1) {
+  transform: translateZ(30px) translateY(-8px) rotateY(14deg);
+}
+.detras .hueco:nth-child(2) {
+  transform: translateZ(40px) translateY(-2px) rotateY(7deg);
+}
+.detras .hueco:nth-child(3) {
+  transform: translateZ(50px) rotateY(0deg);
+}
+.detras .hueco:nth-child(4) {
+  transform: translateZ(40px) translateY(-2px) rotateY(-7deg);
+}
+.detras .hueco:nth-child(5) {
+  transform: translateZ(30px) translateY(-8px) rotateY(-14deg);
 }
 
 /* nieve que cae por delante, a distintas profundidades */

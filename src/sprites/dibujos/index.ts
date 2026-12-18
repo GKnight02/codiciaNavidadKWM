@@ -5,6 +5,8 @@ import { corazon, estrella, nota, pelicula, sobre, vale } from './premios';
 import { boleto, palomitas } from './cine';
 import { arbolito, arbolitoB, baston, calcetin, campana, muneco, nieve, reno, trineo } from './navidad';
 import { CUADROS_CABALLERO } from './caballero';
+import { canasta, carbon, roca } from './juegosNavidad';
+import { anticuchos, camara, chicles, chifles, cena, galletas_rellenas, gomitas, helado, microfono, osito, pizza, pollo, postre, tulipan } from './premios';
 import { banderaTregua, bolaNieve, estandarteCaballero, estandarteKinm, munecaKinm, munecoCaballero } from './batalla';
 import {
   blanco,
@@ -30,7 +32,7 @@ import {
   bolaDorada,
   bolaRosa,
   bolaHueso,
-} from './sacrificios';
+} from './codicias';
 
 /** Sprites por nombre: así premio_sprite y las configs los piden como texto. */
 export const SPRITES: Record<string, Dibujo> = {
@@ -49,7 +51,7 @@ export const SPRITES: Record<string, Dibujo> = {
   sonidoSi,
   sonidoNo,
   palomitas,
-  // los cinco sacrificios (premio_sprite de docs/CONTENIDO.md)
+  // las cinco codicias (premio_sprite de docs/CONTENIDO.md)
   favor,
   bolsa_bodega: bolsaBodega,
   entrada_cine: boleto,
@@ -88,6 +90,24 @@ export const SPRITES: Record<string, Dibujo> = {
   bola_dorada: bolaDorada,
   bola_rosa: bolaRosa,
   bola_hueso: bolaHueso,
+  // juegos navideños (días 1 a 5) y sus premios
+  carbon,
+  roca,
+  canasta,
+  tulipan,
+  osito,
+  camara,
+  cena,
+  pollo,
+  postre,
+  gomitas,
+  helado,
+  chifles,
+  microfono,
+  pizza,
+  anticuchos,
+  chicles,
+  galletas_rellenas,
   // la guerra de nieve del fondo
   bola_nieve: bolaNieve,
   muneco_caballero: munecoCaballero,

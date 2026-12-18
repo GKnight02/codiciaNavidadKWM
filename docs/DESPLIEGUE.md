@@ -1,6 +1,6 @@
 # Despliegue en Cloudflare
 
-Guía para publicar «Los 5 sacrificios bajo el árbol» y para actualizarlo con cambios pequeños.
+Guía para publicar «Las 10 codicias bajo el árbol» y para actualizarlo con cambios pequeños.
 Rama de producción: `prod`. Rama de trabajo: `dev`.
 
 Todos los comandos se corren en la raíz del proyecto.
@@ -16,12 +16,12 @@ npx wrangler login
 
 ### 2. Crear la base de datos remota
 ```
-npx wrangler d1 create sacrificio-kinm-db
+npx wrangler d1 create codicia-kinm-db
 ```
 Copia el `database_id` que imprime y pégalo en `wrangler.jsonc`, en lugar de `00000000-0000-0000-0000-000000000000`.
 
 ### 3. Revisar las variables de `wrangler.jsonc`
-- `FECHA_INICIO`: `2026-12-21` (regalo 1; el 5 cae el 25). Formato `AAAA-MM-DD`, 00:00 hora de Lima.
+- `FECHA_INICIO`: `2026-12-16` (regalo 1; el 10 cae el 25). Formato `AAAA-MM-DD`, 00:00 hora de Lima.
 - `WHATSAPP`: tu número con código de país, sin "+".
 
 ### 4. Aplicar las migraciones a la D1 remota
@@ -45,12 +45,12 @@ npx wrangler secret put FIRMA_COOKIE
 npm test
 npm run deploy
 ```
-Te da la URL `https://sacrificio-kinm.<tu-subdominio>.workers.dev`.
+Te da la URL `https://codicia-kinm.<tu-subdominio>.workers.dev`.
 
 ### 7. Probar
 - Abre la URL e ingresa con la frase de entrada.
 - Abre `/admin` con la clave de admin.
-- Comprueba que antes del 21 todos los regalos salen cerrados y que en `/admin` puedes probar cada juego sin gastar intentos.
+- Comprueba que antes del 16 todos los regalos salen cerrados y que en `/admin` puedes probar cada juego sin gastar intentos.
 
 ---
 
@@ -62,7 +62,7 @@ git push origin prod
 ```
 
 ### 2. Conectar el repo en Cloudflare
-1. Panel de Cloudflare → **Workers & Pages** → Worker `sacrificio-kinm`.
+1. Panel de Cloudflare → **Workers & Pages** → Worker `codicia-kinm`.
 2. **Settings → Builds → Connect**.
 3. Elige GitHub, autoriza y selecciona el repo de este proyecto.
 
@@ -74,7 +74,7 @@ git push origin prod
 | Deploy command | `npx wrangler deploy` |
 
 - Desactiva los builds de otras ramas (o deja `dev` sin deploy) para que solo `prod` publique.
-- El nombre del Worker en Cloudflare debe ser igual al `name` de `wrangler.jsonc` (`sacrificio-kinm`). Si no coincide, el build falla.
+- El nombre del Worker en Cloudflare debe ser igual al `name` de `wrangler.jsonc` (`codicia-kinm`). Si no coincide, el build falla.
 
 ---
 

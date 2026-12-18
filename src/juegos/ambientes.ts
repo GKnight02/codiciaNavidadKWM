@@ -63,11 +63,12 @@ export function ambienteDe(nombre: unknown): (Ambiente & { nombre: string }) | n
   return typeof nombre === 'string' && AMBIENTES[nombre] ? { ...AMBIENTES[nombre], nombre } : null;
 }
 
-/** La misma regla que el servidor: 1–10 fácil, 11–20 media, 21–25 difícil; la config puede forzarla. */
+/** La misma regla que el servidor: todo es difícil salvo que la config del día diga "facil" o "medio". */
 export function dificultadDe(config: { dificultad?: unknown } | null | undefined, dia: number): Dificultad {
   const d = config?.dificultad;
   if (d === 'facil' || d === 'medio' || d === 'dificil') return d;
-  return dia <= 10 ? 'facil' : dia <= 20 ? 'medio' : 'dificil';
+  void dia;
+  return 'dificil';
 }
 
 export const NOMBRES_DIFICULTAD: Record<Dificultad, string> = { facil: 'Fácil', medio: 'Media', dificil: 'Difícil' };

@@ -9,8 +9,10 @@ import { NivelSuperado } from '../componentes/NivelSuperado/NivelSuperado';
 import { TarjetaVale } from '../componentes/TarjetaVale/TarjetaVale';
 import { JUEGOS } from '../juegos/registro';
 import { ContextoJuego } from '../juegos/comun';
+import { dificultadDe } from '../juegos/ambientes';
 import { MediaPremio } from '../componentes/MediaPremio/MediaPremio';
 import { tocar } from '../hooks/useSonido';
+import { fechaDelRegalo as fechaDelDia } from '../fechas';
 import type { DiaDetalle, Partida, RespuestaRonda, Resultado, Vale } from '../tipos';
 import comun from './vistas.module.css';
 import estilos from './Dia.module.css';
@@ -24,10 +26,8 @@ type Props = {
   onSinSesion: () => void;
 };
 
-/** "2026-12-21" del día n (el 1 es el 21 de diciembre). */
-const fechaDelDia = (n: number) => `2026-12-${20 + n}`;
 
-/** Carga el juego del día y maneja partidas, pistas y el sacrificio ganado. */
+/** Carga el juego del día y maneja partidas, pistas y la codicia ganada. */
 export function Dia({ n, modo, onVolver, onVales, onCompletado, onSinSesion }: Props) {
   const [detalle, setDetalle] = useState<DiaDetalle | null>(null);
   const [error, setError] = useState<unknown>(null);
@@ -72,7 +72,7 @@ export function Dia({ n, modo, onVolver, onVales, onCompletado, onSinSesion }: P
       const ganado = r.vale;
       if (!r.prueba && !r.yaCompletado) avisos.current.onCompletado();
       window.clearTimeout(temporizador.current);
-      // Primero la pantalla de "nivel superado"; después, el sacrificio.
+      // Primero la pantalla de "nivel superado"; después, la codicia.
       setCelebrando(ganado.premio_sprite);
       tocar('nivel');
       temporizador.current = window.setTimeout(() => {
@@ -174,7 +174,7 @@ export function Dia({ n, modo, onVolver, onVales, onCompletado, onSinSesion }: P
 
   const Juego = JUEGOS[detalle.tipo];
   const mostrarPremio = vale && !jugarOtraVez;
-  const contexto = { dificultad: 'dificil' as const, ambiente: null };
+  const contexto = { dificultad: dificultadDe(detalle.config, n), ambiente: null };
 
   return (
     <main className={`${comun.pagina} ${comun.angosta}`}>
@@ -184,7 +184,7 @@ export function Dia({ n, modo, onVolver, onVales, onCompletado, onSinSesion }: P
         <section className={`${comun.pila} aparecer`}>
           {nuevo && <Confeti />}
           <Dialogo
-            texto={nuevo ? 'Hmph. Lo lograste. Toma, tu sacrificio:' : 'Este ya me lo ganaste. No me lo recuerdes.'}
+            texto={nuevo ? 'Hmph. Lo lograste. Toma, tu codicia:' : 'Este ya me lo ganaste. No me lo recuerdes.'}
             personaje="caballero_cruzado_sonrojo"
             nombre="Caballero oscuro"
           />
@@ -193,7 +193,7 @@ export function Dia({ n, modo, onVolver, onVales, onCompletado, onSinSesion }: P
           <div className={comun.acciones}>
             {!prueba && (
               <BotonPixel icono="vale" onClick={onVales}>
-                Mis sacrificios
+                Mis codicias
               </BotonPixel>
             )}
             <BotonPixel variante="secundario" onClick={onVolver}>

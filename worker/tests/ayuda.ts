@@ -11,7 +11,7 @@ export function nuevoEnv(extra: Partial<Env> = {}): Env {
     FRASE_ENTRADA: FRASE,
     CLAVE_ADMIN: 'clave-secreta',
     FIRMA_COOKIE: 'firma-de-prueba-con-mas-de-32-caracteres',
-    FECHA_INICIO: '2026-12-21',
+    FECHA_INICIO: '2026-12-16',
     WHATSAPP: '51999999999',
     FECHA_SIMULADA: '2026-12-25',
     ...extra,
@@ -66,6 +66,14 @@ export async function respuestaMala(env: Env, id: string): Promise<string> {
   return String((Number(buena) + 1) % 3);
 }
 
+/** La mecánica de trivia sigue en el servidor aunque el día 8 sea «escudo»: se prueba convirtiendo ese día en trivia. */
+export async function prepararTrivia(env: Env) {
+  const preguntas = Array.from({ length: 12 }, (_, i) => ({ texto: `Pregunta ${i + 1}`, opciones: ['a', 'b', 'c', 'd'], correcta: 0 }));
+  await env.DB.prepare(`UPDATE dias SET tipo = 'trivia', config = ?, respuestas = ?, puntaje_min = NULL WHERE dia = 8`)
+    .bind(JSON.stringify({ enunciado: 'x', preguntas: 10, segundos: 12, fallos_max: 1 }), JSON.stringify(preguntas))
+    .run();
+}
+
 /** Avanza el reloj que ve el servidor (Date.now). */
 export function adelantar(ms: number) {
   vi.setSystemTime(Date.now() + ms);
@@ -85,7 +93,7 @@ export async function ganarDia(env: Env, cookie: string, base: string, n: number
     }
     return r.resultado as { correcto: boolean; vale: { premio: string; mensaje: string } | null; yaCompletado?: boolean };
   }
-  const segundos = dia.tipo === 'penales' ? (dia.config.tiros ?? 5) * 2.5 : dia.config.duracion_seg;
+  const segundos = dia.tipo === 'penales' ? (dia.config.tiros ?? 5) * 2.5 : (dia.config.minimo_seg ?? dia.config.duracion_seg);
   adelantar(segundos * 1000 + 100);
   return json(env, `${base}/${n}/puntaje`, cookie, { puntaje: dia.config.meta, partida: partida.id });
 }

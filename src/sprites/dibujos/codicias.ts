@@ -1,5 +1,5 @@
 /**
- * Sprites de "Los 5 sacrificios": premios, personajes de los juegos y el árbol.
+ * Sprites de "Las 5 codicias": premios, personajes de los juegos y el árbol.
  * Se dibujan con código (rectángulos, círculos y píxeles) para poder retocarlos sin contar puntos.
  * Autocontenido a propósito (sin imports): así se puede revisar con un script suelto.
  */
@@ -213,11 +213,21 @@ function dibujarVaso() {
 
 function dibujarPelota() {
   const l = lienzo(16, 16);
-  l.circulo(8, 8, 6, 'W', 'N');
-  l.rect(7, 6, 3, 3, 'N');
-  l.px(8, 5, 'N');
-  for (const [x, y] of [[3, 5], [4, 5], [12, 5], [11, 5], [4, 11], [5, 12], [11, 12], [12, 11], [8, 2], [7, 2]]) l.px(x, y, 'N');
-  l.px(5, 4, 'C');
+  l.circulo(8, 8, 7, 'W', 'N');
+  // sombra en la parte de abajo a la derecha, para que parezca redonda
+  for (let y = 0; y < 16; y++)
+    for (let x = 0; x < 16; x++) {
+      const d = Math.hypot(x + 0.5 - 8, y + 0.5 - 8);
+      if (d < 6.4 && x + y >= 17) l.px(x, y, x + y >= 20 ? 'B' : 'C');
+    }
+  // el pentágono del centro y los cinco gajos negros que tocan el borde
+  for (const [x0, x1, y] of [[7, 8, 6], [6, 9, 7], [6, 9, 8], [7, 8, 9]] as const) l.rect(x0, y, x1 - x0 + 1, 1, 'N');
+  for (const [x, y] of [[7, 2], [8, 2], [6, 3], [9, 3], [2, 6], [2, 7], [3, 5], [13, 6], [13, 7], [12, 5], [4, 12], [5, 12], [5, 13], [11, 12], [10, 12], [10, 13]] as const) l.px(x, y, 'N');
+  // costuras desde el pentágono hacia los gajos
+  for (const [x, y] of [[7, 5], [8, 5], [7, 4], [8, 4], [5, 7], [4, 7], [4, 6], [10, 7], [11, 7], [11, 6], [6, 10], [5, 11], [9, 10], [10, 11]] as const) l.px(x, y, 'A');
+  // brillo arriba a la izquierda
+  l.px(4, 4, 'W');
+  l.px(5, 3, 'W');
   return l.fin();
 }
 
@@ -270,7 +280,7 @@ function diente(x: number, t: number): number {
   return k < 3 ? 2 : k === 3 || k === 6 ? 1 : 0;
 }
 
-/** Cada luz del árbol pertenece al guirnalda de un piso; cada regalo superado enciende las suyas. */
+/** Cada luz del árbol pertenece a la guirnalda de un piso; cada uno de los 10 regalos superados enciende las suyas. */
 function curvaGuirnalda(x: number, t: number): number {
   const m = Math.max(3, mitadArbol(pisoY(t) + 8, t) - 2);
   const u = Math.max(-1, Math.min(1, (x - CX) / m));
@@ -284,7 +294,7 @@ export const LUCES_ARBOL: { x: number; y: number; dia: number }[] = (() => {
     const n = 1 + Math.round(m / 5.5);
     for (let i = 0; i < n; i++) {
       const x = Math.round(CX - m + ((i + 0.5) * (m * 2)) / n);
-      luces.push({ x, y: curvaGuirnalda(x, t), dia: ((luces.length * 3) % 5) + 1 });
+      luces.push({ x, y: curvaGuirnalda(x, t), dia: ((luces.length * 3) % 10) + 1 });
     }
   }
   return luces;
@@ -409,8 +419,8 @@ export function generarArbolCapas(encendidos: number, destello: 0 | 1 = 0): Capa
 
   // estrella aparte, para que pueda girar sola
   const estrella = lienzo(13, 10);
-  const e = encendidos >= 5 ? (destello ? 'W' : 'Y') : 'A';
-  const brillo = encendidos >= 5 ? 'W' : 'B';
+  const e = encendidos >= 10 ? (destello ? 'W' : 'Y') : 'A';
+  const brillo = encendidos >= 10 ? 'W' : 'B';
   ESTRELLA.forEach((fila, y) =>
     [...fila].forEach((c, x) => {
       if (c === '.') return;

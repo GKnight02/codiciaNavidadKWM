@@ -28,7 +28,7 @@ const CHISPAS = Array.from({ length: 14 }, (_, i) => ({
   grande: i % 4 === 0,
 }));
 
-const LETRAS = Array.from('sacrificios');
+const LETRAS = Array.from('codicias');
 
 /** Puerta de entrada: la frase secreta crea una sesión de 60 días (cookie del servidor). */
 export function Entrada({ onEntrar }: { onEntrar: () => void }) {
@@ -91,9 +91,9 @@ export function Entrada({ onEntrar }: { onEntrar: () => void }) {
         <div className={estilos.suelo} />
       </div>
 
-      <h1 className={estilos.titulo} aria-label="Los 5 sacrificios bajo el árbol">
+      <h1 className={estilos.titulo} aria-label="Las 10 codicias bajo el árbol">
         <span className={estilos.para} aria-hidden="true">
-          Los 5
+          Los 10
         </span>{' '}
         <em aria-hidden="true">
           {LETRAS.map((l, i) => (

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Caballero } from '../Caballero/Caballero';
+import { diaDelMes } from '../../fechas';
 import estilos from './NotasCaballero.module.css';
 
 export type Nota = { dia: number; mensaje: string | null };
@@ -42,11 +43,11 @@ export function NotasCaballero({ notas, ajustada }: Props) {
       </header>
 
       {ordenadas.length === 0 ? (
-        <p className={estilos.vacio}>Gana tu primer sacrificio y quizá suelte algo. Quizá.</p>
+        <p className={estilos.vacio}>Gana tu primera codicia y quizá suelte algo. Quizá.</p>
       ) : (
         <>
           <article key={actual.dia} className={`${estilos.nota} ${indice === 0 ? estilos.reciente : ''}`} aria-live="polite">
-            <span className={estilos.dia}>Dic {20 + actual.dia}</span>
+            <span className={estilos.dia}>Dic {diaDelMes(actual.dia)}</span>
             <p className={estilos.texto}>{actual.mensaje?.trim() || `TODO: mensaje del día ${actual.dia}`}</p>
           </article>
           <nav className={estilos.paginas} aria-label="Elegir mensaje">
@@ -60,10 +61,10 @@ export function NotasCaballero({ notas, ajustada }: Props) {
                     type="button"
                     className={`${estilos.punto} ${n.dia === actual.dia ? estilos.activo : ''}`}
                     onClick={() => ir(ordenadas.findIndex((o) => o.dia === n.dia))}
-                    aria-label={`Mensaje del ${20 + n.dia} de diciembre`}
+                    aria-label={`Mensaje del ${diaDelMes(n.dia)} de diciembre`}
                     aria-current={n.dia === actual.dia ? 'true' : undefined}
                   >
-                    {20 + n.dia}
+                    {diaDelMes(n.dia)}
                   </button>
                 </li>
               ))}

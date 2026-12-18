@@ -1,7 +1,7 @@
 /**
  * Partidas: cada juego empieza pidiéndole una partida al servidor.
  *
- * - Juegos de habilidad (penales, michi, esquiva, makis, shooter): el servidor anota cuándo empezó y solo acepta
+ * - Juegos de habilidad (penales, michi, esquiva, makis, shooter, nieve, caja, trineo, galletas, cascabeles): el servidor anota cuándo empezó y solo acepta
  *   el puntaje si pasó el tiempo real que dura el juego. Cada partida sirve para un solo puntaje.
  * - Juegos de rondas (trivia, engaño): el servidor sortea cada pregunta, guarda su respuesta y
  *   el reloj; el navegador solo ve la pregunta en curso. Contestar tarde cuenta como error.
@@ -11,7 +11,7 @@ import { leerJson } from './juego';
 import { normalizar } from './respuestas';
 
 export const TIPOS_RONDA = new Set(['trivia', 'engano']);
-export const TIPOS_HABILIDAD = new Set(['penales', 'michi', 'esquiva', 'makis', 'shooter']);
+export const TIPOS_HABILIDAD = new Set(['penales', 'michi', 'esquiva', 'makis', 'shooter', 'nieve', 'caja', 'trineo', 'galletas', 'cascabeles', 'escudo']);
 
 /** Segundos acumulados mínimos (jugando muy bien) para terminar cada una de las 5 etapas de los makis. */
 const ETAPAS_MAKIS = [20, 30, 40, 58, 70];
@@ -87,6 +87,8 @@ export function reglasDe(fila: FilaDia): Reglas {
 export function duracionMinima(fila: FilaDia): number {
   const c = leerJson<Record<string, unknown>>(fila.config, {});
   if (fila.tipo === 'penales') return numero(c.tiros, 5) * 2.5;
+  // caja y galletas duran lo que dura abrirlas; lo mínimo posible es `minimo_seg`
+  if (typeof c.minimo_seg === 'number') return numero(c.minimo_seg, 15);
   return numero(c.duracion_seg, 45);
 }
 
@@ -94,7 +96,14 @@ export function duracionMinima(fila: FilaDia): number {
 export function puntajeMaximo(fila: FilaDia, transcurridoMs: number): number {
   const c = leerJson<Record<string, unknown>>(fila.config, {});
   if (fila.tipo === 'penales') return numero(c.tiros, 5);
-  if (fila.tipo === 'michi' || fila.tipo === 'esquiva') return Math.floor(transcurridoMs / 1000) + 1;
+  if (fila.tipo === 'michi' || fila.tipo === 'esquiva' || fila.tipo === 'trineo' || fila.tipo === 'escudo') return Math.floor(transcurridoMs / 1000) + 1;
+  // nieve: asoma un muñeco cada ~0,5 s como mucho (con margen: 3 por segundo)
+  if (fila.tipo === 'nieve') return Math.floor(transcurridoMs / 1000) * 3 + 3;
+  // caja: 1 si se abrió; galletas: las galletas bien hechas
+  if (fila.tipo === 'caja') return 1;
+  if (fila.tipo === 'galletas') return numero(c.rondas, 8);
+  // cascabeles: el puntaje son las notas acertadas; no hay más que las de la canción
+  if (fila.tipo === 'cascabeles') return numero(c.notas, 56);
   // makis: el puntaje son las etapas completas (de 5); cada una exige un mínimo de segundos acumulados
   if (fila.tipo === 'makis') {
     const seg = transcurridoMs / 1000 + 2.5;

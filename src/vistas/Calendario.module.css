@@ -1,7 +1,7 @@
 /*
  * La pantalla principal mide exactamente lo que mide la ventana: nada de barra para subir y bajar.
  * El árbol se encoge para caber (componentes/Ajustar) y el resto se acomoda según el espacio:
- *   - compu (ancho y alto): árbol a la izquierda; cuenta, sacrificios y mensajes del caballero a la derecha.
+ *   - compu (ancho y alto): árbol a la izquierda; cuenta, codicias y mensajes del caballero a la derecha.
  *   - celular vertical: árbol arriba y una franja abajo con la cuenta y los botones; los mensajes abren en una hoja.
  *   - celular horizontal: árbol a la izquierda y una columna angosta a la derecha.
  */
@@ -77,7 +77,7 @@
   color: var(--crema);
 }
 
-/* una lucecita por sacrificio, como las del árbol */
+/* una lucecita por codicia, como las del árbol */
 .luz,
 .luzPrendida {
   width: 12px;

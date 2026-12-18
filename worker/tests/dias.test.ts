@@ -12,8 +12,8 @@ beforeAll(() => {
 });
 afterAll(() => vi.useRealTimers());
 
-/** Los 5 días se pueden ganar desde la vista previa, como haría él antes de mandárselo. */
-describe('los 5 días se pueden ganar desde /api/admin/dias/:n', () => {
+/** Los 10 días se pueden ganar desde la vista previa, como haría él antes de mandárselo. */
+describe('los 10 días se pueden ganar desde /api/admin/dias/:n', () => {
   const env = nuevoEnv({ FECHA_SIMULADA: '2026-11-01' });
   for (const d of dias) {
     it(`día ${d.dia} · ${d.tipo}`, async () => {
@@ -25,14 +25,14 @@ describe('los 5 días se pueden ganar desde /api/admin/dias/:n', () => {
   }
 });
 
-/** Y ella los gana uno por uno, del 21 al 25. */
-describe('ella juega del 21 al 25', () => {
-  it('gana los 5 sacrificios', async () => {
+/** Y ella los gana uno por uno, del 16 al 25. */
+describe('ella juega del 16 al 25', () => {
+  it('gana las 10 codicias', async () => {
     const env = nuevoEnv({ FECHA_SIMULADA: '2026-12-25' });
     const cookie = await entrar(env);
     for (const d of dias) expect((await ganarDia(env, cookie, '/api/dias', d.dia)).correcto).toBe(true);
     const estado = await json(env, '/api/estado', cookie);
-    expect(estado.completados).toBe(5);
-    expect((await json(env, '/api/vales', cookie)).vales).toHaveLength(5);
+    expect(estado.completados).toBe(10);
+    expect((await json(env, '/api/vales', cookie)).vales).toHaveLength(10);
   });
 });

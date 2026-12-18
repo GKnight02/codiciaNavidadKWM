@@ -1,0 +1,465 @@
+/* ---------- la caja fuerte ---------- */
+.caja {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto var(--e3);
+  perspective: 1100px;
+}
+
+.interior {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--noche);
+  box-shadow: inset 0 0 0 4px var(--azul-noche);
+}
+
+.resplandor {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 55%, color-mix(in srgb, var(--girasol) 55%, transparent) 0 8deg, transparent 8deg 24deg);
+  transition: opacity 500ms steps(4);
+}
+
+.interior > :global(canvas),
+.interior > :last-child {
+  position: relative;
+  transform: scale(0.3);
+  opacity: 0;
+}
+
+.abierta .resplandor {
+  opacity: 0.9;
+  animation: girar 8s linear infinite;
+}
+
+.abierta .interior > :last-child {
+  animation: asomar 700ms var(--rebote) 380ms forwards;
+}
+
+.puerta {
+  position: relative;
+  display: grid;
+  gap: var(--e3);
+  padding: var(--e4) var(--e3) var(--e3);
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--hueso) 16%, transparent) 0 8%, transparent 8% 100%),
+    var(--azul-noche);
+  box-shadow:
+    inset 0 0 0 4px var(--azul),
+    inset 0 0 0 8px var(--noche),
+    inset 0 0 0 10px color-mix(in srgb, var(--azul-claro) 40%, var(--azul-noche)),
+    0 -4px 0 0 var(--noche),
+    0 4px 0 0 var(--noche),
+    -4px 0 0 0 var(--noche),
+    4px 0 0 0 var(--noche),
+    var(--sombra);
+  transition: transform 1100ms var(--suave);
+}
+
+.abierta .puerta {
+  transform: rotateY(-112deg);
+}
+
+.trabada .puerta {
+  animation: sacudir 520ms var(--suave) 2;
+}
+
+.remache {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--azul-claro);
+  box-shadow: 2px 2px 0 0 var(--noche);
+}
+
+.r1 { left: 8px; top: 8px; }
+.r2 { right: 8px; top: 8px; }
+.r3 { left: 8px; bottom: 8px; }
+.r4 { right: 8px; bottom: 8px; }
+
+/* testigos: una lucecita por intento */
+.testigos {
+  display: flex;
+  justify-content: center;
+  gap: var(--e2);
+}
+
+.testigo {
+  width: 14px;
+  height: 14px;
+  background: var(--noche);
+  box-shadow: inset 0 0 0 2px var(--azul), 2px 2px 0 0 var(--noche);
+  transition: background 200ms steps(1);
+}
+
+.usado {
+  background: var(--girasol-oscuro);
+  box-shadow: inset 0 0 0 2px var(--girasol), 0 0 8px var(--luz-girasol);
+}
+
+.verde {
+  background: var(--hoja);
+  box-shadow: inset 0 0 0 2px var(--hoja), 0 0 10px var(--hoja);
+  animation: parpadeo 360ms steps(2) infinite;
+}
+
+.alarma {
+  background: var(--fresa);
+  box-shadow: inset 0 0 0 2px var(--fresa), 0 0 10px var(--luz-fresa);
+  animation: parpadeo 260ms steps(2) infinite;
+}
+
+/* registro de intentos (pantallita) */
+.cuerpo {
+  padding: var(--e2);
+  background: color-mix(in srgb, var(--hoja) 14%, var(--noche));
+  box-shadow: inset 0 0 0 3px var(--noche), inset 0 0 0 5px color-mix(in srgb, var(--azul) 70%, var(--noche));
+}
+
+.registro {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-height: 92px;
+  max-height: 220px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.vacio {
+  padding: var(--e3);
+  color: var(--azul-claro);
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.fila {
+  --escala: 2;
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  align-items: center;
+  gap: var(--e2);
+  padding: 2px var(--e2);
+  background: color-mix(in srgb, var(--azul) 18%, transparent);
+  animation: entrar 360ms var(--rebote) both;
+}
+
+.numero {
+  color: var(--azul-claro);
+  font-size: 0.75rem;
+}
+
+.simbolos {
+  display: flex;
+  gap: 4px;
+}
+
+.fichas {
+  display: flex;
+  gap: 4px;
+}
+
+.ficha {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  font-size: 0.85rem;
+  box-shadow: 2px 2px 0 0 var(--noche);
+  animation: ficha 380ms var(--rebote) calc(var(--d) * 140ms + 200ms) both;
+}
+
+.fijo { background: var(--girasol); color: var(--noche); }
+.suelto { background: var(--hueso); color: var(--noche); }
+.ausente { background: var(--azul); color: var(--hueso); }
+
+.leyenda {
+  display: flex;
+  justify-content: space-around;
+  gap: var(--e2);
+  margin: var(--e2) 0 0;
+  color: var(--azul-claro);
+  font-size: 0.68rem;
+}
+
+.leyenda span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.leyenda i {
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+}
+
+.leyenda .fijo { color: var(--girasol); background: none; }
+.leyenda .suelto { color: var(--hueso); background: none; }
+.leyenda .ausente { color: var(--azul); background: none; }
+
+/* panel inferior: dial, combinación y manija */
+.panel {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: var(--e2);
+}
+
+.dial,
+.manija {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  background:
+    repeating-conic-gradient(var(--azul-claro) 0 6deg, var(--azul) 6deg 24deg);
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  transition: transform 700ms var(--elastico);
+  filter: drop-shadow(2px 2px 0 var(--noche));
+}
+
+.dial i,
+.manija i {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 4px;
+  height: 14px;
+  margin-left: -2px;
+  background: var(--fresa);
+}
+
+.manija {
+  background: var(--azul);
+}
+
+.manija::before,
+.manija::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  background: var(--azul-claro);
+}
+
+.manija::before { width: 6px; height: 36px; }
+.manija::after { width: 36px; height: 6px; }
+.manija i { top: 0; left: 0; width: 100%; height: 100%; margin: 0; background: none; box-shadow: inset 0 0 0 4px var(--noche); }
+
+.abierta .manija { transform: rotate(180deg); transition: transform 600ms var(--elastico); }
+
+.actual {
+  display: flex;
+  justify-content: center;
+  gap: var(--e2);
+}
+
+.hueco {
+  --escala: 3;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 54px;
+  padding: 0;
+  cursor: pointer;
+  background: var(--noche);
+  box-shadow: inset 0 0 0 3px var(--azul), 2px 2px 0 0 var(--noche);
+}
+
+.lleno {
+  background: color-mix(in srgb, var(--girasol) 14%, var(--noche));
+  box-shadow: inset 0 0 0 3px var(--girasol-oscuro), 0 0 8px color-mix(in srgb, var(--girasol) 40%, transparent);
+}
+
+.pop {
+  display: grid;
+  animation: pop 320ms var(--rebote);
+}
+
+/* ---------- teclas ---------- */
+.paleta {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--e2);
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto var(--e3);
+}
+
+.simbolo {
+  --escala: 2;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  cursor: pointer;
+  background: var(--hueso);
+  box-shadow:
+    0 -4px 0 0 var(--noche),
+    0 4px 0 0 var(--noche),
+    -4px 0 0 0 var(--noche),
+    4px 0 0 0 var(--noche),
+    var(--sombra);
+  transition: transform 140ms var(--rebote);
+}
+
+.simbolo:not(:disabled):hover { transform: translateY(-3px); }
+.simbolo:not(:disabled):active { transform: translateY(2px); }
+.simbolo:disabled { cursor: default; opacity: 0.6; }
+.puesto { background: color-mix(in srgb, var(--azul-claro) 55%, var(--hueso)); opacity: 0.55; }
+
+.probar {
+  display: block;
+  min-width: 200px;
+  margin: 0 auto var(--e3);
+  padding: var(--e3) var(--e4);
+  color: var(--noche);
+  font: inherit;
+  cursor: pointer;
+  background: var(--girasol);
+  box-shadow:
+    0 -4px 0 0 var(--noche),
+    0 4px 0 0 var(--noche),
+    -4px 0 0 0 var(--noche),
+    4px 0 0 0 var(--noche),
+    var(--sombra);
+  transition: transform 140ms var(--rebote);
+}
+
+.probar:not(:disabled):hover { transform: translateY(-2px); }
+.probar:not(:disabled):active { transform: translateY(3px); }
+.probar:disabled { cursor: default; opacity: 0.5; }
+
+/* ---------- libreta ---------- */
+.libreta {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  padding: var(--e2) var(--e3);
+  color: var(--noche);
+  background: var(--crema);
+  box-shadow: 0 -4px 0 0 var(--noche), 0 4px 0 0 var(--noche), -4px 0 0 0 var(--noche), 4px 0 0 0 var(--noche), var(--sombra);
+  background-image: repeating-linear-gradient(transparent 0 19px, color-mix(in srgb, var(--azul) 35%, transparent) 19px 20px);
+}
+
+.libretaTitulo {
+  margin: 0 0 var(--e2);
+  font-size: 0.72rem;
+}
+
+.notas {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--e2);
+}
+
+.nota {
+  --escala: 2;
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  cursor: pointer;
+  background: color-mix(in srgb, var(--hueso) 70%, transparent);
+  box-shadow: inset 0 0 0 2px var(--madera);
+}
+
+.marca {
+  position: absolute;
+  right: 1px;
+  top: 1px;
+  width: 12px;
+  height: 12px;
+}
+
+.duda .marca::after {
+  content: '?';
+  position: absolute;
+  inset: 0;
+  color: var(--madera);
+  font-size: 0.7rem;
+  line-height: 12px;
+  text-align: center;
+}
+
+.esta { box-shadow: inset 0 0 0 3px var(--hoja); }
+.esta .marca { background: var(--hoja); clip-path: polygon(0 55%, 22% 35%, 40% 60%, 80% 8%, 100% 28%, 40% 100%); }
+.no { opacity: 0.5; box-shadow: inset 0 0 0 3px var(--fresa); }
+.no :global(canvas) { filter: grayscale(1); }
+.no .marca { background: var(--fresa); clip-path: polygon(10% 0, 50% 40%, 90% 0, 100% 10%, 60% 50%, 100% 90%, 90% 100%, 50% 60%, 10% 100%, 0 90%, 40% 50%, 0 10%); }
+
+.frase {
+  min-height: 1.6em;
+  margin: var(--e3) 0 0;
+  text-align: center;
+  color: var(--girasol);
+}
+
+@keyframes pop {
+  0% { transform: scale(0.2) rotate(-12deg); }
+  60% { transform: scale(1.25) rotate(4deg); }
+  100% { transform: none; }
+}
+
+@keyframes ficha {
+  from { opacity: 0; transform: translateY(-14px) scale(0.4); }
+}
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateX(-16px); }
+}
+
+@keyframes parpadeo {
+  50% { opacity: 0.35; }
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes asomar {
+  0% { opacity: 0; transform: scale(0.3) translateY(24px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes sacudir {
+  20% { transform: translateX(-8px) rotate(-1deg); }
+  40% { transform: translateX(8px) rotate(1deg); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .puerta,
+  .dial,
+  .manija,
+  .fila,
+  .ficha,
+  .pop,
+  .resplandor,
+  .testigo,
+  .verde,
+  .alarma,
+  .simbolo,
+  .probar,
+  .interior > :last-child {
+    animation: none;
+    transition: none;
+  }
+  .abierta .interior > :last-child {
+    opacity: 1;
+    transform: none;
+  }
+}

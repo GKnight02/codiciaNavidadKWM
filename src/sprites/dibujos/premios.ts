@@ -606,6 +606,106 @@ export const helado = [
   '........N.......',
 ];
 
+/** Bolsa grande de chifles: cierre fresa dentado y las láminas doradas asomando. */
+export const chifles = [
+  '................',
+  '...OYOYYOYO.....',
+  '..NYYOYYOYYN....',
+  '.NNNNNNNNNNNNN..',
+  '.NRNRNRNRNRNRN..',
+  '.NRRRRRRRRRRRN..',
+  '.NRYYYYYYYYYRN..',
+  '.NRYOOYYOOYYRN..',
+  '.NRYYOYYYOYYRN..',
+  '.NRYYYYYYYYYRN..',
+  '.NRYOYYOOYYORN..',
+  '.NRRYYYYYYYRRN..',
+  '.NRRRRRRRRRRRN..',
+  '..NRRRRRRRRRN...',
+  '...NNNNNNNNN....',
+  '................',
+];
+
+/** Pizza entera vista desde arriba, con una porción levantada y pepperoni. */
+export const pizza = [
+  '................',
+  '....NNNNNNNN....',
+  '..NNKKKKKKKKNN..',
+  '.NKKYYYYYYYYKKN.',
+  '.NKYYRRYYYRRYKN.',
+  'NKYYYRRYYYRRYYKN',
+  'NKYYYYYYYYYYYYKN',
+  'NKYRRYYYRRYYYYKN',
+  'NKYRRYYYRRYYRRKN',
+  'NKYYYYYYYYYYRRKN',
+  'NKYYYRRYYYYYYYKN',
+  '.NKYYRRYYRRYYKN.',
+  '.NKKYYYYYRRYKKN.',
+  '..NNKKKKKKKKNN..',
+  '....NNNNNNNN....',
+  '................',
+];
+
+/** Tres galletas rellenas apiladas: tapa oscura, crema blanca. */
+export const galletas_rellenas = [
+  '................',
+  '................',
+  '...NNNNNNNNNN...',
+  '..NMMMMMMMMMMN..',
+  '..NMNMMNMMNMMN..',
+  '..NNNNNNNNNNNN..',
+  '..NWWWWWWWWWWN..',
+  '..NNNNNNNNNNNN..',
+  '.NNNNNNNNNNNNNN.',
+  '.NMMMMMMMMMMMMN.',
+  '.NMNMMNMMNMMNMN.',
+  '.NNNNNNNNNNNNNN.',
+  '.NWWWWWWWWWWWWN.',
+  '.NNNNNNNNNNNNNN.',
+  '................',
+  '................',
+];
+
+/** Tres anticuchos: palitos con trozos de carne dorada y un choclito. */
+export const anticuchos = [
+  '................',
+  '..N..........N..',
+  '.NMN........NMN.',
+  '..NNNNNNNNNNNN..',
+  '..NMKKMKKMKKMN..',
+  '..NKOKKOKKOKKN..',
+  '..NNNNNNNNNNNN..',
+  '..NMKKMKKMKKMN..',
+  '..NKOKKOKKOKKN..',
+  '..NNNNNNNNNNNN..',
+  '..NMKKMKKMKKMN..',
+  '..NKOKKOKKOKKN..',
+  '..NNNNNNNNNNNN..',
+  '.NMN........NMN.',
+  '..N..........N..',
+  '................',
+];
+
+/** Paquetito de chicles: cinco pastillas en blister, con un envoltorio fresa. */
+export const chicles = [
+  '................',
+  '..NNNNNNNNNNNN..',
+  '.NRRRRRRRRRRRRN.',
+  '.NRWWRWWRWWRWRN.',
+  '.NRRRRRRRRRRRRN.',
+  '.NNNNNNNNNNNNNN.',
+  '.NCCNCCNCCNCCCN.',
+  '.NCWNCWNCWNCWCN.',
+  '.NCCNCCNCCNCCCN.',
+  '.NNNNNNNNNNNNNN.',
+  '.NCCNCCNCCNCCCN.',
+  '.NCWNCWNCWNCWCN.',
+  '.NCCNCCNCCNCCCN.',
+  '..NNNNNNNNNNNN..',
+  '................',
+  '................',
+];
+
 /** Taza humeante con corazón: el desayuno. */
 export const taza = [
   '................',

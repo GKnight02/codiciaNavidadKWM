@@ -1,4 +1,4 @@
-# Contenido de los 5 días — Los 5 sacrificios bajo el árbol
+# Contenido de los 10 días — Las 10 codicias bajo el árbol
 
 Dec 17, 2026 · GKnight
 
@@ -17,28 +17,213 @@ Cada bloque JSON de un día es una fila de la tabla `dias`. **Este archivo es la
 
 ## Reglas generales
 
-- Todo es **difícil**. La primera pista aparece recién tras **5 partidas perdidas**; la siguiente, 3 derrotas después.
+- Los días 6 al 10 son **difíciles**; los días 1 al 5 llevan `"dificultad": "facil"` o `"medio"` en su config. La primera pista aparece recién tras **5 partidas perdidas**; la siguiente, 3 derrotas después.
   No hay botón de "pedir ayuda".
 - Cada juego empieza pidiéndole una **partida** al servidor:
-  - `penales`, `michi`, `esquiva`, `makis`, `shooter` (habilidad): el servidor solo acepta el puntaje si pasó el tiempo real del juego
+  - `penales`, `michi`, `esquiva`, `makis`, `shooter`, `escudo`, `nieve`, `caja`, `trineo`, `galletas`, `cascabeles` (habilidad): el servidor solo acepta el puntaje si pasó el tiempo real del juego
     y cada partida sirve una sola vez. `puntaje_min` es la meta.
   - `trivia`, `engano` (rondas): el servidor manda una pregunta a la vez, con reloj, y guarda la respuesta.
     `respuestas` es la lista privada de preguntas o frases; nunca llega al navegador.
 - `correcta` en trivia es el **índice** de la opción buena (0 = la primera). El servidor baraja las opciones.
 
-| Día | Fecha | Tipo | Juego | Sacrificio |
-|---|---|---|---|---|
-| 1 | 21 dic | penales | Penales contra el arquero oscuro (5 de 5) | Un solo favor |
-| 2 | 22 dic | michi | La michi no se queda en la esquina (70 s) | Una sola cosa de la bodega |
-| 3 | 23 dic | trivia | Trivia del multiverso (10 preguntas, 12 s, 1 error) | Una entrada al cine |
-| 4 | 24 dic | esquiva | Ni una Mike's: esquiva las latas (45 s, 3 tragos) | Una sola confesión |
-| 5 | 25 dic | makis | El pedido de makis: 5 etapas con 3 vidas cada una | Un pedido de makis |
+| Día | Fecha | Tipo | Dificultad | Juego | Codicia |
+|---|---|---|---|---|---|
+| 1 | 16 dic | nieve | fácil | Guerra de nieve (18 puntos, 30 s) | 3 chicles |
+| 2 | 17 dic | caja | fácil | La caja fuerte (4 de 6 símbolos, 9 intentos) | 3 galletas rellenitas |
+| 3 | 18 dic | trineo | media | La carrera del trineo (45 s, 3 vidas) | Una bolsa de gomitas |
+| 4 | 19 dic | galletas | media | El horno de galletas (7 de 9, 2 fallos) | Una bolsa grande de chifles |
+| 5 | 20 dic | cascabeles | media | Ritmo de cascabeles (40 de 56 notas) | 3 helados de menos de 5 soles |
+| 6 | 21 dic | penales | difícil | Penales contra el arquero oscuro (5 de 5) | 3 anticuchos |
+| 7 | 22 dic | michi | difícil | La michi no se queda en la esquina (70 s) | Una cosa a elección de la tienda |
+| 8 | 23 dic | escudo | difícil | El escudo del héroe (40 s, 3 vidas) | 6 alitas |
+| 9 | 24 dic | esquiva | difícil | Ni una Mike's: esquiva las latas (45 s, 3 tragos) | Una pizza |
+| 10 | 25 dic | makis | difícil | El pedido de makis: 5 etapas con 3 vidas cada una | Un pedido de makis |
 
-### Día 1 · penales
+## Los 5 regalos fáciles y medios (16 al 20 de dic)
+
+Empiezan antes que los otros 5 y son más amables: **2 fáciles y 3 medios**. Todos son de habilidad
+(`respuestas: null`) y llevan `"dificultad"` en la config. Las pistas llegan igual tras 5 derrotas.
+Los premios van de lo más barato a lo más caro (de unos S/ 3 a unos S/ 50) y son para Kinm y sus dos amigas: los primeros son golosinas y antojos para compartir entre las tres. Los mensajes del caballero ya están escritos (tono tsundere, hablándoles a Kinm y a sus amigas).
+
+### Ideas de premios (para cambiar el que no te guste)
+
+| Idea | Cuánto cuesta (aprox.) | Sprite |
+|---|---|---|
+| Una bolsa de gomitas | S/ 5–8 | `gomitas` |
+| 3 helados de menos de 5 soles | S/ 10–15 | `helado` |
+| Una bolsa grande de chifles | S/ 8–12 | `chifles` |
+| 4 piezas de alitas | S/ 15–25 | `pollo` |
+| Un favor chiquito (el que pida, dentro de lo razonable) | gratis | `favor` |
+| Un postre de 10 soles | S/ 10 | `postre` |
+| 3 anticuchos | S/ 10–15 | `anticuchos` |
+| 3 chicles | S/ 2–4 | `chicles` |
+| 6 alitas | S/ 25–35 | `pollo` |
+| Ramito de flores o un peluchito | S/ 30–60 | `tulipan`, `osito` |
+| Sesión de fotos (con fotógrafo o en un estudio) | S/ 100–250 | `camara` |
+| Una pizza (para los tres) | S/ 25–40 | `pizza` |
+| 3 galletas rellenitas | S/ 3–6 | `galletas_rellenas` |
+| Karaoke con pizza | S/ 80–150 | `microfono` |
+| Entradas a un concierto, obra o show | S/ 100–300 | `pelicula` |
+| Tarde de spa: masaje, uñas o skincare | S/ 100–250 | `postre` |
+| Un perfume o body splash a elección (con tope) | S/ 100–200 | `vale` |
+| Una escapada de un día (mapa, almuerzo y paseo) | S/ 150–400 | `mapa` |
+| Caja de chocolates finos y una vela | S/ 60–120 | `ferrero` |
+
+### Día 1 · nieve
+
+Guerra de nieve en un parque: el caballero y Kinm asoman detrás del farol, el árbol, el arbusto, la banca y el basurero.
+Se toca donde asoma el caballero para tirarle una bola; a Kinm no se le tira (quita una vida, tienes 3). Todo se acelera con el tiempo. Gana quien junte `puntaje_min` puntos.
 
 ```json
 {
   "dia": 1,
+  "titulo": "Guerra de nieve",
+  "tipo": "nieve",
+  "config": {
+    "enunciado": "El caballero oscuro y Kinm se esconden por el parque: detrás del farol, del árbol, del arbusto, de la banca y del basurero. Tócalo cuando asome para tirarle una bola de nieve. A Kinm, no. Haz 18 puntos en 30 segundos.",
+    "dificultad": "facil",
+    "duracion_seg": 30,
+    "vidas": 3
+  },
+  "respuestas": null,
+  "puntaje_min": 18,
+  "pistas": [
+    "Mira primero quién asoma y toca después: la muñeca de Kinm tiene el cabello rosa.",
+    "Los muñecos se esconden rápido; no esperes a que se asomen del todo."
+  ],
+  "premio": "Codicia: 3 chicles",
+  "premio_sprite": "chicles",
+  "media_premio": null,
+  "mensaje": "Tsk… les diste a mis muñecos y ni te despeinaste. Toma: 3 chicles, uno para ti y uno para cada amiga. Y no, no los compré pensando en ustedes. Estaban en la caja del súper y ya. Sí, claro."
+}
+```
+
+### Día 2 · caja
+
+La caja fuerte: el código tiene 4 símbolos distintos elegidos entre 6 (estrella, corazón, campana, bastón, arbolito, bola).
+Se prueba una combinación por intento; luz dorada = símbolo en su lugar, luz blanca = está en el código pero en otro lugar.
+Se abre en `intentos` intentos o se traba. El código sale de la semilla de la partida.
+
+```json
+{
+  "dia": 2,
+  "titulo": "La caja fuerte",
+  "tipo": "caja",
+  "config": {
+    "enunciado": "El caballero guardó tu premio en una caja fuerte. El código tiene 4 símbolos distintos, elegidos entre 6. Ábrela en 9 intentos o se traba para siempre.",
+    "dificultad": "facil",
+    "intentos": 9,
+    "posiciones": 4,
+    "minimo_seg": 20
+  },
+  "respuestas": null,
+  "puntaje_min": 1,
+  "pistas": [
+    "Empieza probando cuatro símbolos distintos y fíjate cuántas luces dan; luego cambia solo uno por intento.",
+    "Una luz blanca significa que el símbolo está en el código, solo que en otro hueco: muévelo."
+  ],
+  "premio": "Codicia: 3 galletas rellenitas",
+  "premio_sprite": "galletas_rellenas",
+  "media_premio": null,
+  "mensaje": "Abriste la caja fuerte… qué suerte tan sospechosa. Bueno: 3 galletas rellenitas, una para cada una de ustedes. No peleen por la de crema. Ni que me importara."
+}
+```
+
+### Día 3 · trineo
+
+Carrera de trineo por la nieve: salta (toca la pantalla, espacio o flecha arriba) las rocas, los muñecos de nieve y los
+postes. Cada 5 estrellas recuperas una vida. La velocidad sube. Aguanta `duracion_seg` segundos con 3 vidas.
+
+```json
+{
+  "dia": 3,
+  "titulo": "La carrera del trineo",
+  "tipo": "trineo",
+  "config": {
+    "enunciado": "El trineo no frena: salta todo lo que se cruce. Cada 5 estrellas recuperas una vida. Aguanta 45 segundos.",
+    "dificultad": "medio",
+    "duracion_seg": 45,
+    "vidas": 3
+  },
+  "respuestas": null,
+  "puntaje_min": 45,
+  "pistas": [
+    "Mantén apretado el salto para ir más alto y más lejos; suéltalo para caer rápido.",
+    "No saltes demasiado pronto: espera a que el obstáculo esté cerca."
+  ],
+  "premio": "Codicia: una bolsa de gomitas",
+  "premio_sprite": "gomitas",
+  "media_premio": null,
+  "mensaje": "Saltaste todo ese camino sin volcar… ni modo. Una bolsa de gomitas, para ti y tus amigas. No te las acabes tú sola, codiciosa. Y no, no las elegí pensando en ustedes. Ni lo sueñes."
+}
+```
+
+### Día 4 · galletas
+
+El horno de galletas: un marcador va y viene sobre una barra con una franja dorada (el punto exacto). Se toca para sacar la galleta:
+antes de la franja sale cruda, después sale quemada. Cada galleta va más rápido y con la franja más angosta y en otro lugar.
+
+```json
+{
+  "dia": 4,
+  "titulo": "El horno de galletas",
+  "tipo": "galletas",
+  "config": {
+    "enunciado": "Las galletas se hornean solas y tú decides cuándo sacarlas: toca justo cuando el marcador pase por la franja dorada. Saca bien 7 de 9 sin pasarte de 2 fallos.",
+    "dificultad": "medio",
+    "rondas": 9,
+    "fallos_max": 2,
+    "minimo_seg": 12
+  },
+  "respuestas": null,
+  "puntaje_min": 7,
+  "pistas": [
+    "No persigas al marcador: espera a que entre a la franja y toca cuando vaya por la mitad.",
+    "Cuenta el ritmo de una vuelta completa antes de tocar: cada galleta va igual de rápido que la siguiente."
+  ],
+  "premio": "Codicia: una bolsa grande de chifles",
+  "premio_sprite": "chifles",
+  "media_premio": null,
+  "mensaje": "Hornear galletas tan bien… qué pesada. Te toca una bolsa grande de chifles. Grande, para que tus amigas y tú no peleen por el último. Y no, no la elegí pensando en ustedes. Para nada."
+}
+```
+
+### Día 5 · cascabeles
+
+Ritmo con cuatro cascabeles (teclas D F J K, o toca cada carril). Las notas bajan y hay que tocarlas al llegar a la línea.
+Hay `notas` notas en total y necesitas `puntaje_min`. Cada acierto suena en la escala y arma la canción.
+
+```json
+{
+  "dia": 5,
+  "titulo": "Ritmo de cascabeles",
+  "tipo": "cascabeles",
+  "config": {
+    "enunciado": "Cuatro cascabeles, 56 notas. Toca cada uno justo cuando llegue a la línea. Necesitas acertar 40.",
+    "dificultad": "medio",
+    "duracion_seg": 40,
+    "notas": 56
+  },
+  "respuestas": null,
+  "puntaje_min": 40,
+  "pistas": [
+    "No mires las notas de lejos: mira la línea y toca cuando lleguen.",
+    "En el celular usa dos dedos, uno para cada mitad de la pantalla."
+  ],
+  "premio": "Codicia: 3 helados de menos de 5 soles",
+  "premio_sprite": "helado",
+  "media_premio": null,
+  "mensaje": "Sigues el ritmo mejor de lo que pensaba. Tres helados, uno para cada una, de menos de 5 soles, que no soy un banco. Elijan el sabor rápido, antes de que se derritan o de que me arrepienta. Y no creas que me importa cuál escojan. Para nada."
+}
+```
+
+## Los 5 regalos difíciles (21 al 25 de dic)
+
+### Día 6 · penales
+
+```json
+{
+  "dia": 6,
   "titulo": "Penales contra el arquero oscuro",
   "tipo": "penales",
   "config": {
@@ -51,18 +236,18 @@ Cada bloque JSON de un día es una fila de la tabla `dias`. **Este archivo es la
     "El arquero se tira hacia donde más pateas: no repitas el mismo lado.",
     "En la barra de fuerza solo vale la franja verde: ni más ni menos."
   ],
-  "premio": "Sacrificio: un solo favor",
-  "premio_sprite": "favor",
+  "premio": "Codicia: 3 anticuchos",
+  "premio_sprite": "anticuchos",
   "media_premio": null,
-  "mensaje": "Tch… lo metiste de pura suerte. Bueno, un favor. UNO. Y no te acostumbres a que esté para ti."
+  "mensaje": "Tch… cinco de cinco, seguro que de pura suerte. Bueno: 3 anticuchos, uno para cada una de ustedes. Con su ají, y ni se te ocurra pedir un cuarto. Y no se acostumbren."
 }
 ```
 
-### Día 2 · michi
+### Día 7 · michi
 
 ```json
 {
-  "dia": 2,
+  "dia": 7,
   "titulo": "La michi no se queda en la esquina",
   "tipo": "michi",
   "config": {
@@ -75,73 +260,50 @@ Cada bloque JSON de un día es una fila de la tabla `dias`. **Este archivo es la
     "Los perros cortan camino: no corras mucho rato en línea recta.",
     "Las esquinas del mapa son trampas: quédate cerca del centro y usa las sardinas."
   ],
-  "premio": "Sacrificio: una sola cosa de la bodega",
-  "premio_sprite": "bolsa_bodega",
+  "premio": "Codicia: una cosa a elección de la tienda",
+  "premio_sprite": "regalo",
   "media_premio": null,
-  "mensaje": "Ni yo pude dejarte en una esquina, así que los perros tampoco… Una cosa de la bodega. Elige bien, que no soy banco."
+  "mensaje": "Ni yo pude dejarte en una esquina, así que los perros tampoco… Una cosa de la tienda, la que elijan entre las tres. UNA. Con tope, que no soy un banco. Pónganse de acuerdo rápido."
 }
 ```
 
-### Día 3 · trivia
+### Día 8 · escudo
+
+El escudo del héroe: cuatro drones del villano disparan rayos desde arriba, abajo y los costados de una azotea. Se sube el escudo
+hacia donde viene cada rayo (flechas, WASD o tocando ese lado) y se baja solo en menos de un segundo, así que hay que subirlo a tiempo.
+Los rayos desviados vuelven y revientan al dron. Gana quien aguanta `duracion_seg` segundos con 3 vidas.
 
 ```json
 {
-  "dia": 3,
-  "titulo": "Trivia del multiverso",
-  "tipo": "trivia",
+  "dia": 8,
+  "titulo": "El escudo del héroe",
+  "tipo": "escudo",
   "config": {
-    "enunciado": "10 preguntas de Marvel, 12 segundos cada una. Solo puedes fallar una.",
-    "preguntas": 10,
-    "segundos": 12,
-    "fallos_max": 1
+    "enunciado": "Los drones del villano disparan desde los cuatro lados de la azotea. Sube el escudo hacia donde viene cada rayo, pero ojo: se baja solo. Aguanta 40 segundos con 3 vidas.",
+    "duracion_seg": 40,
+    "vidas": 3
   },
-  "respuestas": [
-    { "texto": "¿Cuál fue la primera película del Universo Cinematográfico de Marvel?", "opciones": ["Iron Man", "El increíble Hulk", "Thor", "Capitán América: El primer vengador"], "correcta": 0 },
-    { "texto": "¿Qué Gema del Infinito estaba dentro del Teseracto?", "opciones": ["Espacio", "Mente", "Realidad", "Poder"], "correcta": 0 },
-    { "texto": "¿Qué Gema del Infinito tenía el cetro de Loki?", "opciones": ["Mente", "Alma", "Tiempo", "Espacio"], "correcta": 0 },
-    { "texto": "¿En qué planeta estaba la Gema del Alma?", "opciones": ["Vormir", "Xandar", "Morag", "Titán"], "correcta": 0 },
-    { "texto": "¿Cómo se llama el hacha que Thor forja en Nidavellir?", "opciones": ["Stormbreaker", "Gungnir", "Hofund", "Jarnbjorn"], "correcta": 0 },
-    { "texto": "¿Cómo se llama la inteligencia artificial del traje que Tony le da a Spider-Man en De regreso a casa?", "opciones": ["Karen", "FRIDAY", "EDITH", "JARVIS"], "correcta": 0 },
-    { "texto": "¿Qué inteligencia artificial reemplaza a JARVIS como asistente de Tony Stark?", "opciones": ["FRIDAY", "Karen", "EDITH", "Ultrón"], "correcta": 0 },
-    { "texto": "¿Cuál es el planeta natal de Thanos?", "opciones": ["Titán", "Vormir", "Sakaar", "Ego"], "correcta": 0 },
-    { "texto": "¿En qué planeta pelea Thor contra Hulk como gladiador?", "opciones": ["Sakaar", "Asgard", "Xandar", "Knowhere"], "correcta": 0 },
-    { "texto": "En Endgame, ¿cuántos años pasan desde el chasquido hasta que Scott Lang sale del reino cuántico?", "opciones": ["5", "2", "3", "7"], "correcta": 0 },
-    { "texto": "¿Con qué película terminó la Fase 3 de Marvel?", "opciones": ["Spider-Man: Lejos de casa", "Avengers: Endgame", "Capitana Marvel", "Ant-Man y la Avispa"], "correcta": 0 },
-    { "texto": "¿Cómo se llama la nave de Peter Quill en la primera Guardianes de la Galaxia?", "opciones": ["Milano", "Benatar", "Sanctuary II", "Quinjet"], "correcta": 0 },
-    { "texto": "¿Qué Gema del Infinito guarda el Ojo de Agamotto?", "opciones": ["Tiempo", "Realidad", "Alma", "Mente"], "correcta": 0 },
-    { "texto": "¿En qué película aparece por primera vez el Spider-Man de Tom Holland?", "opciones": ["Capitán América: Civil War", "Spider-Man: De regreso a casa", "Avengers: Infinity War", "Iron Man 3"], "correcta": 0 },
-    { "texto": "¿Quién mató a los padres de Tony Stark?", "opciones": ["Bucky Barnes", "Red Skull", "Obadiah Stane", "Helmut Zemo"], "correcta": 0 },
-    { "texto": "¿En qué año se ambienta Capitana Marvel?", "opciones": ["1995", "1989", "1999", "2003"], "correcta": 0 },
-    { "texto": "¿Cómo se llama el \"gato\" de Capitana Marvel?", "opciones": ["Goose", "Maverick", "Iceman", "Chewie"], "correcta": 0 },
-    { "texto": "¿Quién crea a Ultrón junto con Tony Stark?", "opciones": ["Bruce Banner", "Hank Pym", "Shuri", "Nick Fury"], "correcta": 0 },
-    { "texto": "¿Cómo se llama la hermana de T'Challa?", "opciones": ["Shuri", "Nakia", "Okoye", "Ramonda"], "correcta": 0 },
-    { "texto": "¿Cuál es el nombre real de Ojo de Halcón?", "opciones": ["Clint Barton", "Sam Wilson", "James Rhodes", "Scott Lang"], "correcta": 0 },
-    { "texto": "¿Cómo se llama la hermana mayor de Thor que aparece en Ragnarok?", "opciones": ["Hela", "Sif", "Frigga", "Valquiria"], "correcta": 0 },
-    { "texto": "¿Quién es el villano de la primera película de Iron Man?", "opciones": ["Obadiah Stane", "Whiplash", "El Mandarín", "Justin Hammer"], "correcta": 0 },
-    { "texto": "¿Quién dice \"Yo soy inevitable\"?", "opciones": ["Thanos", "Ultrón", "Loki", "Kang"], "correcta": 0 },
-    { "texto": "¿En qué país ocurre la batalla final de Era de Ultrón?", "opciones": ["Sokovia", "Wakanda", "Latveria", "Madripoor"], "correcta": 0 },
-    { "texto": "¿De qué metal está hecho el escudo del Capitán América?", "opciones": ["Vibranio", "Adamantium", "Uru", "Titanio"], "correcta": 0 }
-  ],
-  "puntaje_min": null,
+  "respuestas": null,
+  "puntaje_min": 40,
   "pistas": [
-    "Las seis gemas: Espacio, Mente, Realidad, Poder, Tiempo y Alma.",
-    "No te quedes pensando: con 12 segundos, la primera intuición suele ser la buena."
+    "No subas el escudo apenas dispara el dron: espera a que el rayo esté cerca, porque el escudo dura menos de un segundo.",
+    "Cuando vienen dos rayos seguidos, mira de dónde sale el segundo mientras desvías el primero."
   ],
-  "premio": "Sacrificio: una entrada al cine",
-  "premio_sprite": "entrada_cine",
+  "premio": "Codicia: 6 alitas",
+  "premio_sprite": "pollo",
   "media_premio": null,
-  "mensaje": "Sabes demasiado de esto… Está bien, te llevo al cine. Pero yo elijo el asiento. Y no es porque quiera ir contigo."
+  "mensaje": "Desviaste cada rayo… con reflejos así, casi parece que te enseñé yo. Está bien: 6 alitas para que las compartan, dos por cabeza. Pídanlas con su salsa favorita. Y no, no es porque me importe que coman bien. Para nada."
 }
 ```
 
-### Día 4 · esquiva
+### Día 9 · esquiva
 
 La cabeza del caballero lanza latas de Mike's de mango desde arriba y por los lados. Hay que moverse para
 no «tomarlas»: cada lata que te pega es un trago. A los 3 tragos quedas fuera. Aguanta `duracion_seg` segundos.
 
 ```json
 {
-  "dia": 4,
+  "dia": 9,
   "titulo": "Ni una Mike's",
   "tipo": "esquiva",
   "config": {
@@ -155,14 +317,14 @@ no «tomarlas»: cada lata que te pega es un trago. A los 3 tragos quedas fuera.
     "Las latas avisan con una sombra en el piso antes de caer.",
     "Quédate cerca del centro: desde ahí llegas a los dos lados."
   ],
-  "premio": "Sacrificio: una sola confesión",
-  "premio_sprite": "confesion",
+  "premio": "Codicia: una pizza",
+  "premio_sprite": "pizza",
   "media_premio": null,
-  "mensaje": "Bien, esquivaste cada lata de Mike's… qué fuerza de voluntad. Una confesión. Pregunta con cuidado, que solo tienes una."
+  "mensaje": "Bien, esquivaste cada lata de Mike's… qué fuerza de voluntad. Una pizza entera para las tres. Elijan el sabor entre ustedes y no discutan. Y no, no lo hago por ustedes. Es por las latas. Solo por las latas."
 }
 ```
 
-### Día 5 · makis
+### Día 10 · makis
 
 Una sola partida con **5 etapas**, cada una con sus 3 vidas (se reponen en cada etapa). Si pierdes las 3 vidas en
 cualquier etapa, la partida se acaba y el siguiente intento vuelve a empezar desde la etapa 1.
@@ -178,7 +340,7 @@ Los textos del caballero van en `config.frases` (etapas, acierto, fallo, sabotaj
 
 ```json
 {
-  "dia": 5,
+  "dia": 10,
   "titulo": "El pedido de makis",
   "tipo": "makis",
   "config": {
@@ -228,9 +390,9 @@ Los textos del caballero van en `config.frases` (etapas, acierto, fallo, sabotaj
     "Si el caballero levanta la mano, tócalo antes de que se acabe el aviso.",
     "En la barra de enrollar, no esperes la franja: suelta un poquito antes."
   ],
-  "premio": "Sacrificio: un pedido de makis",
+  "premio": "Codicia: un pedido de makis",
   "premio_sprite": "makis",
   "media_premio": null,
-  "mensaje": "…Ganaste todo. Qué molesta eres. Pide tus makis. Y no, no me alegra que hayas llegado hasta aquí. Para nada."
+  "mensaje": "…Ganaste todo. Qué molesta eres. Pide tus makis, y llama a tus amigas, que esto se come entre todas. Y no, no me alegra que hayan llegado hasta aquí. Para nada."
 }
 ```

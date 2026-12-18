@@ -21,7 +21,7 @@ const FILTROS: { id: Filtro; texto: string }[] = [
 ];
 const ETIQUETA: Record<Vale['estado'], string> = { disponible: 'Por cobrar', pedido: 'Cobrándose', canjeado: 'Cumplido' };
 
-/** Los sacrificios ganados. "Cobrar" lo pasa a pedido y abre WhatsApp con el mensaje listo. */
+/** Las codicias ganadas. "Cobrar" lo pasa a pedido y abre WhatsApp con el mensaje listo. */
 export function Vales({ onVolver, onSinSesion, onCambio }: Props) {
   const [vales, setVales] = useState<Vale[] | null>(null);
   const [error, setError] = useState<unknown>(null);
@@ -53,7 +53,7 @@ export function Vales({ onVolver, onSinSesion, onCambio }: Props) {
       const { vale, enlace } = await api.pedirVale(v.dia);
       tocar('moneda');
       setVales((lista) => lista?.map((x) => (x.dia === vale.dia ? vale : x)) ?? null);
-      setAviso(`Ya, ya. Te escuché: ${vale.premio.toLowerCase().replace('sacrificio: ', '')}. Ahí voy.`);
+      setAviso(`Ya, ya. Te escuché: ${vale.premio.toLowerCase().replace('codicia: ', '')}. Ahí voy.`);
       onCambio();
       if (pestana) pestana.location.href = enlace;
       else window.location.href = enlace;
@@ -95,7 +95,7 @@ export function Vales({ onVolver, onSinSesion, onCambio }: Props) {
           ◀ Volver
         </BotonPixel>
         <div className={comun.bloque}>
-          <h1 className={comun.titulo}>Mis sacrificios</h1>
+          <h1 className={comun.titulo}>Mis codicias</h1>
           {vales && vales.length > 0 && (
             <p className={comun.subtitulo}>
               {vales.length} {vales.length === 1 ? 'ganado' : 'ganados'} · {disponibles} por cobrar
@@ -111,7 +111,7 @@ export function Vales({ onVolver, onSinSesion, onCambio }: Props) {
       ) : vales.length === 0 ? (
         <div className={estilos.vacio}>
           <Sprite dibujo="vale" className={estilos.vacioSprite} />
-          <p>Todavía no me has hecho sacrificar nada. Abre el regalo de hoy… si puedes.</p>
+          <p>Todavía no me has hecho cumplir ninguna codicia. Abre el regalo de hoy… si puedes.</p>
           <BotonPixel onClick={onVolver}>Ir al árbol</BotonPixel>
         </div>
       ) : (

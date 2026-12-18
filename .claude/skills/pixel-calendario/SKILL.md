@@ -4,8 +4,8 @@ description: Reglas de arte pixel art del calendario. Úsala antes de crear o ca
 ---
 
 # Dirección de arte: pixel moderno
-Escena: noche nevada por capas, un árbol de Navidad (generarArbol en dibujos/sacrificios.ts) con 5 regalos
-al pie y el caballero oscuro de guardia. Cada sacrificio ganado prende las luces de un día; con los 5 se
+Escena: noche nevada por capas, un árbol de Navidad (generarArbol en dibujos/codicias.ts) con 5 regalos
+al pie y el caballero oscuro de guardia. Cada codicia ganada prende las luces de un día; con los 5 se
 prende la estrella. Detrás, el fondo (componentes/Escena) es una guerra de nieve: el fuerte del caballero
 contra el de Kinm, bolas volando de lado a lado y una bandera de tregua con corazón en medio (se pelean pero
 se quieren). No uses el taller de Santa ni renos: eso es del calendario de Milagros. Sensación: navideña, traviesa y viva. El píxel es nítido; el movimiento es suave, con rebote y luz.
@@ -66,7 +66,7 @@ Transparencias siempre con color-mix sobre colores de la paleta.
 - Regístralos en src/sprites/dibujos/index.ts para poder usarlos por nombre (premio_sprite).
 
 ## Vales y cajitas que giran
-- Cada sacrificio tiene su propio vale: DISENOS_VALE en TarjetaVale.tsx (5 diseños, ninguno repite modelo,
+- Cada codicia tiene su propio vale: DISENOS_VALE en TarjetaVale.tsx (5 diseños, ninguno repite modelo,
   lo comprueba vales.test.ts). El mensaje lo dice el caballero oscuro (componente Caballero, poses en
   dibujos/caballero.ts): armadura negra, yelmo cerrado que NUNCA muestra la cara (solo un brillo en la
   rendija), brazos cruzados de tsundere y sonrojo rosa en el yelmo cuando entrega un premio.

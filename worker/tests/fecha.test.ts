@@ -23,17 +23,19 @@ describe('hoy en Lima', () => {
 });
 
 describe('desbloqueo', () => {
-  const inicio = '2026-12-21';
+  const inicio = '2026-12-16';
 
-  it('abre un regalo por día, del 21 al 25', () => {
-    expect(estaDesbloqueado(1, '2026-12-20', inicio)).toBe(false);
-    expect(estaDesbloqueado(1, '2026-12-21', inicio)).toBe(true);
-    expect(estaDesbloqueado(2, '2026-12-21', inicio)).toBe(false);
-    expect(estaDesbloqueado(2, '2026-12-22', inicio)).toBe(true);
-    expect(estaDesbloqueado(5, '2026-12-24', inicio)).toBe(false);
-    expect(estaDesbloqueado(5, '2026-12-25', inicio)).toBe(true);
-    expect(diasDesbloqueados('2026-12-23', inicio)).toBe(3);
-    expect(diasDesbloqueados('2027-01-10', inicio)).toBe(5);
+  it('abre un regalo por día, del 16 al 25', () => {
+    expect(estaDesbloqueado(1, '2026-12-15', inicio)).toBe(false);
+    expect(estaDesbloqueado(1, '2026-12-16', inicio)).toBe(true);
+    expect(estaDesbloqueado(2, '2026-12-16', inicio)).toBe(false);
+    expect(estaDesbloqueado(2, '2026-12-17', inicio)).toBe(true);
+    expect(estaDesbloqueado(6, '2026-12-20', inicio)).toBe(false);
+    expect(estaDesbloqueado(6, '2026-12-21', inicio)).toBe(true);
+    expect(estaDesbloqueado(10, '2026-12-24', inicio)).toBe(false);
+    expect(estaDesbloqueado(10, '2026-12-25', inicio)).toBe(true);
+    expect(diasDesbloqueados('2026-12-18', inicio)).toBe(3);
+    expect(diasDesbloqueados('2027-01-10', inicio)).toBe(10);
   });
 
   it('un día saltado sigue abierto después', () => {
@@ -42,7 +44,7 @@ describe('desbloqueo', () => {
 
   it('rechaza días fuera de rango', () => {
     expect(estaDesbloqueado(0, '2027-01-01', inicio)).toBe(false);
-    expect(estaDesbloqueado(6, '2027-01-01', inicio)).toBe(false);
+    expect(estaDesbloqueado(11, '2027-01-01', inicio)).toBe(false);
     expect(estaDesbloqueado(1.5, '2027-01-01', inicio)).toBe(false);
   });
 });

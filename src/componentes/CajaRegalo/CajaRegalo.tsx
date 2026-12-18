@@ -3,6 +3,7 @@ import { Sprite } from '../../sprites/Sprite';
 import { candado, colorear, ESQUEMA_BLOQUEADO, ESQUEMAS, estiloDelDia, generarRegalo } from '../../sprites/dibujos/caja';
 import { tocar } from '../../hooks/useSonido';
 import { fechaLarga } from '../../api/cliente';
+import { diaDelMes } from '../../fechas';
 import type { DiaResumen } from '../../tipos';
 import estilos from './CajaRegalo.module.css';
 
@@ -64,7 +65,7 @@ export function CajaRegalo({ dia, onAbrir, onBloqueada, diseno = 'clasica', comp
       ? `Regalo ${dia.dia}, se abre el ${fechaLarga(dia.abre)}`
       : dia.estado === 'disponible'
         ? `Regalo ${dia.dia}, listo para abrir`
-        : `Regalo ${dia.dia}, sacrificio ganado`;
+        : `Regalo ${dia.dia}, codicia ganada`;
 
   function tocarCaja() {
     if (abriendo) return;
@@ -141,7 +142,7 @@ export function CajaRegalo({ dia, onAbrir, onBloqueada, diseno = 'clasica', comp
       >
         <span className={estilos.etiqueta}>
           <span className={estilos.mes}>Dic</span>
-          <span className={estilos.num}>{20 + dia.dia}</span>
+          <span className={estilos.num}>{diaDelMes(dia.dia)}</span>
           {dia.estado === 'completado' && <span className={estilos.visto} />}
         </span>
       </span>

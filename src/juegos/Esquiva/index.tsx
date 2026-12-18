@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { aleatorio } from '../azar';
 import { COLOR, Marcador, pintar, Portada, puntoEnLienzo, textoDerrota, useBucle, usePartida, estilosConsola as e } from '../consola';
 import { avanzar, CONFETI, lanzar, pintarParticulas, rnd, type Particula } from '../particulas';
+import { pintarPaisaje } from './fondo';
 import { tocar } from '../../hooks/useSonido';
 import type { PropsJuego } from '../../tipos';
 
@@ -296,40 +297,7 @@ function dibujar(c: CanvasRenderingContext2D, s: Estado) {
   const mareo = s.tragos > 0 ? Math.sin(s.t * 3) * s.tragos * 1.2 : 0;
   c.translate(Math.round(mareo + (s.temblor > 0 ? rnd(-1, 1) * s.temblor * 14 : 0)), s.temblor > 0 ? Math.round(rnd(-1, 1) * s.temblor * 14) : 0);
 
-  // cielo nocturno con franjas duras y estrellas que titilan
-  c.fillStyle = COLOR.N;
-  c.fillRect(-8, -8, ANCHO + 16, 80);
-  c.fillStyle = COLOR.A;
-  c.fillRect(-8, 72, ANCHO + 16, SUELO);
-  c.fillStyle = COLOR.B;
-  c.fillRect(-8, 120, ANCHO + 16, 14);
-  c.fillStyle = COLOR.A;
-  c.fillRect(-8, 134, ANCHO + 16, 14);
-  for (let i = 0; i < 18; i++) {
-    c.fillStyle = Math.floor(s.t * 2 + i) % 3 ? COLOR.E : COLOR.W;
-    c.fillRect((i * 53) % ANCHO, 6 + ((i * 29) % 90), 2, 2);
-  }
-  // casitas lejanas con ventanas
-  for (let i = 0; i < 6; i++) {
-    const x = i * 56 - 8;
-    c.fillStyle = COLOR.N;
-    c.fillRect(x, 150, 44, 60);
-    c.fillStyle = [COLOR.M, COLOR.A, COLOR.B][i % 3];
-    c.fillRect(x + 2, 152, 40, 58);
-    c.fillStyle = COLOR.W;
-    c.fillRect(x + 2, 152, 40, 4);
-    for (let k = 0; k < 3; k++) {
-      c.fillStyle = (i + k + Math.floor(s.t * 0.5)) % 3 ? COLOR.Y : COLOR.N;
-      c.fillRect(x + 7 + k * 12, 168, 6, 8);
-    }
-  }
-  // piso de nieve
-  c.fillStyle = COLOR.E;
-  c.fillRect(-8, SUELO, ANCHO + 16, ALTO - SUELO);
-  c.fillStyle = COLOR.W;
-  c.fillRect(-8, SUELO, ANCHO + 16, 4);
-  c.fillStyle = COLOR.C;
-  for (let x = 6; x < ANCHO; x += 22) c.fillRect(x, SUELO + 12 + (x % 3) * 4, 6, 2);
+  pintarPaisaje(c, s.t, ANCHO, SUELO);
 
   // guirnalda de luces (el caballero la usa de riel)
   c.fillStyle = COLOR.N;
