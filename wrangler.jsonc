@@ -24,4 +24,5 @@
 		"WHATSAPP": "51902472114"
 	}
 	// FECHA_SIMULADA va solo en .dev.vars (local), nunca aquí.
+	// Despliegue automático: cada push a la rama prod publica.
 }
