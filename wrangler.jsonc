@@ -13,15 +13,8 @@
 		{
 			"binding": "DB",
 			"database_name": "codicia-kinm-db",
-			// Pon aquí el id que te da `npx wrangler d1 create codicia-kinm-db` (ver docs/DESPLIEGUE.md).
-			"database_id": "00000000-0000-0000-0000-000000000000",
-			"migrations_dir": "migrations"
-		},
-		{
-			"binding": "y",
-			"database_name": "codicia-kinm-db",
 			"database_id": "a883e4a0-f4fb-430f-a637-cd3f8267b6fa",
-			"remote": true
+			"migrations_dir": "migrations"
 		}
 	],
 	"vars": {
