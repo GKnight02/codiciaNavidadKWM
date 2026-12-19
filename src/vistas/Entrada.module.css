@@ -330,7 +330,7 @@
   animation: aparecer 600ms var(--suave) 400ms both;
   margin: var(--e3) 0 var(--e6);
   font-size: var(--t-m);
-  color: var(--azul-claro);
+  color: var(--girasol-oscuro);
 }
 
 .adornoSub {
