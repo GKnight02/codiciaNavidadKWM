@@ -231,3 +231,224 @@
   width: min(560px, calc(100% - 32px));
   transform: translateX(-50%);
 }
+
+/* ---------- Recordatorio de la venganza, junto al árbol (en llamas) ---------- */
+.venganza {
+  --escala: 1;
+  --alto-llama: 22px;
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--e2) + var(--alto-llama));
+  left: var(--e2);
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  max-width: min(230px, 60%);
+  padding: var(--e2) var(--e3);
+  color: var(--hueso);
+  background:
+    linear-gradient(to top, color-mix(in srgb, var(--fresa) 38%, transparent) 0 18%, transparent 18% 100%),
+    var(--velo-fuerte);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 0 0 2px var(--fresa),
+    inset 0 -6px 0 0 color-mix(in srgb, var(--girasol-oscuro) 55%, transparent),
+    0 calc(var(--p) * -1) 0 0 var(--noche),
+    0 var(--p) 0 0 var(--noche),
+    calc(var(--p) * -1) 0 0 0 var(--noche),
+    var(--p) 0 0 0 var(--noche),
+    0 0 18px -2px var(--luz-fresa);
+  animation: aparecer 600ms var(--rebote) 400ms both, arder 1.6s var(--ola) 1s infinite;
+}
+
+.venganza p {
+  position: relative;
+  margin: 0;
+  font-size: var(--t-xs);
+  line-height: 1.25;
+}
+
+.venganza strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--girasol);
+  animation: chisporroteo 1.1s steps(2, jump-none) infinite;
+}
+
+.venganzaCaballero {
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px var(--luz-fresa));
+  animation: asustado 2.4s var(--ola) infinite;
+}
+
+/* fila de llamas pegada al borde de arriba */
+.llamas {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: var(--alto-llama);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  pointer-events: none;
+}
+
+.llama {
+  --h: 1;
+  position: relative;
+  width: 14px;
+  height: calc(var(--alto-llama) * var(--h));
+  background: var(--fresa);
+  transform-origin: 50% 100%;
+  clip-path: polygon(40% 0, 40% 20%, 60% 20%, 60% 40%, 80% 40%, 80% 60%, 100% 60%, 100% 100%, 0 100%, 0 60%, 20% 60%, 20% 40%, 40% 40%);
+  animation: tremolar calc(520ms + var(--i) * 70ms) steps(3, jump-none) calc(var(--i) * -90ms) infinite;
+}
+
+.llama:nth-child(even) {
+  clip-path: polygon(60% 0, 60% 20%, 40% 20%, 40% 40%, 20% 40%, 20% 60%, 0 60%, 0 100%, 100% 100%, 100% 60%, 80% 60%, 80% 40%, 60% 40%);
+}
+
+.llama:nth-child(3n) {
+  --h: 0.7;
+}
+.llama:nth-child(3n + 1) {
+  --h: 0.9;
+}
+.llama:nth-child(4) {
+  --h: 1.15;
+}
+
+/* corazón amarillo de cada llama */
+.llama::after {
+  content: '';
+  position: absolute;
+  left: 25%;
+  right: 25%;
+  bottom: 0;
+  height: 55%;
+  background: var(--girasol);
+  clip-path: inherit;
+}
+
+/* brasas: suben, se achican y se apagan de golpe */
+.brasa {
+  position: absolute;
+  bottom: 40%;
+  left: calc(8% + var(--i) * 15%);
+  width: 4px;
+  height: 4px;
+  background: var(--girasol);
+  box-shadow: 0 0 6px 1px var(--luz-girasol);
+  animation: brasa 1.8s var(--suave) calc(var(--i) * -0.3s) infinite;
+}
+
+.brasa:nth-child(odd) {
+  background: var(--fresa);
+  box-shadow: 0 0 6px 1px var(--luz-fresa);
+}
+
+@keyframes arder {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 0 0 2px var(--fresa),
+      inset 0 -6px 0 0 color-mix(in srgb, var(--girasol-oscuro) 55%, transparent),
+      0 calc(var(--p) * -1) 0 0 var(--noche),
+      0 var(--p) 0 0 var(--noche),
+      calc(var(--p) * -1) 0 0 0 var(--noche),
+      var(--p) 0 0 0 var(--noche),
+      0 0 14px -2px var(--luz-fresa);
+  }
+  50% {
+    box-shadow:
+      inset 0 0 0 2px var(--girasol-oscuro),
+      inset 0 -6px 0 0 color-mix(in srgb, var(--girasol) 60%, transparent),
+      0 calc(var(--p) * -1) 0 0 var(--noche),
+      0 var(--p) 0 0 var(--noche),
+      calc(var(--p) * -1) 0 0 0 var(--noche),
+      var(--p) 0 0 0 var(--noche),
+      0 0 30px 2px var(--luz-girasol);
+  }
+}
+
+@keyframes tremolar {
+  0% {
+    transform: scale(1, 1);
+  }
+  33% {
+    transform: scale(0.85, 1.2) translateX(1px);
+  }
+  66% {
+    transform: scale(1.1, 0.8) translateX(-1px);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes brasa {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  80% {
+    transform: translate(6px, -34px) scale(0.5);
+  }
+  100% {
+    transform: translate(8px, -40px) scale(0);
+  }
+}
+
+@keyframes chisporroteo {
+  0% {
+    text-shadow: 0 0 6px var(--luz-girasol);
+  }
+  100% {
+    text-shadow: 0 0 10px var(--fresa), 0 -2px 0 var(--fresa);
+  }
+}
+
+/* el caballero se sacude de nervios dentro de su llama */
+@keyframes asustado {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  25% {
+    transform: translateY(-2px) rotate(-3deg);
+  }
+  75% {
+    transform: translateY(-2px) rotate(3deg);
+  }
+}
+
+@media (min-width: 900px) and (min-height: 620px) {
+  .venganza {
+    --escala: 2;
+    --alto-llama: 34px;
+    top: calc(var(--e4) + var(--alto-llama));
+    left: var(--e4);
+    max-width: 300px;
+  }
+  .venganza p {
+    font-size: var(--t-s);
+  }
+  .llama {
+    width: 20px;
+  }
+  .brasa {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .venganza,
+  .venganza strong,
+  .venganzaCaballero,
+  .llama,
+  .brasa {
+    animation: none;
+  }
+}

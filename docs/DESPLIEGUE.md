@@ -45,10 +45,19 @@ npx wrangler secret put FIRMA_COOKIE
 npm test
 npm run deploy
 ```
-Te da la URL `https://codicia-kinm.<tu-subdominio>.workers.dev`.
+Te da la URL `https://codicianavidad.gknightav.workers.dev`.
 
-### 7. Probar
-- Abre la URL e ingresa con la frase de entrada.
+### 7. La URL final: `codicianavidad.gknightav.workers.dev`
+La URL gratuita sale del `name` de `wrangler.jsonc` más el subdominio de tu cuenta (`gknightav`). Por eso el Worker se llama `codicianavidad`:
+```jsonc
+"name": "codicianavidad",
+```
+No hace falta `routes` ni dominio propio. Si algún día compras un dominio y lo agregas a Cloudflare, se puede añadir `"routes": [{ "pattern": "codicianavidad.tudominio.dev", "custom_domain": true }]`.
+
+`calendario.gknightav.workers.dev` es otro Worker y no se toca.
+
+### 8. Probar
+- Abre `https://codicianavidad.gknightav.workers.dev` e ingresa con la frase de entrada.
 - Abre `/admin` con la clave de admin.
 - Comprueba que antes del 16 todos los regalos salen cerrados y que en `/admin` puedes probar cada juego sin gastar intentos.
 
@@ -62,7 +71,7 @@ git push origin prod
 ```
 
 ### 2. Conectar el repo en Cloudflare
-1. Panel de Cloudflare → **Workers & Pages** → Worker `codicia-kinm`.
+1. Panel de Cloudflare → **Workers & Pages** → Worker `codicianavidad`.
 2. **Settings → Builds → Connect**.
 3. Elige GitHub, autoriza y selecciona el repo de este proyecto.
 
@@ -74,7 +83,7 @@ git push origin prod
 | Deploy command | `npx wrangler deploy` |
 
 - Desactiva los builds de otras ramas (o deja `dev` sin deploy) para que solo `prod` publique.
-- El nombre del Worker en Cloudflare debe ser igual al `name` de `wrangler.jsonc` (`codicia-kinm`). Si no coincide, el build falla.
+- El nombre del Worker en Cloudflare debe ser igual al `name` de `wrangler.jsonc` (`codicianavidad`). Si no coincide, el build falla.
 
 ---
 
@@ -128,4 +137,5 @@ Se editan en `wrangler.jsonc` y se publican con un push a `prod`.
 | Cambiar contenido de los días | `npm run contenido` + `npm run db:remoto` + push |
 | Cambiar una clave | `npx wrangler secret put NOMBRE` |
 | Publicar a mano sin push | `npm run deploy` |
+| Cambiar la URL de la web | Cambiar `name` en `wrangler.jsonc` (Parte 1, paso 7) |
 

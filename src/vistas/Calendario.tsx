@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { api, fechaLarga } from '../api/cliente';
 import { Ajustar } from '../componentes/Ajustar/Ajustar';
 import { Arbol, ANCHO_ARBOL } from '../componentes/Arbol/Arbol';
+import { Sprite } from '../sprites/Sprite';
 import { BotonPixel } from '../componentes/BotonPixel/BotonPixel';
 import { Dialogo } from '../componentes/Dialogo/Dialogo';
 import { Trasfondo } from '../componentes/Trasfondo/Trasfondo';
@@ -35,6 +36,10 @@ export function Calendario({ estado, onAbrir, onVales }: Props) {
   const raiz = useRef<HTMLElement>(null);
   usePuntero(raiz);
   const manana = sumarUnDia(estado.hoy);
+  // con los 5 primeros ganados y los 5 difíciles por delante, el caballero lo recuerda junto al árbol
+  const venganzaCerca =
+    estado.completados < TOTAL_REGALOS &&
+    estado.dias.filter((d) => d.dia <= 5).every((d) => d.estado === 'completado');
   const porAbrir = estado.dias.filter((d) => d.estado === 'disponible').length;
 
   useEffect(() => () => window.clearTimeout(temporizador.current), []);
@@ -99,6 +104,23 @@ export function Calendario({ estado, onAbrir, onVales }: Props) {
       <div className={estilos.escena}>
         <section className={estilos.arbolZona} aria-label="Árbol con 10 regalos">
           <Trasfondo />
+          {venganzaCerca && (
+            <aside className={estilos.venganza} role="note">
+              <div className={estilos.llamas} aria-hidden="true">
+                {Array.from({ length: 8 }, (_, i) => (
+                  <span key={i} className={estilos.llama} style={{ '--i': i } as CSSProperties} />
+                ))}
+                {Array.from({ length: 6 }, (_, i) => (
+                  <span key={i} className={estilos.brasa} style={{ '--i': i } as CSSProperties} />
+                ))}
+              </div>
+              <Sprite dibujo="caballero_cruzado_mira" className={estilos.venganzaCaballero} />
+              <p>
+                <strong>Venganza del caballero oscuro</strong>
+                Del 21 al 25: dificilísimos. Culpa tuya, por tratarlo mal.
+              </p>
+            </aside>
+          )}
           <Ajustar ancho={ANCHO_ARBOL}>
             <Arbol dias={estado.dias} completados={estado.completados} manana={manana} onAbrir={onAbrir} onBloqueada={bloqueada} />
           </Ajustar>

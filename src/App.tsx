@@ -96,6 +96,7 @@ export function App() {
         onVales={alVales}
         onCompletado={recargar}
         onSinSesion={alSinSesion}
+        primerosPendientes={estado.dias.filter((d) => d.dia <= 5 && d.estado !== 'completado').map((d) => d.dia)}
       />
     );
   } else if (vista.v === 'vales') {

@@ -24,11 +24,18 @@ type Props = {
   onVales: () => void;
   onCompletado: () => void;
   onSinSesion: () => void;
+  /** Regalos del 1 al 5 que aún no están ganados (para avisar una sola vez de la venganza). */
+  primerosPendientes?: number[];
 };
 
+/** Se muestra una vez, al ganar el último de los 5 primeros regalos. */
+const AVISO_VENGANZA =
+  'Alto ahí, codiciosa. Esos cinco eran el calentamiento, y fue por pura piedad mía. ' +
+  'Del 21 al 25 empieza mi VENGANZA por todo lo mal que me tratas: los otros cinco regalos serán dificilísimos. ' +
+  'Puedes llorar, pero hazlo bajito.';
 
 /** Carga el juego del día y maneja partidas, pistas y la codicia ganada. */
-export function Dia({ n, modo, onVolver, onVales, onCompletado, onSinSesion }: Props) {
+export function Dia({ n, modo, onVolver, onVales, onCompletado, onSinSesion, primerosPendientes = [] }: Props) {
   const [detalle, setDetalle] = useState<DiaDetalle | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [pistas, setPistas] = useState<string[]>([]);
@@ -38,6 +45,9 @@ export function Dia({ n, modo, onVolver, onVales, onCompletado, onSinSesion }: P
   const [partida, setPartida] = useState(0);
   /** sprite del premio mientras se muestra "nivel superado" */
   const [celebrando, setCelebrando] = useState<string | null>(null);
+  const [venganza, setVenganza] = useState(false);
+  const pendientes = useRef(primerosPendientes);
+  pendientes.current = primerosPendientes;
   const fallos = useRef(0);
   const temporizador = useRef(0);
 
@@ -70,6 +80,10 @@ export function Dia({ n, modo, onVolver, onVales, onCompletado, onSinSesion }: P
     }
     if (r.vale) {
       const ganado = r.vale;
+      // ¿Con este regalo se completan los 5 primeros? (en la vista previa del panel basta con el 5)
+      const cierraLosCinco = r.prueba
+        ? n === 5
+        : n <= 5 && !r.yaCompletado && pendientes.current.every((d) => d === n);
       if (!r.prueba && !r.yaCompletado) avisos.current.onCompletado();
       window.clearTimeout(temporizador.current);
       // Primero la pantalla de "nivel superado"; después, la codicia.
@@ -80,11 +94,12 @@ export function Dia({ n, modo, onVolver, onVales, onCompletado, onSinSesion }: P
         setCelebrando(null);
         setVale(ganado);
         setNuevo(!r.yaCompletado);
+        setVenganza(cierraLosCinco);
         setJugarOtraVez(false);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }, 2600);
     }
-  }, []);
+  }, [n]);
 
   const fallar = useCallback((e: unknown) => {
     if (e instanceof ErrorApi && e.estado === 401) avisos.current.onSinSesion();
@@ -190,6 +205,14 @@ export function Dia({ n, modo, onVolver, onVales, onCompletado, onSinSesion }: P
           />
           {vale.media_premio && <MediaPremio src={vale.media_premio} />}
           <TarjetaVale vale={vale} nueva={nuevo} />
+          {venganza && nuevo && (
+            <Dialogo
+              texto={AVISO_VENGANZA}
+              personaje="caballero_cruzado_mira"
+              nombre="¡Advertencia! La venganza del caballero oscuro"
+              velocidad={22}
+            />
+          )}
           <div className={comun.acciones}>
             {!prueba && (
               <BotonPixel icono="vale" onClick={onVales}>
