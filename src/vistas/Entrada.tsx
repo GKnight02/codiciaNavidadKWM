@@ -105,7 +105,7 @@ export function Entrada({ onEntrar }: { onEntrar: () => void }) {
       </h1>
       <p className={estilos.sub}>
         <Sprite dibujo="estrella" escala={1} className={estilos.adornoSub} />
-        bajo el árbol · para la codicia de la loquita Kinm
+        bajo el árbol · para la codicia de la loquita Kinm y sus amigas
         <Sprite dibujo="estrella" escala={1} className={`${estilos.adornoSub} ${estilos.adornoSubB}`} />
       </p>
 

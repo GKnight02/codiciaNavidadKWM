@@ -96,7 +96,7 @@ export function Calendario({ estado, onAbrir, onVales }: Props) {
             Las 10 codicias <em>bajo el árbol</em>
           </h1>
           <p className={comun.subtitulo}>
-            La codicia de la loquita Kinm · {fechaLarga(estado.hoy)} · {subtitulo}
+            La codicia de la loquita Kinm y sus amigas · {fechaLarga(estado.hoy)} · {subtitulo}
           </p>
         </div>
       </header>

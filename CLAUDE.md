@@ -1,5 +1,5 @@
 # Las 10 codicias bajo el árbol
-Web de 10 regalos (16 al 25 de diciembre) para Kinm, «la codicia de la loquita Kinm».
+Web de 10 regalos (16 al 25 de diciembre) para Kinm y sus amigas, «la codicia de la loquita Kinm y sus amigas».
 Un árbol con 10 regalos al pie; los 5 primeros son minijuegos fáciles y medios, los 5 de Navidad difíciles, y su premio es una «codicia»
 que el caballero oscuro entrega a regañadientes. El plan está en docs/PLAN.md y el contenido en docs/CONTENIDO.md.
 

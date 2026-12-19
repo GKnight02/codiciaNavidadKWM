@@ -3,7 +3,7 @@
 Copia del calendario de detalles, rehecha para 5 días. El original (calendarioVMili) no se toca.
 
 ## Resumen
-Para la codicia de la loquita Kinm. Un árbol de Navidad con 10 regalos al pie (dos arcos de 5) que se abren uno por día,
+Para la codicia de la loquita Kinm y sus amigas. Un árbol de Navidad con 10 regalos al pie (dos arcos de 5) que se abren uno por día,
 del 16 al 25 de diciembre a las 00:00 de Lima. Los regalos 1 a 5 son minijuegos fáciles y medios (`dificultad` en su config);
 los 6 a 10 (21 al 25), muy difíciles. Si los gana, el
 caballero oscuro (yelmo cerrado, nunca se le ve la cara) entrega una «codicia» con un mensaje tsundere.
