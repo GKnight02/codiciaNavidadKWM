@@ -284,11 +284,15 @@
   display: inline-block;
   font-style: normal;
   color: var(--girasol);
+  /* contorno oscuro de 2 px + extrusión dorada: el amarillo contrasta con el cielo y no se ve sucio */
   text-shadow:
+    -2px 0 0 var(--noche),
+    2px 0 0 var(--noche),
+    0 -2px 0 var(--noche),
     0 2px 0 var(--girasol-oscuro),
-    0 4px 0 var(--caramelo),
-    0 7px 0 var(--madera),
-    0 0 30px var(--luz-girasol);
+    0 4px 0 var(--girasol-oscuro),
+    0 6px 0 var(--noche),
+    0 0 26px color-mix(in srgb, var(--girasol) 55%, transparent);
 }
 
 .letra {
@@ -314,7 +318,7 @@
   }
   17% {
     transform: perspective(300px) translateY(-8px) translateZ(22px) rotateX(-14deg);
-    color: var(--hueso);
+    color: color-mix(in srgb, var(--girasol) 60%, var(--hueso));
   }
 }
 
