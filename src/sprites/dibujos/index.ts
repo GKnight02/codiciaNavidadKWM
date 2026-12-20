@@ -7,7 +7,7 @@ import { arbolito, arbolitoB, baston, calcetin, campana, muneco, nieve, reno, tr
 import { CUADROS_CABALLERO } from './caballero';
 import { canasta, carbon, roca } from './juegosNavidad';
 import { anticuchos, camara, chicles, chifles, cena, galletas_rellenas, gomitas, helado, microfono, osito, pizza, pollo, postre, tulipan } from './premios';
-import { banderaTregua, bolaNieve, estandarteCaballero, estandarteKinm, munecaKinm, munecoCaballero } from './batalla';
+import { banderaTregua, bolaNieve, estandarteCaballero, estandarteKinm, munecaKinm, munecaMiriam, munecaWendy, munecoCaballero } from './batalla';
 import {
   blanco,
   bolsaBodega,
@@ -112,6 +112,8 @@ export const SPRITES: Record<string, Dibujo> = {
   bola_nieve: bolaNieve,
   muneco_caballero: munecoCaballero,
   muneca_kinm: munecaKinm,
+  muneca_miriam: munecaMiriam,
+  muneca_wendy: munecaWendy,
   bandera_tregua: banderaTregua,
   estandarte_caballero: estandarteCaballero,
   estandarte_kinm: estandarteKinm,

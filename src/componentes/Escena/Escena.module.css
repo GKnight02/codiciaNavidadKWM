@@ -404,7 +404,7 @@
   filter: var(--pino-lejos);
 }
 
-/* ---------- La guerra de nieve: fuerte del caballero contra fuerte de Kinm ---------- */
+/* ---------- La guerra de nieve: fuerte del caballero contra fuerte de Kinm, Miriam y Wendy ---------- */
 .mundo {
   inset: 0 -6%;
   /* diorama 3D: la pieza se inclina con el puntero y cada elemento tiene su propia profundidad */
@@ -446,6 +446,17 @@
 .fuerteKinm {
   right: 10%;
   scale: -1 1;
+  /* más ancho: aquí caben tres (está en espejo, así que el "left" se mide desde el borde de la derecha) */
+  width: calc(var(--u) * 54);
+}
+.fuerteKinm .puestoKinm {
+  left: calc(var(--u) * 13);
+}
+.fuerteKinm .puestoMiriam {
+  left: calc(var(--u) * 25);
+}
+.fuerteKinm .puestoWendy {
+  left: calc(var(--u) * 37);
 }
 
 .muralla {

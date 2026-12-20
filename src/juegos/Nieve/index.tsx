@@ -14,7 +14,11 @@ const ALTO = 240;
 const TAM = 48; // un sprite de 16 px a escala 3
 const SALIDA = { x: ANCHO / 2, y: ALTO - 4 }; // de dónde sale la bola
 
-type Quien = 'caballero' | 'kinm';
+type Amiga = 'kinm' | 'miriam' | 'wendy';
+type Quien = 'caballero' | Amiga;
+/** Las tres se turnan para asomarse, en este orden. */
+const AMIGAS: Amiga[] = ['kinm', 'miriam', 'wendy'];
+const SPRITE: Record<Quien, string> = { caballero: 'muneco_caballero', kinm: 'muneca_kinm', miriam: 'muneca_miriam', wendy: 'muneca_wendy' };
 type Lado = 'izq' | 'der' | 'arriba';
 type Asomado = {
   escondite: number;
@@ -38,6 +42,7 @@ type Estado = {
   textos: Texto[];
   particulas: Particula[];
   proximo: number;
+  turnoAmiga: number; // a cuál de las tres le toca asomarse
   puntos: number;
   vidas: number;
   racha: number;
@@ -91,8 +96,8 @@ function visible(a: Asomado) {
 }
 
 /**
- * «Guerra de nieve en el parque»: el caballero y Kinm se esconden detrás del farol, el árbol, el arbusto, la banca
- * y el basurero, y asoman un momento. Toca para tirar una bola de nieve. A Kinm no se le tira: quita una vida.
+ * «Guerra de nieve en el parque»: el caballero, Kinm, Miriam y Wendy se esconden detrás del farol, el árbol, el arbusto, la banca
+ * y el basurero, y asoman un momento. Toca para tirar una bola de nieve. A ellas no se les tira: quita una vida.
  */
 export default function Nieve({ config, iniciarPartida, enviarPuntaje }: PropsJuego<Config>) {
   const duracion = config.duracion_seg;
@@ -111,7 +116,7 @@ export default function Nieve({ config, iniciarPartida, enviarPuntaje }: PropsJu
     if (!p) return;
     azar.current = aleatorio(p.semilla);
     est.current = {
-      t: 0, asomados: [], bolas: [], manchas: [], textos: [], particulas: [], proximo: 0.8, puntos: 0, vidas: maxVidas,
+      t: 0, asomados: [], bolas: [], manchas: [], textos: [], particulas: [], proximo: 0.8, turnoAmiga: 0, puntos: 0, vidas: maxVidas,
       racha: 0, mejorRacha: 0, temblor: 0, rojo: 0, rotulo: null, fin: null, cierre: 0, duracion, maxVidas, meta,
     };
     setHud({ puntos: 0, vidas: maxVidas, racha: 0 });
@@ -124,7 +129,7 @@ export default function Nieve({ config, iniciarPartida, enviarPuntaje }: PropsJu
       const r = await enviarPuntaje(s.puntos, partida.id);
       setJugando(false);
       if (!r.correcto) {
-        setAnterior(textoDerrota(r, s.fin === 'vidas' ? `Le diste a Kinm demasiadas veces: ${s.puntos} puntos.` : `Hiciste ${s.puntos} de ${meta} puntos.`));
+        setAnterior(textoDerrota(r, s.fin === 'vidas' ? `Le diste demasiadas veces a Kinm, Miriam y Wendy: ${s.puntos} puntos.` : `Hiciste ${s.puntos} de ${meta} puntos.`));
       }
     },
     [partida, enviarPuntaje, meta],
@@ -171,7 +176,7 @@ export default function Nieve({ config, iniciarPartida, enviarPuntaje }: PropsJu
           enunciado={config.enunciado}
           reglas={[
             'Toca donde asome el caballero para tirarle una bola de nieve.',
-            `Si asoma Kinm, no le tires: pierdes una vida (tienes ${maxVidas}).`,
+            `Si asoma Kinm, Miriam o Wendy, no les tires: pierdes una vida (tienes ${maxVidas}).`,
             `Haz ${meta} puntos en ${duracion} segundos. Se esconden detrás del farol, el árbol, el arbusto, la banca y el basurero.`,
           ]}
           boton="A tirar"
@@ -210,7 +215,7 @@ export default function Nieve({ config, iniciarPartida, enviarPuntaje }: PropsJu
         }}
         aria-label="Parque nevado: toca donde asome el caballero para tirarle una bola de nieve"
       />
-      <p className={e.ayudita}>Toca donde asome el caballero. Kinm, no.</p>
+      <p className={e.ayudita}>Toca donde asome el caballero. A Kinm, Miriam y Wendy, no.</p>
     </section>
   );
 }
@@ -226,7 +231,8 @@ function actualizar(s: Estado, dt: number, azar: () => number) {
     if (libres.length) {
       const i = libres[Math.floor(azar() * libres.length)];
       const lados = ESCONDITES[i].lados;
-      const quien: Quien = azar() < 0.22 + avance * 0.08 ? 'kinm' : 'caballero';
+      const amiga = azar() < 0.22 + avance * 0.08;
+      const quien: Quien = amiga ? AMIGAS[s.turnoAmiga++ % AMIGAS.length] : 'caballero';
       s.asomados.push({
         escondite: i, quien, lado: lados[Math.floor(azar() * lados.length)], t: 0,
         sube: 0.22, sostiene: 1.05 - avance * 0.45, baja: 0.2, golpe: 0, salvado: false,
@@ -239,8 +245,8 @@ function actualizar(s: Estado, dt: number, azar: () => number) {
   for (const a of s.asomados) {
     a.t += dt;
     if (a.golpe > 0) a.golpe += dt;
-    // la de Kinm que se escondió sin que le tiraran: un "uf" de alivio
-    if (a.quien === 'kinm' && !a.salvado && a.golpe === 0 && a.t > a.sube + a.sostiene) a.salvado = true;
+    // la amiga que se escondió sin que le tiraran: un "uf" de alivio
+    if (a.quien !== 'caballero' && !a.salvado && a.golpe === 0 && a.t > a.sube + a.sostiene) a.salvado = true;
   }
   s.asomados = s.asomados.filter((a) => a.t < a.sube + a.sostiene + a.baja && (a.golpe === 0 || a.golpe < 0.5));
 
@@ -367,7 +373,7 @@ function dibujar(c: CanvasRenderingContext2D, s: Estado) {
     c.fillText(x.texto, Math.round(x.x), Math.round(x.y - x.t * 26));
   }
 
-  // viñeta roja al lastimar a Kinm
+  // viñeta roja al lastimar a una de las tres
   if (s.rojo > 0) {
     c.fillStyle = COLOR.R;
     c.globalAlpha = Math.min(0.5, s.rojo);
@@ -385,14 +391,14 @@ function dibujar(c: CanvasRenderingContext2D, s: Estado) {
   c.fillRect(0, 0, Math.round(ANCHO * Math.min(1, s.t / s.duracion)), 2);
   pintarVidas(c, s.vidas, s.maxVidas, 8, 12);
 
-  const rot = s.fin ? { texto: s.puntos >= s.meta ? '¡GANASTE!' : s.fin === 'vidas' ? '¡A KINM NO!' : '¡SE ACABÓ!', t: s.cierre, color: s.puntos >= s.meta ? COLOR.Y : COLOR.R } : s.rotulo;
+  const rot = s.fin ? { texto: s.puntos >= s.meta ? '¡GANASTE!' : s.fin === 'vidas' ? '¡A ELLAS NO!' : '¡SE ACABÓ!', t: s.cierre, color: s.puntos >= s.meta ? COLOR.Y : COLOR.R } : s.rotulo;
   if (rot) pintarRotulo(c, rot.texto, rot.t, ANCHO, 100, rot.color);
   c.restore();
 }
 
 function pintarAsomado(c: CanvasRenderingContext2D, a: Asomado, t: number) {
   const { x, y, clip } = posicion(a);
-  const sprite = a.quien === 'kinm' ? 'muneca_kinm' : 'muneco_caballero';
+  const sprite = SPRITE[a.quien];
   c.save();
   c.beginPath();
   c.rect(clip[0], clip[1], clip[2] - clip[0], clip[3] - clip[1]);

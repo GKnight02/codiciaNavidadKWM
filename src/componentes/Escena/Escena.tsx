@@ -34,17 +34,33 @@ const TIROS = [
   { desde: 'kinm', dur: 6, retraso: -3, alto: 26 },
   { desde: 'caballero', dur: 9.5, retraso: -5, alto: 34 },
   { desde: 'kinm', dur: 7.5, retraso: -1.5, alto: 16 },
+  { desde: 'kinm', dur: 8.5, retraso: -6, alto: 30 },
 ] as const;
 
-/** Un fuerte de nieve con su estandarte, su montón de munición y su muñeco que se asoma a tirar. */
+/**
+ * Quién se asoma en cada fuerte. Kinm, Miriam y Wendy comparten el fuerte de la derecha; cada una
+ * se asoma con el ritmo de uno de los tiros de su bando. La última del arreglo queda adelante.
+ */
+const COMBATIENTES = {
+  caballero: [{ dibujo: 'muneco_caballero', dur: '6s', retraso: '0s', puesto: '' }],
+  kinm: [
+    { dibujo: 'muneca_wendy', dur: '8.5s', retraso: '-6s', puesto: estilos.puestoWendy },
+    { dibujo: 'muneca_miriam', dur: '7.5s', retraso: '-1.5s', puesto: estilos.puestoMiriam },
+    { dibujo: 'muneca_kinm', dur: '6s', retraso: '-3s', puesto: estilos.puestoKinm },
+  ],
+};
+
+/** Un fuerte de nieve con su estandarte, su montón de munición y sus muñecos que se asoman a tirar. */
 function Fuerte({ bando }: { bando: 'caballero' | 'kinm' }) {
   const deKinm = bando === 'kinm';
   return (
     <div className={`${estilos.fuerte} ${deKinm ? estilos.fuerteKinm : estilos.fuerteCaballero}`}>
       <Sprite dibujo={deKinm ? 'estandarte_kinm' : 'estandarte_caballero'} className={estilos.estandarte} />
-      <span className={estilos.asoma} style={{ '--dur': '6s', '--retraso': deKinm ? '-3s' : '0s' } as CSSProperties}>
-        <Sprite dibujo={deKinm ? 'muneca_kinm' : 'muneco_caballero'} className={estilos.combatiente} />
-      </span>
+      {COMBATIENTES[bando].map((m) => (
+        <span key={m.dibujo} className={`${estilos.asoma} ${m.puesto}`} style={{ '--dur': m.dur, '--retraso': m.retraso } as CSSProperties}>
+          <Sprite dibujo={m.dibujo} className={estilos.combatiente} />
+        </span>
+      ))}
       <span className={estilos.muralla} />
       <span className={estilos.municion}>
         <Sprite dibujo="bola_nieve" />
@@ -56,7 +72,7 @@ function Fuerte({ bando }: { bando: 'caballero' | 'kinm' }) {
 }
 
 /**
- * Guerra de nieve de noche: el fuerte del caballero contra el de Kinm, bolas volando de un lado al
+ * Guerra de nieve de noche: el fuerte del caballero contra el de Kinm, Miriam y Wendy, bolas volando de un lado al
  * otro y una bandera de tregua en medio. Cambia de día, tarde y noche con la hora.
  */
 export function Escena() {

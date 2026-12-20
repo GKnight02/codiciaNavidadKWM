@@ -62,6 +62,46 @@ export const munecaKinm = [
   '....NNNNNNNN....',
 ];
 
+/** Muñeca de nieve de Miriam (bando de Kinm): gorro de lana girasol con pompón y chalina girasol. */
+export const munecaMiriam = [
+  '................',
+  '.......WW.......',
+  '......NYYN......',
+  '.....NYOYON.....',
+  '....NOOOOOON....',
+  '....NWNWWNWN....',
+  '....NPWOOWPN....',
+  '.....NWWWWN.....',
+  '....NYYYYYYN....',
+  'M..NWWWWYYWWN..M',
+  '.MNWWWWWWYYWWNM.',
+  '..NWWNWWWWWWEN..',
+  '..NWWWWWWWNWEN..',
+  '..NWWNWWWWWEEN..',
+  '...NWWWWWWEEN...',
+  '....NNNNNNNN....',
+];
+
+/** Muñeca de nieve de Wendy (bando de Kinm): orejeras azul claro con vincha y chalina verde. */
+export const munecaWendy = [
+  '................',
+  '................',
+  '......NNNN......',
+  '.....NBBBBN.....',
+  '...NCNWWWWNCN...',
+  '....NWNWWNWN....',
+  '....NPWOOWPN....',
+  '.....NWWWWN.....',
+  '....NHHHHHHN....',
+  'M..NWWWWHHWWN..M',
+  '.MNWWWWWWHHWWNM.',
+  '..NWWNWWWWWWEN..',
+  '..NWWWWWWWNWEN..',
+  '..NWWNWWWWWEEN..',
+  '...NWWWWWWEEN...',
+  '....NNNNNNNN....',
+];
+
 /** Bandera blanca con corazón: la tregua. Asta a la izquierda, tela de 9 px. */
 export const banderaTregua = [
   '.NN.............',

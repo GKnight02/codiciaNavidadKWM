@@ -7,7 +7,7 @@ description: Reglas de arte pixel art del calendario. Úsala antes de crear o ca
 Escena: noche nevada por capas, un árbol de Navidad (generarArbol en dibujos/codicias.ts) con 5 regalos
 al pie y el caballero oscuro de guardia. Cada codicia ganada prende las luces de un día; con los 5 se
 prende la estrella. Detrás, el fondo (componentes/Escena) es una guerra de nieve: el fuerte del caballero
-contra el de Kinm, bolas volando de lado a lado y una bandera de tregua con corazón en medio (se pelean pero
+contra el de Kinm, Miriam y Wendy (tres muñecas que se turnan para asomarse), bolas volando de lado a lado y una bandera de tregua con corazón en medio (se pelean pero
 se quieren). No uses el taller de Santa ni renos: eso es del calendario de Milagros. Sensación: navideña, traviesa y viva. El píxel es nítido; el movimiento es suave, con rebote y luz.
 Nada de "juego de 1990": piensa en indies modernos con sprites pixelados, iluminación y física.
 

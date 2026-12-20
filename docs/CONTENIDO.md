@@ -71,8 +71,8 @@ Los premios van de lo más barato a lo más caro (de unos S/ 3 a unos S/ 50) y s
 
 ### Día 1 · nieve
 
-Guerra de nieve en un parque: el caballero y Kinm asoman detrás del farol, el árbol, el arbusto, la banca y el basurero.
-Se toca donde asoma el caballero para tirarle una bola; a Kinm no se le tira (quita una vida, tienes 3). Todo se acelera con el tiempo. Gana quien junte `puntaje_min` puntos.
+Guerra de nieve en un parque: el caballero, Kinm, Miriam y Wendy asoman detrás del farol, el árbol, el arbusto, la banca y el basurero.
+Se toca donde asoma el caballero para tirarle una bola; a Kinm, Miriam y Wendy (se turnan para asomarse) no se les tira (quita una vida, tienes 3). Todo se acelera con el tiempo. Gana quien junte `puntaje_min` puntos.
 
 ```json
 {
@@ -80,7 +80,7 @@ Se toca donde asoma el caballero para tirarle una bola; a Kinm no se le tira (qu
   "titulo": "Guerra de nieve",
   "tipo": "nieve",
   "config": {
-    "enunciado": "El caballero oscuro y Kinm se esconden por el parque: detrás del farol, del árbol, del arbusto, de la banca y del basurero. Tócalo cuando asome para tirarle una bola de nieve. A Kinm, no. Haz 18 puntos en 30 segundos.",
+    "enunciado": "El caballero oscuro, Kinm, Miriam y Wendy se esconden por el parque: detrás del farol, del árbol, del arbusto, de la banca y del basurero. Toca al caballero cuando asome para tirarle una bola de nieve. A ellas, no. Haz 18 puntos en 30 segundos.",
     "dificultad": "facil",
     "duracion_seg": 30,
     "vidas": 3
@@ -88,7 +88,7 @@ Se toca donde asoma el caballero para tirarle una bola; a Kinm no se le tira (qu
   "respuestas": null,
   "puntaje_min": 18,
   "pistas": [
-    "Mira primero quién asoma y toca después: la muñeca de Kinm tiene el cabello rosa.",
+    "Mira primero quién asoma y toca después: las muñecas de Kinm, Miriam y Wendy llevan chalina; el caballero, yelmo oscuro con pluma roja.",
     "Los muñecos se esconden rápido; no esperes a que se asomen del todo."
   ],
   "premio": "Codicia: 3 chicles",

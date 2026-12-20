@@ -27,7 +27,7 @@ caballero oscuro (yelmo cerrado, nunca se le ve la cara) entrega una «codicia»
 | `engano` | Frases (¿verdad o engaño?) y trilero; cada error es una lata de Mike's y marea más | 8 aciertos antes de la 4.ª lata | igual que trivia; el trile lo sortea el servidor |
 | `esquiva` | Latas de Mike's de mango caen con sombra de aviso; cada golpe es un trago, 3 y pierdes | aguantar 45 s | partida de un uso, ≥ 45 s reales, máx. segundos transcurridos |
 | `makis` | Secuencia de makis que se canta y se repite (1 maki más por ronda), 3 vidas | 9 rondas | partida de un uso, ≥ 40 s reales, rondas acotadas por el tiempo |
-| `nieve` (día 1, fácil) | Tocar al muñeco del caballero cuando asoma; la muñeca de Kinm quita una vida | 18 puntos al acabar los 30 s | partida de un uso, ≥ 30 s reales, máx. 3 puntos por segundo |
+| `nieve` (día 1, fácil) | Tocar al muñeco del caballero cuando asoma; las muñecas de Kinm, Miriam y Wendy (por turnos) quitan una vida | 18 puntos al acabar los 30 s | partida de un uso, ≥ 30 s reales, máx. 3 puntos por segundo |
 | `caja` (día 2, fácil) | Caja fuerte: código de 4 símbolos entre 6 con pistas de luces, 9 intentos | abrirla | partida de un uso, ≥ 20 s reales, puntaje 1 |
 | `trineo` (día 3, media) | Corredor de saltos; cada 5 estrellas, una vida | aguantar 45 s | partida de un uso, ≥ 45 s reales, máx. segundos transcurridos |
 | `galletas` (día 4, media) | Sacar la galleta cuando el marcador pasa por la franja dorada, cada vez más rápido | 7 de 9 con ≤ 2 fallos | partida de un uso, ≥ 12 s reales, máx. 9 |
