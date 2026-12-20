@@ -72,21 +72,21 @@ export function Calendario({ estado, onAbrir, onVales }: Props) {
   function bloqueada(d: DiaResumen) {
     avisar(
       d.abre === manana
-        ? 'Ese regalo se abre mañana a medianoche. Ni sacudiéndolo vas a ver qué hay.'
-        : `Ese regalo se abre el ${fechaLarga(d.abre)}. Paciencia, codiciosa.`,
+        ? 'Ese regalo se abre mañana a medianoche. Ni sacudiéndolo van a ver qué hay.'
+        : `Ese regalo se abre el ${fechaLarga(d.abre)}. Paciencia, codiciosas.`,
     );
   }
 
   const subtitulo =
     estado.completados >= TOTAL_REGALOS
-      ? 'Ganaste las 10 codicias. El árbol brilla (no te emociones).'
+      ? 'Ganaron las 10 codicias. El árbol brilla (no se emocionen).'
       : porAbrir === 0
         ? estado.completados === 0
           ? 'Los regalos se abren del 16 al 25 de diciembre.'
           : 'Por hoy no hay más. Mañana se abre otro.'
         : porAbrir === 1
-          ? 'Tienes 1 regalo por abrir'
-          : `Tienes ${porAbrir} regalos por abrir`;
+          ? 'Tienen 1 regalo por abrir'
+          : `Tienen ${porAbrir} regalos por abrir`;
 
   return (
     <main ref={raiz} className={estilos.pantalla}>
@@ -96,7 +96,7 @@ export function Calendario({ estado, onAbrir, onVales }: Props) {
             Las 10 codicias <em>bajo el árbol</em>
           </h1>
           <p className={comun.subtitulo}>
-            La codicia de la loquita Kinm y sus amigas · {fechaLarga(estado.hoy)} · {subtitulo}
+            La codicia de la loquita Kinm, Miriam y Wendy · {fechaLarga(estado.hoy)} · {subtitulo}
           </p>
         </div>
       </header>

@@ -30,9 +30,9 @@ type Props = {
 
 /** Se muestra una vez, al ganar el último de los 5 primeros regalos. */
 const AVISO_VENGANZA =
-  'Alto ahí, codiciosa. Esos cinco eran el calentamiento, y fue por pura piedad mía. ' +
-  'Del 21 al 25 empieza mi VENGANZA por todo lo mal que me tratas: los otros cinco regalos serán dificilísimos. ' +
-  'Puedes llorar, pero hazlo bajito.';
+  'Alto ahí, codiciosas. Esos cinco eran el calentamiento, y fue por pura piedad mía. ' +
+  'Del 21 al 25 empieza mi VENGANZA por todo lo mal que me tratan: los otros cinco regalos serán dificilísimos. ' +
+  'Pueden llorar, pero háganlo bajito.';
 
 /** Carga el juego del día y maneja partidas, pistas y la codicia ganada. */
 export function Dia({ n, modo, onVolver, onVales, onCompletado, onSinSesion, primerosPendientes = [] }: Props) {
@@ -199,7 +199,7 @@ export function Dia({ n, modo, onVolver, onVales, onCompletado, onSinSesion, pri
         <section className={`${comun.pila} aparecer`}>
           {nuevo && <Confeti />}
           <Dialogo
-            texto={nuevo ? 'Hmph. Lo lograste. Toma, tu codicia:' : 'Este ya me lo ganaste. No me lo recuerdes.'}
+            texto={nuevo ? 'Hmph. Lo lograron. Tomen, su codicia:' : 'Este ya me lo ganaron. No me lo recuerden.'}
             personaje="caballero_cruzado_sonrojo"
             nombre="Caballero oscuro"
           />
@@ -263,7 +263,7 @@ export function Dia({ n, modo, onVolver, onVales, onCompletado, onSinSesion, pri
                 key={pistas.length}
                 texto={pistas[pistas.length - 1]}
                 personaje="caballero_cruzado_mira"
-                nombre={pistas.length > 1 ? `Pista ${pistas.length} (no te acostumbres)` : 'Una pista (solo porque das pena)'}
+                nombre={pistas.length > 1 ? `Pista ${pistas.length} (no se acostumbren)` : 'Una pista (solo porque dan pena)'}
               />
               {pistas.length > 1 && (
                 <ul className={estilos.anteriores}>

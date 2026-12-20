@@ -1,6 +1,6 @@
 # Las 10 codicias bajo el árbol
 
-Para la codicia de la loquita Kinm y sus amigas. Un árbol de Navidad con 10 regalos que se abren uno por día,
+Para la codicia de la loquita Kinm, Miriam y Wendy. Un árbol de Navidad con 10 regalos que se abren uno por día,
 del 16 al 25 de diciembre (hora de Lima). Los 5 primeros son minijuegos fáciles y medios; los 5 de
 Navidad, difíciles. Si los gana, el caballero oscuro tiene que cumplir una codicia:
 

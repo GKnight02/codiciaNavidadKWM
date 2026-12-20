@@ -17,7 +17,7 @@ export function MediaPremio({ src }: Props) {
       {tipo === 'foto' && <img src={ruta} alt="Tu premio" className={estilos.contenido} />}
       <figcaption className={estilos.leyenda}>
         <span className={estilos.luz} aria-hidden="true" />
-        {tipo === 'video' ? 'Un video para ti' : tipo === 'audio' ? 'Escúchalo' : 'Para ti'}
+        {tipo === 'video' ? 'Un video para ustedes' : tipo === 'audio' ? 'Escúchenlo' : 'Para ustedes'}
       </figcaption>
     </figure>
   );

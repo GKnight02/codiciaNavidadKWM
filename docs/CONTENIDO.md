@@ -43,7 +43,7 @@ Cada bloque JSON de un día es una fila de la tabla `dias`. **Este archivo es la
 
 Empiezan antes que los otros 5 y son más amables: **2 fáciles y 3 medios**. Todos son de habilidad
 (`respuestas: null`) y llevan `"dificultad"` en la config. Las pistas llegan igual tras 5 derrotas.
-Los premios van de lo más barato a lo más caro (de unos S/ 3 a unos S/ 50) y son para Kinm y sus dos amigas: los primeros son golosinas y antojos para compartir entre las tres. Los mensajes del caballero ya están escritos (tono tsundere, hablándoles a Kinm y a sus amigas).
+Los premios van de lo más barato a lo más caro (de unos S/ 3 a unos S/ 50) y son para Kinm, Miriam y Wendy: los primeros son golosinas y antojos para compartir entre las tres. Los mensajes del caballero ya están escritos (tono tsundere, hablándoles a Kinm, Miriam y Wendy).
 
 ### Ideas de premios (para cambiar el que no te guste)
 
@@ -94,7 +94,7 @@ Se toca donde asoma el caballero para tirarle una bola; a Kinm no se le tira (qu
   "premio": "Codicia: 3 chicles",
   "premio_sprite": "chicles",
   "media_premio": null,
-  "mensaje": "Tsk… les diste a mis muñecos y ni te despeinaste. Toma: 3 chicles, uno para ti y uno para cada amiga. Y no, no los compré pensando en ustedes. Estaban en la caja del súper y ya. Sí, claro."
+  "mensaje": "Tsk… les dieron a mis muñecos y ni se despeinaron. Tomen: 3 chicles, uno para Kinm, uno para Miriam y uno para Wendy. Y no, no los compré pensando en ustedes. Estaban en la caja del súper y ya. Sí, claro."
 }
 ```
 
@@ -110,7 +110,7 @@ Se abre en `intentos` intentos o se traba. El código sale de la semilla de la p
   "titulo": "La caja fuerte",
   "tipo": "caja",
   "config": {
-    "enunciado": "El caballero guardó tu premio en una caja fuerte. El código tiene 4 símbolos distintos, elegidos entre 6. Ábrela en 9 intentos o se traba para siempre.",
+    "enunciado": "El caballero guardó su premio en una caja fuerte. El código tiene 4 símbolos distintos, elegidos entre 6. Ábrela en 9 intentos o se traba para siempre.",
     "dificultad": "facil",
     "intentos": 9,
     "posiciones": 4,
@@ -125,7 +125,7 @@ Se abre en `intentos` intentos o se traba. El código sale de la semilla de la p
   "premio": "Codicia: 3 galletas rellenitas",
   "premio_sprite": "galletas_rellenas",
   "media_premio": null,
-  "mensaje": "Abriste la caja fuerte… qué suerte tan sospechosa. Bueno: 3 galletas rellenitas, una para cada una de ustedes. No peleen por la de crema. Ni que me importara."
+  "mensaje": "Abrieron la caja fuerte… qué suerte tan sospechosa. Bueno: 3 galletas rellenitas, una para Kinm, una para Miriam y una para Wendy. No peleen por la de crema. Ni que me importara."
 }
 ```
 
@@ -154,7 +154,7 @@ postes. Cada 5 estrellas recuperas una vida. La velocidad sube. Aguanta `duracio
   "premio": "Codicia: una bolsa de gomitas",
   "premio_sprite": "gomitas",
   "media_premio": null,
-  "mensaje": "Saltaste todo ese camino sin volcar… ni modo. Una bolsa de gomitas, para ti y tus amigas. No te las acabes tú sola, codiciosa. Y no, no las elegí pensando en ustedes. Ni lo sueñes."
+  "mensaje": "Saltaron todo ese camino sin volcar… ni modo. Una bolsa de gomitas para las tres. Kinm, no te las acabes tú sola, codiciosa; Miriam y Wendy, vigílenla. Y no, no las elegí pensando en ustedes. Ni lo sueñen."
 }
 ```
 
@@ -184,7 +184,7 @@ antes de la franja sale cruda, después sale quemada. Cada galleta va más rápi
   "premio": "Codicia: una bolsa grande de chifles",
   "premio_sprite": "chifles",
   "media_premio": null,
-  "mensaje": "Hornear galletas tan bien… qué pesada. Te toca una bolsa grande de chifles. Grande, para que tus amigas y tú no peleen por el último. Y no, no la elegí pensando en ustedes. Para nada."
+  "mensaje": "Hornear galletas tan bien… qué pesadas. Les toca una bolsa grande de chifles. Grande, para que Kinm, Miriam y Wendy no peleen por el último. Y no, no la elegí pensando en ustedes. Para nada."
 }
 ```
 
@@ -213,7 +213,7 @@ Hay `notas` notas en total y necesitas `puntaje_min`. Cada acierto suena en la e
   "premio": "Codicia: 3 helados de menos de 5 soles",
   "premio_sprite": "helado",
   "media_premio": null,
-  "mensaje": "Sigues el ritmo mejor de lo que pensaba. Tres helados, uno para cada una, de menos de 5 soles, que no soy un banco. Elijan el sabor rápido, antes de que se derritan o de que me arrepienta. Y no creas que me importa cuál escojan. Para nada."
+  "mensaje": "Siguen el ritmo mejor de lo que pensaba. Tres helados, uno para cada una, de menos de 5 soles, que no soy un banco. Kinm, Miriam, Wendy: elijan el sabor rápido, antes de que se derritan o de que me arrepienta. Y no crean que me importa cuál escojan. Para nada."
 }
 ```
 
@@ -239,7 +239,7 @@ Hay `notas` notas en total y necesitas `puntaje_min`. Cada acierto suena en la e
   "premio": "Codicia: 3 anticuchos",
   "premio_sprite": "anticuchos",
   "media_premio": null,
-  "mensaje": "Tch… cinco de cinco, seguro que de pura suerte. Bueno: 3 anticuchos, uno para cada una de ustedes. Con su ají, y ni se te ocurra pedir un cuarto. Y no se acostumbren."
+  "mensaje": "Tch… cinco de cinco, seguro que de pura suerte. Bueno: 3 anticuchos, uno para Kinm, uno para Miriam y uno para Wendy. Con su ají, y ni se les ocurra pedir un cuarto. Y no se acostumbren."
 }
 ```
 
@@ -263,7 +263,7 @@ Hay `notas` notas en total y necesitas `puntaje_min`. Cada acierto suena en la e
   "premio": "Codicia: una cosa a elección de la tienda",
   "premio_sprite": "regalo",
   "media_premio": null,
-  "mensaje": "Ni yo pude dejarte en una esquina, así que los perros tampoco… Una cosa de la tienda, la que elijan entre las tres. UNA. Con tope, que no soy un banco. Pónganse de acuerdo rápido."
+  "mensaje": "Ni yo pude dejarlas en una esquina, así que los perros tampoco… Una cosa de la tienda, la que elijan entre las tres: Kinm, Miriam y Wendy. UNA. Con tope, que no soy un banco. Pónganse de acuerdo rápido."
 }
 ```
 
@@ -292,7 +292,7 @@ Los rayos desviados vuelven y revientan al dron. Gana quien aguanta `duracion_se
   "premio": "Codicia: 6 alitas",
   "premio_sprite": "pollo",
   "media_premio": null,
-  "mensaje": "Desviaste cada rayo… con reflejos así, casi parece que te enseñé yo. Está bien: 6 alitas para que las compartan, dos por cabeza. Pídanlas con su salsa favorita. Y no, no es porque me importe que coman bien. Para nada."
+  "mensaje": "Desviaron cada rayo… con reflejos así, casi parece que les enseñé yo. Está bien: 6 alitas, dos para Kinm, dos para Miriam y dos para Wendy. Pídanlas con su salsa favorita. Y no, no es porque me importe que coman bien. Para nada."
 }
 ```
 
@@ -320,7 +320,7 @@ no «tomarlas»: cada lata que te pega es un trago. A los 3 tragos quedas fuera.
   "premio": "Codicia: una pizza",
   "premio_sprite": "pizza",
   "media_premio": null,
-  "mensaje": "Bien, esquivaste cada lata de Mike's… qué fuerza de voluntad. Una pizza entera para las tres. Elijan el sabor entre ustedes y no discutan. Y no, no lo hago por ustedes. Es por las latas. Solo por las latas."
+  "mensaje": "Bien, esquivaron cada lata de Mike's… qué fuerza de voluntad. Una pizza entera para Kinm, Miriam y Wendy. Elijan el sabor entre las tres y no discutan. Y no, no lo hago por ustedes. Es por las latas. Solo por las latas."
 }
 ```
 
@@ -381,7 +381,7 @@ Los textos del caballero van en `config.frases` (etapas, acierto, fallo, sabotaj
         "Ugh… ese olor.",
         "No respires cerca de mí."
       ],
-      "final": "…No está mal. Y no lo digo por los makis. Bueno, también por los makis. Tómalos y vete."
+      "final": "…No está mal. Y no lo digo por los makis. Bueno, también por los makis. Tómenlos y váyanse."
     }
   },
   "respuestas": null,
@@ -393,6 +393,6 @@ Los textos del caballero van en `config.frases` (etapas, acierto, fallo, sabotaj
   "premio": "Codicia: un pedido de makis",
   "premio_sprite": "makis",
   "media_premio": null,
-  "mensaje": "…Ganaste todo. Qué molesta eres. Pide tus makis, y llama a tus amigas, que esto se come entre todas. Y no, no me alegra que hayan llegado hasta aquí. Para nada."
+  "mensaje": "…Ganaron todo. Qué molestas son. Pidan sus makis, Kinm, Miriam y Wendy, que esto se come entre las tres. Y no, no me alegra que hayan llegado hasta aquí. Para nada."
 }
 ```

@@ -13,19 +13,19 @@ INSERT INTO dias (dia, titulo, tipo, config, respuestas, puntaje_min, pistas, pr
  'Codicia: 3 chicles',
  'chicles',
  NULL,
- 'Tsk… les diste a mis muñecos y ni te despeinaste. Toma: 3 chicles, uno para ti y uno para cada amiga. Y no, no los compré pensando en ustedes. Estaban en la caja del súper y ya. Sí, claro.'),
+ 'Tsk… les dieron a mis muñecos y ni se despeinaron. Tomen: 3 chicles, uno para Kinm, uno para Miriam y uno para Wendy. Y no, no los compré pensando en ustedes. Estaban en la caja del súper y ya. Sí, claro.'),
 
 (2,
  'La caja fuerte',
  'caja',
- '{"enunciado":"El caballero guardó tu premio en una caja fuerte. El código tiene 4 símbolos distintos, elegidos entre 6. Ábrela en 9 intentos o se traba para siempre.","dificultad":"facil","intentos":9,"posiciones":4,"minimo_seg":20}',
+ '{"enunciado":"El caballero guardó su premio en una caja fuerte. El código tiene 4 símbolos distintos, elegidos entre 6. Ábrela en 9 intentos o se traba para siempre.","dificultad":"facil","intentos":9,"posiciones":4,"minimo_seg":20}',
  NULL,
  1,
  '["Empieza probando cuatro símbolos distintos y fíjate cuántas luces dan; luego cambia solo uno por intento.","Una luz blanca significa que el símbolo está en el código, solo que en otro hueco: muévelo."]',
  'Codicia: 3 galletas rellenitas',
  'galletas_rellenas',
  NULL,
- 'Abriste la caja fuerte… qué suerte tan sospechosa. Bueno: 3 galletas rellenitas, una para cada una de ustedes. No peleen por la de crema. Ni que me importara.'),
+ 'Abrieron la caja fuerte… qué suerte tan sospechosa. Bueno: 3 galletas rellenitas, una para Kinm, una para Miriam y una para Wendy. No peleen por la de crema. Ni que me importara.'),
 
 (3,
  'La carrera del trineo',
@@ -37,7 +37,7 @@ INSERT INTO dias (dia, titulo, tipo, config, respuestas, puntaje_min, pistas, pr
  'Codicia: una bolsa de gomitas',
  'gomitas',
  NULL,
- 'Saltaste todo ese camino sin volcar… ni modo. Una bolsa de gomitas, para ti y tus amigas. No te las acabes tú sola, codiciosa. Y no, no las elegí pensando en ustedes. Ni lo sueñes.'),
+ 'Saltaron todo ese camino sin volcar… ni modo. Una bolsa de gomitas para las tres. Kinm, no te las acabes tú sola, codiciosa; Miriam y Wendy, vigílenla. Y no, no las elegí pensando en ustedes. Ni lo sueñen.'),
 
 (4,
  'El horno de galletas',
@@ -49,7 +49,7 @@ INSERT INTO dias (dia, titulo, tipo, config, respuestas, puntaje_min, pistas, pr
  'Codicia: una bolsa grande de chifles',
  'chifles',
  NULL,
- 'Hornear galletas tan bien… qué pesada. Te toca una bolsa grande de chifles. Grande, para que tus amigas y tú no peleen por el último. Y no, no la elegí pensando en ustedes. Para nada.'),
+ 'Hornear galletas tan bien… qué pesadas. Les toca una bolsa grande de chifles. Grande, para que Kinm, Miriam y Wendy no peleen por el último. Y no, no la elegí pensando en ustedes. Para nada.'),
 
 (5,
  'Ritmo de cascabeles',
@@ -61,7 +61,7 @@ INSERT INTO dias (dia, titulo, tipo, config, respuestas, puntaje_min, pistas, pr
  'Codicia: 3 helados de menos de 5 soles',
  'helado',
  NULL,
- 'Sigues el ritmo mejor de lo que pensaba. Tres helados, uno para cada una, de menos de 5 soles, que no soy un banco. Elijan el sabor rápido, antes de que se derritan o de que me arrepienta. Y no creas que me importa cuál escojan. Para nada.'),
+ 'Siguen el ritmo mejor de lo que pensaba. Tres helados, uno para cada una, de menos de 5 soles, que no soy un banco. Kinm, Miriam, Wendy: elijan el sabor rápido, antes de que se derritan o de que me arrepienta. Y no crean que me importa cuál escojan. Para nada.'),
 
 (6,
  'Penales contra el arquero oscuro',
@@ -73,7 +73,7 @@ INSERT INTO dias (dia, titulo, tipo, config, respuestas, puntaje_min, pistas, pr
  'Codicia: 3 anticuchos',
  'anticuchos',
  NULL,
- 'Tch… cinco de cinco, seguro que de pura suerte. Bueno: 3 anticuchos, uno para cada una de ustedes. Con su ají, y ni se te ocurra pedir un cuarto. Y no se acostumbren.'),
+ 'Tch… cinco de cinco, seguro que de pura suerte. Bueno: 3 anticuchos, uno para Kinm, uno para Miriam y uno para Wendy. Con su ají, y ni se les ocurra pedir un cuarto. Y no se acostumbren.'),
 
 (7,
  'La michi no se queda en la esquina',
@@ -85,7 +85,7 @@ INSERT INTO dias (dia, titulo, tipo, config, respuestas, puntaje_min, pistas, pr
  'Codicia: una cosa a elección de la tienda',
  'regalo',
  NULL,
- 'Ni yo pude dejarte en una esquina, así que los perros tampoco… Una cosa de la tienda, la que elijan entre las tres. UNA. Con tope, que no soy un banco. Pónganse de acuerdo rápido.'),
+ 'Ni yo pude dejarlas en una esquina, así que los perros tampoco… Una cosa de la tienda, la que elijan entre las tres: Kinm, Miriam y Wendy. UNA. Con tope, que no soy un banco. Pónganse de acuerdo rápido.'),
 
 (8,
  'El escudo del héroe',
@@ -97,7 +97,7 @@ INSERT INTO dias (dia, titulo, tipo, config, respuestas, puntaje_min, pistas, pr
  'Codicia: 6 alitas',
  'pollo',
  NULL,
- 'Desviaste cada rayo… con reflejos así, casi parece que te enseñé yo. Está bien: 6 alitas para que las compartan, dos por cabeza. Pídanlas con su salsa favorita. Y no, no es porque me importe que coman bien. Para nada.'),
+ 'Desviaron cada rayo… con reflejos así, casi parece que les enseñé yo. Está bien: 6 alitas, dos para Kinm, dos para Miriam y dos para Wendy. Pídanlas con su salsa favorita. Y no, no es porque me importe que coman bien. Para nada.'),
 
 (9,
  'Ni una Mike''s',
@@ -109,19 +109,19 @@ INSERT INTO dias (dia, titulo, tipo, config, respuestas, puntaje_min, pistas, pr
  'Codicia: una pizza',
  'pizza',
  NULL,
- 'Bien, esquivaste cada lata de Mike''s… qué fuerza de voluntad. Una pizza entera para las tres. Elijan el sabor entre ustedes y no discutan. Y no, no lo hago por ustedes. Es por las latas. Solo por las latas.'),
+ 'Bien, esquivaron cada lata de Mike''s… qué fuerza de voluntad. Una pizza entera para Kinm, Miriam y Wendy. Elijan el sabor entre las tres y no discutan. Y no, no lo hago por ustedes. Es por las latas. Solo por las latas.'),
 
 (10,
  'El pedido de makis',
  'makis',
- '{"enunciado":"Cinco turnos en la cocina de makis. Cada turno tiene 3 vidas; si pierdes todas, vuelves al primero. Y el caballero oscuro odia los makis: cuidado con él.","duracion_seg":80,"secuencias":6,"frases":{"etapas":["Te canto el pedido. Mango, salmón, pepino… pescado crudo envuelto en alga. ¿Quién come eso?","Ahora yo soy el mesero. Sí, yo, cargando esa cosa que huele a mar. Apúrate.","A enrollar. Y no me mires: no pienso probarlos. Aunque se vean… bien. Digo, mal.","Hora pico. Si toco otro maki, me quedo sin dignidad. Tú atiende, yo solo estorbo.","El último. Dicen que debo probarlo. Prepáralo bien, o me niego… y si sale bueno, también."],"acierto":["Bien. No es que me importe.","Tsk. Sigue.","Otro más… qué asco. Digo, qué bien.","Ya, ya. No te emociones."],"fallo":["Se cayó. Mejor, así no lo como.","Eso no parece un maki. Ni de lejos.","Cuidado, que me ensucias el yelmo."],"sabotaje":["Ups. Mi mano resbaló. Sin querer. Queriendo.","¿Eso es wasabi? Fuera.","Esto no pertenece aquí."],"bloqueo":["¡Oye! Solo ordenaba…","Tsk, me descubriste.","Está bien, está bien. Ya lo suelto."],"asco":["Puaj…","Ugh… ese olor.","No respires cerca de mí."],"final":"…No está mal. Y no lo digo por los makis. Bueno, también por los makis. Tómalos y vete."}}',
+ '{"enunciado":"Cinco turnos en la cocina de makis. Cada turno tiene 3 vidas; si pierdes todas, vuelves al primero. Y el caballero oscuro odia los makis: cuidado con él.","duracion_seg":80,"secuencias":6,"frases":{"etapas":["Te canto el pedido. Mango, salmón, pepino… pescado crudo envuelto en alga. ¿Quién come eso?","Ahora yo soy el mesero. Sí, yo, cargando esa cosa que huele a mar. Apúrate.","A enrollar. Y no me mires: no pienso probarlos. Aunque se vean… bien. Digo, mal.","Hora pico. Si toco otro maki, me quedo sin dignidad. Tú atiende, yo solo estorbo.","El último. Dicen que debo probarlo. Prepáralo bien, o me niego… y si sale bueno, también."],"acierto":["Bien. No es que me importe.","Tsk. Sigue.","Otro más… qué asco. Digo, qué bien.","Ya, ya. No te emociones."],"fallo":["Se cayó. Mejor, así no lo como.","Eso no parece un maki. Ni de lejos.","Cuidado, que me ensucias el yelmo."],"sabotaje":["Ups. Mi mano resbaló. Sin querer. Queriendo.","¿Eso es wasabi? Fuera.","Esto no pertenece aquí."],"bloqueo":["¡Oye! Solo ordenaba…","Tsk, me descubriste.","Está bien, está bien. Ya lo suelto."],"asco":["Puaj…","Ugh… ese olor.","No respires cerca de mí."],"final":"…No está mal. Y no lo digo por los makis. Bueno, también por los makis. Tómenlos y váyanse."}}',
  NULL,
  5,
  '["Si el caballero levanta la mano, tócalo antes de que se acabe el aviso.","En la barra de enrollar, no esperes la franja: suelta un poquito antes."]',
  'Codicia: un pedido de makis',
  'makis',
  NULL,
- '…Ganaste todo. Qué molesta eres. Pide tus makis, y llama a tus amigas, que esto se come entre todas. Y no, no me alegra que hayan llegado hasta aquí. Para nada.')
+ '…Ganaron todo. Qué molestas son. Pidan sus makis, Kinm, Miriam y Wendy, que esto se come entre las tres. Y no, no me alegra que hayan llegado hasta aquí. Para nada.')
 ON CONFLICT(dia) DO UPDATE SET
   titulo = excluded.titulo,
   tipo = excluded.tipo,

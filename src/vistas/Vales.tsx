@@ -53,7 +53,7 @@ export function Vales({ onVolver, onSinSesion, onCambio }: Props) {
       const { vale, enlace } = await api.pedirVale(v.dia);
       tocar('moneda');
       setVales((lista) => lista?.map((x) => (x.dia === vale.dia ? vale : x)) ?? null);
-      setAviso(`Ya, ya. Te escuché: ${vale.premio.toLowerCase().replace('codicia: ', '')}. Ahí voy.`);
+      setAviso(`Ya, ya. Las escuché: ${vale.premio.toLowerCase().replace('codicia: ', '')}. Ahí voy.`);
       onCambio();
       if (pestana) pestana.location.href = enlace;
       else window.location.href = enlace;
@@ -107,11 +107,11 @@ export function Vales({ onVolver, onSinSesion, onCambio }: Props) {
       {error ? (
         <ErrorPixel mensaje={mensajeDeError(error)} onReintentar={cargar} />
       ) : !vales ? (
-        <Cargando texto="Buscando tus vales" />
+        <Cargando texto="Buscando sus vales" />
       ) : vales.length === 0 ? (
         <div className={estilos.vacio}>
           <Sprite dibujo="vale" className={estilos.vacioSprite} />
-          <p>Todavía no me has hecho cumplir ninguna codicia. Abre el regalo de hoy… si puedes.</p>
+          <p>Todavía no me han hecho cumplir ninguna codicia. Abran el regalo de hoy… si pueden.</p>
           <BotonPixel onClick={onVolver}>Ir al árbol</BotonPixel>
         </div>
       ) : (

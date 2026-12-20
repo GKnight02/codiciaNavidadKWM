@@ -34,7 +34,7 @@ export function NotasCaballero({ notas, ajustada }: Props) {
           <h2 className={estilos.titulo}>El caballero oscuro murmura</h2>
           <p className={estilos.cuenta}>
             {ordenadas.length === 0
-              ? 'No tiene nada que decirte (todavía)'
+              ? 'No tiene nada que decirles (todavía)'
               : ordenadas.length === 1
                 ? '1 cosa que se le escapó'
                 : `${ordenadas.length} cosas que se le escaparon`}
@@ -43,7 +43,7 @@ export function NotasCaballero({ notas, ajustada }: Props) {
       </header>
 
       {ordenadas.length === 0 ? (
-        <p className={estilos.vacio}>Gana tu primera codicia y quizá suelte algo. Quizá.</p>
+        <p className={estilos.vacio}>Ganen su primera codicia y quizá suelte algo. Quizá.</p>
       ) : (
         <>
           <article key={actual.dia} className={`${estilos.nota} ${indice === 0 ? estilos.reciente : ''}`} aria-live="polite">
