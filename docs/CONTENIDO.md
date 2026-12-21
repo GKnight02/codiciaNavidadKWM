@@ -31,7 +31,7 @@ Cada bloque JSON de un día es una fila de la tabla `dias`. **Este archivo es la
 | 1 | 16 dic | nieve | fácil | Guerra de nieve (18 puntos, 30 s) | 3 dulces (Halls, Trident, etc.) |
 | 2 | 17 dic | caja | fácil | La caja fuerte (4 de 6 símbolos, 9 intentos) | 3 galletas rellenitas |
 | 3 | 18 dic | trineo | media | La carrera del trineo (45 s, 3 vidas) | 3 gaseosas |
-| 4 | 19 dic | galletas | media | El horno de galletas (7 de 9, 2 fallos) | Una bolsa grande de chifles |
+| 4 | 19 dic | galletas | media | El horno de galletas (7 de 9, 2 fallos) | Un chifle para cada una |
 | 5 | 20 dic | cascabeles | media | Ritmo de cascabeles (40 de 56 notas) | 3 helados de menos de 5 soles |
 | 6 | 21 dic | penales | difícil | Penales contra el arquero oscuro (5 de 5) | 3 anticuchos |
 | 7 | 22 dic | michi | difícil | La michi no se queda en la esquina (70 s) | Papas rellenas |
@@ -181,10 +181,10 @@ antes de la franja sale cruda, después sale quemada. Cada galleta va más rápi
     "No persigas al marcador: espera a que entre a la franja y toca cuando vaya por la mitad.",
     "Cuenta el ritmo de una vuelta completa antes de tocar: cada galleta va igual de rápido que la siguiente."
   ],
-  "premio": "Codicia: una bolsa grande de chifles",
+  "premio": "Codicia: un chifle para cada una",
   "premio_sprite": "chifles",
   "media_premio": null,
-  "mensaje": "Hornear galletas tan bien… qué pesadas. Les toca una bolsa grande de chifles. Grande, para que Kinm, Miriam y Wendy no peleen por el último. Y no, no la elegí pensando en ustedes. Para nada."
+  "mensaje": "Hornear galletas tan bien… qué pesadas. Les toca un chifle para cada una: uno para Kinm, uno para Miriam y uno para Wendy. Parejo, para que no peleen por el último. Y no, no los elegí pensando en ustedes. Para nada."
 }
 ```
 

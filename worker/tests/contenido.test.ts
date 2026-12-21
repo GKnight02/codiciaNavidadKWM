@@ -26,7 +26,7 @@ describe('docs/CONTENIDO.md', () => {
       'Codicia: 3 dulces',
       'Codicia: 3 galletas rellenitas',
       'Codicia: 3 gaseosas',
-      'Codicia: una bolsa grande de chifles',
+      'Codicia: un chifle para cada una',
       'Codicia: 3 helados de menos de 5 soles',
       'Codicia: 3 anticuchos',
       'Codicia: papas rellenas',
@@ -46,7 +46,7 @@ describe('docs/CONTENIDO.md', () => {
   });
 
   it('la migración generada está al día con CONTENIDO.md', () => {
-    const migracion = readFileSync(join(raiz, 'migrations/0007_premios.sql'), 'utf8');
+    const migracion = readFileSync(join(raiz, 'migrations/0008_premios_chifles.sql'), 'utf8');
     expect(migracion.replace(/\r\n/g, '\n')).toBe(aSql(dias));
   });
 

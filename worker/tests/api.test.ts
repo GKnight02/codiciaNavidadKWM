@@ -416,7 +416,7 @@ describe('juegos nuevos de los días 1 al 5', () => {
 
   it('ganar cada uno da su codicia (nada de cosas baratas)', async () => {
     const cookie = await entrar(env);
-    const premios = ['dulces', 'galletas rellenitas', 'gaseosas', 'chifles', 'helados'];
+    const premios = ['dulces', 'galletas rellenitas', 'gaseosas', 'chifle', 'helados'];
     for (let n = 1; n <= 5; n++) expect((await ganarDia(env, cookie, '/api/dias', n)).vale?.premio).toMatch(new RegExp(premios[n - 1]));
   });
 });
