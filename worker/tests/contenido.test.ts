@@ -23,13 +23,13 @@ describe('docs/CONTENIDO.md', () => {
 
   it('los premios son las codicias acordados, en orden', () => {
     expect(dias.map((d) => d.premio)).toEqual([
-      'Codicia: 3 chicles',
+      'Codicia: 3 dulces',
       'Codicia: 3 galletas rellenitas',
-      'Codicia: una bolsa de gomitas',
+      'Codicia: 3 gaseosas',
       'Codicia: una bolsa grande de chifles',
       'Codicia: 3 helados de menos de 5 soles',
       'Codicia: 3 anticuchos',
-      'Codicia: una cosa a elección de la tienda',
+      'Codicia: papas rellenas',
       'Codicia: 6 alitas',
       'Codicia: una pizza',
       'Codicia: un pedido de makis',
@@ -46,7 +46,7 @@ describe('docs/CONTENIDO.md', () => {
   });
 
   it('la migración generada está al día con CONTENIDO.md', () => {
-    const migracion = readFileSync(join(raiz, 'migrations/0004_dias.sql'), 'utf8');
+    const migracion = readFileSync(join(raiz, 'migrations/0007_premios.sql'), 'utf8');
     expect(migracion.replace(/\r\n/g, '\n')).toBe(aSql(dias));
   });
 

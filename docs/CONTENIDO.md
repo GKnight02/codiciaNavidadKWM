@@ -28,13 +28,13 @@ Cada bloque JSON de un día es una fila de la tabla `dias`. **Este archivo es la
 
 | Día | Fecha | Tipo | Dificultad | Juego | Codicia |
 |---|---|---|---|---|---|
-| 1 | 16 dic | nieve | fácil | Guerra de nieve (18 puntos, 30 s) | 3 chicles |
+| 1 | 16 dic | nieve | fácil | Guerra de nieve (18 puntos, 30 s) | 3 dulces (Halls, Trident, etc.) |
 | 2 | 17 dic | caja | fácil | La caja fuerte (4 de 6 símbolos, 9 intentos) | 3 galletas rellenitas |
-| 3 | 18 dic | trineo | media | La carrera del trineo (45 s, 3 vidas) | Una bolsa de gomitas |
+| 3 | 18 dic | trineo | media | La carrera del trineo (45 s, 3 vidas) | 3 gaseosas |
 | 4 | 19 dic | galletas | media | El horno de galletas (7 de 9, 2 fallos) | Una bolsa grande de chifles |
 | 5 | 20 dic | cascabeles | media | Ritmo de cascabeles (40 de 56 notas) | 3 helados de menos de 5 soles |
 | 6 | 21 dic | penales | difícil | Penales contra el arquero oscuro (5 de 5) | 3 anticuchos |
-| 7 | 22 dic | michi | difícil | La michi no se queda en la esquina (70 s) | Una cosa a elección de la tienda |
+| 7 | 22 dic | michi | difícil | La michi no se queda en la esquina (70 s) | Papas rellenas |
 | 8 | 23 dic | escudo | difícil | El escudo del héroe (40 s, 3 vidas) | 6 alitas |
 | 9 | 24 dic | esquiva | difícil | Ni una Mike's: esquiva las latas (45 s, 3 tragos) | Una pizza |
 | 10 | 25 dic | makis | difícil | El pedido de makis: 5 etapas con 3 vidas cada una | Un pedido de makis |
@@ -91,10 +91,10 @@ Se toca donde asoma el caballero para tirarle una bola; a Kinm, Miriam y Wendy (
     "Mira primero quién asoma y toca después: las muñecas de Kinm, Miriam y Wendy llevan chalina; el caballero, yelmo oscuro con pluma roja.",
     "Los muñecos se esconden rápido; no esperes a que se asomen del todo."
   ],
-  "premio": "Codicia: 3 chicles",
-  "premio_sprite": "chicles",
+  "premio": "Codicia: 3 dulces",
+  "premio_sprite": "gomitas",
   "media_premio": null,
-  "mensaje": "Tsk… les dieron a mis muñecos y ni se despeinaron. Tomen: 3 chicles, uno para Kinm, uno para Miriam y uno para Wendy. Y no, no los compré pensando en ustedes. Estaban en la caja del súper y ya. Sí, claro."
+  "mensaje": "Tsk… les dieron a mis muñecos y ni se despeinaron. Tomen: 3 dulces (Halls, Trident, lo que haya), uno para Kinm, uno para Miriam y uno para Wendy. Y no, no los compré pensando en ustedes. Estaban en la caja del súper y ya. Sí, claro."
 }
 ```
 
@@ -151,10 +151,10 @@ postes. Cada 5 estrellas recuperas una vida. La velocidad sube. Aguanta `duracio
     "Mantén apretado el salto para ir más alto y más lejos; suéltalo para caer rápido.",
     "No saltes demasiado pronto: espera a que el obstáculo esté cerca."
   ],
-  "premio": "Codicia: una bolsa de gomitas",
-  "premio_sprite": "gomitas",
+  "premio": "Codicia: 3 gaseosas",
+  "premio_sprite": "regalo",
   "media_premio": null,
-  "mensaje": "Saltaron todo ese camino sin volcar… ni modo. Una bolsa de gomitas para las tres. Kinm, no te las acabes tú sola, codiciosa; Miriam y Wendy, vigílenla. Y no, no las elegí pensando en ustedes. Ni lo sueñen."
+  "mensaje": "Saltaron todo ese camino sin volcar… ni modo. 3 gaseosas, una para Kinm, una para Miriam y una para Wendy. Kinm, no te tomes la de las otras, codiciosa; Miriam y Wendy, vigílenla. Y no, no las elegí pensando en ustedes. Ni lo sueñen."
 }
 ```
 
@@ -213,7 +213,7 @@ Hay `notas` notas en total y necesitas `puntaje_min`. Cada acierto suena en la e
   "premio": "Codicia: 3 helados de menos de 5 soles",
   "premio_sprite": "helado",
   "media_premio": null,
-  "mensaje": "Siguen el ritmo mejor de lo que pensaba. Tres helados, uno para cada una, de menos de 5 soles, que no soy un banco. Kinm, Miriam, Wendy: elijan el sabor rápido, antes de que se derritan o de que me arrepienta. Y no crean que me importa cuál escojan. Para nada."
+  "mensaje": "Siguen el ritmo mejor de lo que pensaba. Tres helados, uno para cada una, de menos de 5 soles, ni un centavo más. Kinm, Miriam, Wendy: elijan el sabor rápido, antes de que se derritan o de que me arrepienta. Y no crean que me importa cuál escojan. Para nada."
 }
 ```
 
@@ -260,10 +260,10 @@ Hay `notas` notas en total y necesitas `puntaje_min`. Cada acierto suena en la e
     "Los perros cortan camino: no corras mucho rato en línea recta.",
     "Las esquinas del mapa son trampas: quédate cerca del centro y usa las sardinas."
   ],
-  "premio": "Codicia: una cosa a elección de la tienda",
-  "premio_sprite": "regalo",
+  "premio": "Codicia: papas rellenas",
+  "premio_sprite": "chifles",
   "media_premio": null,
-  "mensaje": "Ni yo pude dejarlas en una esquina, así que los perros tampoco… Una cosa de la tienda, la que elijan entre las tres: Kinm, Miriam y Wendy. UNA. Con tope, que no soy un banco. Pónganse de acuerdo rápido."
+  "mensaje": "Ni yo pude dejarlas en una esquina, así que los perros tampoco… Papas rellenas para las tres: Kinm, Miriam y Wendy. Para compartir, sin hacer escándalo. Y no se peleen por la última, rápido."
 }
 ```
 
