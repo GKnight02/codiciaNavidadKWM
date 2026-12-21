@@ -334,7 +334,9 @@ A la persona que juega le encantan los makis; al caballero oscuro **no**, y es e
 2. **Pedidos al vuelo**: 5 clientes piden makis y se arma cada bandeja antes de que se acabe su paciencia; el caballero hace de mesero.
 3. **Enrollar a tiempo**: 5 makis con una barra de presión; el «asco» del caballero sube con cada maki bien hecho.
 4. **Hora pico**: 3 clientes a la vez, 8 pedidos; el caballero sabotea los pedidos si no lo regañas a tiempo.
-5. **El maki del caballero**: receta de 10 pasos con reloj y sabotajes, un maki final perfecto y el caballero tiene que probarlo.
+5. **Jefe: el caballero**: pelea por turnos con 3 vidas para toda la etapa. El caballero pide una secuencia de makis (3, 3, 4, 4 y 5 platos); al completarla se pasea de lado a lado y hay que lanzarle el maki (toque o espacio) justo donde pasa. Cada acierto le quita 1 de sus 5 vidas y lo vuelve más rápido; a los 5 cae. Después responde con bolas de fuego en 3 carriles que se frenan con escudos (A, S, D o tocar el carril): cada bola que cae quita una vida, y también cada error en la secuencia.
+
+Frases extra del jefe (opcionales en `config.frases`; si no están, el juego usa unas genéricas que debes reemplazar): `jefe` (al empezar), `pedido`, `golpe`, `falla` y `fuego` (listas). La frase `final` es la de cuando cae.
 
 Los textos del caballero van en `config.frases` (etapas, acierto, fallo, sabotaje, bloqueo, asco y final): cámbialos aquí.
 

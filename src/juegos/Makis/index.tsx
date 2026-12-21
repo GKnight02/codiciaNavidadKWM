@@ -4,7 +4,7 @@ import { avanzar, CONFETI, lanzar, pintarParticulas, rnd, type Particula } from 
 import { tocar, type NombreSonido } from '../../hooks/useSonido';
 import type { PropsJuego } from '../../tipos';
 
-type Frases = { etapas: string[]; acierto: string[]; fallo: string[]; sabotaje: string[]; bloqueo: string[]; asco: string[]; final: string };
+type Frases = { etapas: string[]; acierto: string[]; fallo: string[]; sabotaje: string[]; bloqueo: string[]; asco: string[]; final: string; jefe: string; pedido: string[]; golpe: string[]; falla: string[]; fuego: string[] };
 type Config = { enunciado: string; duracion_seg: number; secuencias?: number; frases?: Partial<Frases> };
 
 const ANCHO = 320;
@@ -18,7 +18,15 @@ const SABORES = [
   { nombre: 'pepino', relleno: COLOR.H, sombra: COLOR.A, sonido: 'sabor2', tecla: '3' },
   { nombre: 'queso', relleno: COLOR.E, sombra: COLOR.K, sonido: 'sabor3', tecla: '4' },
 ] as const;
-const NOMBRES_ETAPA = ['Memoria', 'Pedidos al vuelo', 'Enrollar a tiempo', 'Hora pico', 'El maki del caballero'];
+const NOMBRES_ETAPA = ['Memoria', 'Pedidos al vuelo', 'Enrollar a tiempo', 'Hora pico', 'Jefe: el caballero'];
+/** Pelea final: makis que hay que acertarle al caballero para vencerlo. */
+const GOLPES = 5;
+/** Carriles de las bolas de fuego (teclas A, S, D) y alturas clave. */
+const CARRILES = [70, 160, 250];
+const FUEGO = { ini: 104, bloqueo: 150, suelo: 190 };
+const LIMITE_LANZA = 7;
+const VUELO = 0.2;
+const ACIERTO_LANZA = 34;
 const VIDAS = 3;
 const ETAPAS = 5;
 /** Segundos sin tocar nada en la memoria antes de contar un error. */
@@ -38,11 +46,16 @@ const POR_DEFECTO: Frases = {
   bloqueo: ['¡Oye!'],
   asco: ['Puaj…'],
   final: '…No está mal.',
+  jefe: 'Si quieren pasar, me dan de comer. Sí, makis. Y no me gustan.',
+  pedido: ['Otro pedido. Ni se imaginan cuánto lo odio.', 'Sigan. Esto no se va a terminar solo.'],
+  golpe: ['¡Mi yelmo! Eso estaba… frío.', 'Tsk. Qué puntería.', 'Ugh. Sabe a mar.'],
+  falla: ['Ja. Ni me rozaron.', 'Fallaron. Qué lástima. Digo, bien.'],
+  fuego: ['Ahora me toca a mí.', '¡Cuidado con el fuego!', 'Defiéndanse, si pueden.'],
 };
 
 type Fase = 'intro' | 'juega' | 'bien';
 type Cliente = { sprite: string; pedido: number[]; tiene: number[]; paciencia: number; max: number; sale: number; edad: number };
-type Evento = { k: 'ing'; i: number } | { k: 'cliente'; i: number } | { k: 'caballero' } | { k: 'accion' };
+type Evento = { k: 'ing'; i: number } | { k: 'cliente'; i: number } | { k: 'caballero' } | { k: 'accion' } | { k: 'carril'; i: number };
 
 type Estado = {
   t: number;
@@ -76,9 +89,66 @@ type Estado = {
   sab: { prox: number; aviso: number; objetivo: number; bloqueado: number };
   // enrollar (etapas 3 y 5)
   r: { n: number; total: number; pos: number; ts: number; zc: number; hw: number; periodo: number; limite: number; resT: number; res: null | 'ok' | 'mal'; asco: number };
-  // etapa 5
-  j: { sub: 'receta' | 'rollo' | 'cata'; receta: number[]; idx: number; reloj: number; max: number; subT: number };
+  // etapa 5: pelea contra el caballero
+  j: Jefe;
+  /** Congelado breve al impactar (da peso al golpe). */
+  congela: number;
+  textos: Flotante[];
+  ondas: Onda[];
 };
+
+type Flotante = { x: number; y: number; t: number; txt: string; color: string };
+type Onda = { x: number; y: number; t: number; max: number; color: string };
+
+type Bola = { carril: number; y: number };
+type Jefe = {
+  /** pedido: repetir la secuencia · lanza: lanzarle el maki · vuelo: viaja y se ve el resultado · fuego: turno del caballero · cata: cae vencido */
+  sub: 'pedido' | 'lanza' | 'vuelo' | 'fuego' | 'cata';
+  receta: number[];
+  idx: number;
+  subT: number;
+  golpes: number;
+  ronda: number;
+  /** Tiempo de paseo del caballero (sigue corriendo mientras vuela el maki). */
+  mov: number;
+  kx: number;
+  lanzado: { dest: number } | null;
+  res: null | 'ok' | 'mal';
+  fuegos: Bola[];
+  faltan: number;
+  sigue: number;
+  pausa: number;
+  escudo: number[];
+  enfria: number[];
+};
+
+function recetaJefe(golpes: number): number[] {
+  const largo = golpes >= 4 ? 5 : golpes >= 2 ? 4 : 3;
+  return Array.from({ length: largo }, () => Math.floor(Math.random() * 4));
+}
+
+function nuevoJefe(): Jefe {
+  return { sub: 'pedido', receta: recetaJefe(0), idx: 0, subT: 0, golpes: 0, ronda: 0, mov: 0, kx: 38, lanzado: null, res: null, fuegos: [], faltan: 0, sigue: 0, pausa: 0, escudo: [0, 0, 0], enfria: [0, 0, 0] };
+}
+
+const omega = (j: Jefe) => 1.4 + 0.22 * j.golpes;
+
+/** El caballero se pasea de lado a lado; cada golpe lo vuelve más rápido. */
+function paseo(j: Jefe) {
+  return 160 + 105 * Math.sin(j.mov * omega(j) - Math.PI / 2);
+}
+
+/** Dónde va el maki lanzado (p de 0 a 1): sube en arco hacia donde estaba el caballero. */
+function posMaki(dest: number, p: number) {
+  return { x: 160 + (dest - 160) * p, y: 200 - 130 * p - 34 * Math.sin(p * Math.PI) };
+}
+
+function texto(s: Estado, x: number, y: number, txt: string, color: string) {
+  s.textos.push({ x, y, t: 0, txt, color });
+}
+function onda(s: Estado, x: number, y: number, color: string, max = 0.5) {
+  s.ondas.push({ x, y, t: 0, max, color });
+}
 
 const platoX = (i: number) => PLATO.x0 + i * PLATO.paso;
 const elige = <T,>(l: T[]): T => l[Math.floor(Math.random() * l.length)] ?? l[0];
@@ -94,7 +164,8 @@ function nuevoEstado(frases: Frases, secuencias: number): Estado {
     clientes: [null, null, null], sel: 0, servidos: 0, llegados: 0, total: 0, proxLlegada: 0, entrega: 0,
     sab: { prox: 5, aviso: 0, objetivo: 0, bloqueado: 0 },
     r: { n: 0, total: 5, pos: 0, ts: 0, zc: 0.5, hw: 0.13, periodo: 1.2, limite: 6, resT: 0, res: null, asco: 0 },
-    j: { sub: 'receta', receta: [], idx: 0, reloj: 0, max: 0, subT: 0 },
+    j: nuevoJefe(),
+    congela: 0, textos: [], ondas: [],
   };
   iniciarEtapa(s, 1);
   return s;
@@ -143,14 +214,8 @@ function iniciarEtapa(s: Estado, etapa: number) {
     s.proxLlegada = 0.5;
   }
   if (etapa === 5) {
-    const receta: number[] = [];
-    while (receta.length < 10) {
-      const i = Math.floor(Math.random() * 4);
-      if (receta.length >= 2 && receta[receta.length - 1] === i && receta[receta.length - 2] === i) continue;
-      receta.push(i);
-    }
-    s.j = { sub: 'receta', receta, idx: 0, reloj: 36, max: 36, subT: 0 };
-    iniciarRollo(s, 1, 0.06, 1.0);
+    s.j = nuevoJefe();
+    decir(s, s.frases.jefe || POR_DEFECTO.jefe);
   }
 }
 
@@ -207,9 +272,13 @@ export default function Makis({ config, iniciarPartida, enviarPuntaje }: PropsJu
       const s = est.current;
       if (!s) return;
       const k = ev.key.toLowerCase();
+      const fuego = s.etapa === 5 && s.j.sub === 'fuego';
       if (k === ' ' || k === 'enter') {
         ev.preventDefault();
-        evento(s.etapa === 3 || (s.etapa === 5 && s.j.sub === 'rollo') ? { k: 'accion' } : { k: 'caballero' });
+        evento(s.etapa === 3 || (s.etapa === 5 && s.j.sub === 'lanza') ? { k: 'accion' } : { k: 'caballero' });
+      } else if (fuego && (k === 'a' || k === 's' || k === 'd' || k === '1' || k === '2' || k === '3')) {
+        ev.preventDefault();
+        evento({ k: 'carril', i: k === 'a' || k === '1' ? 0 : k === 's' || k === '2' ? 1 : 2 });
       } else if (s.etapa === 4 && (k === '1' || k === '2' || k === '3')) {
         ev.preventDefault();
         evento({ k: 'cliente', i: Number(k) - 1 });
@@ -251,7 +320,8 @@ export default function Makis({ config, iniciarPartida, enviarPuntaje }: PropsJu
             'Son 5 etapas seguidas, cada una con 3 vidas.',
             'Si se acaban las vidas de cualquiera, vuelves a la primera.',
             'Toca los platos (o 1 2 3 4 / A S D F) para armar los makis.',
-            'Si el caballero levanta la mano, tócalo (o barra espaciadora) antes de que sabotee.',
+            'En la hora pico, si el caballero levanta la mano, tócalo (o espacio) antes de que sabotee.',
+            'En la etapa final se pelea contra él: makis para atacar, A S D para defenderte del fuego.',
           ]}
           boton="Tomar el pedido"
           pidiendo={pidiendo}
@@ -285,7 +355,9 @@ export default function Makis({ config, iniciarPartida, enviarPuntaje }: PropsJu
           if (!lienzo.current || !s) return;
           const bruto = puntoEnLienzo(lienzo.current, ev);
           const p = { x: bruto.x / ESC, y: bruto.y / ESC };
-          if (s.fase === 'intro' || s.etapa === 3 || (s.etapa === 5 && s.j.sub === 'rollo')) return evento({ k: 'accion' });
+          if (s.fase === 'intro' || s.etapa === 3 || (s.etapa === 5 && s.j.sub === 'lanza')) return evento({ k: 'accion' });
+          if (s.etapa === 5 && s.j.sub === 'fuego') return evento({ k: 'carril', i: p.x < ANCHO / 3 ? 0 : p.x < (ANCHO * 2) / 3 ? 1 : 2 });
+          if (s.etapa === 5 && s.j.sub !== 'pedido') return;
           if (dentro(p, CABALLERO_ZONA)) return evento({ k: 'caballero' });
           if (s.etapa === 4 && p.y >= SLOT.y - 4 && p.y <= SLOT.y + SLOT.h + 4)
             for (let i = 0; i < 3; i++) if (p.x >= SLOT.x0 + i * SLOT.paso - 4 && p.x <= SLOT.x0 + i * SLOT.paso + SLOT.w + 4) return evento({ k: 'cliente', i });
@@ -293,7 +365,7 @@ export default function Makis({ config, iniciarPartida, enviarPuntaje }: PropsJu
         }}
         aria-label="Cocina de makis: toca los platos, al caballero o la barra según la etapa"
       />
-      <p className={e.ayudita}>Toca los platos o las teclas 1 2 3 4. Espacio regaña al caballero o frena la barra.</p>
+      <p className={e.ayudita}>Toca los platos o las teclas 1 2 3 4. Espacio regaña al caballero, frena la barra o lanza el maki.</p>
     </section>
   );
 }
@@ -339,7 +411,11 @@ const INSTRUCCIONES: string[][] = [
   ['Llega un cliente con su pedido: lo ves a color en el cuadro.', 'Toca los platos de lo que pide antes de que se acabe su paciencia.', 'Un plato que no pidió le quita paciencia. Si se va, pierdes una vida.'],
   ['Una barra va y viene sin parar.', 'Toca la pantalla (o espacio) cuando la línea blanca esté dentro de lo verde.', 'Si te sales de lo verde o tardas, se deshace el maki y pierdes una vida.'],
   ['Hay 3 mesas a la vez: toca una (o 1, 2, 3) para elegirla.', 'Toca los platos que pide la mesa elegida. Atiende primero a la que tenga menos paciencia.', 'Si el caballero levanta la mano, tócalo antes de que barra el pedido.'],
-  ['Sigue la receta de arriba en orden, de izquierda a derecha, antes de que se acabe el reloj.', 'Si el caballero levanta la mano, tócalo o te borra 3 pasos.', 'Al final enrolla el maki perfecto: la franja verde es muy angosta.'],
+  [
+    'El caballero pide una secuencia de makis: tócala en orden con los platos (o A S D F).',
+    'Luego se pasea de lado a lado: toca o usa espacio para lanzarle el maki. 5 makis y cae.',
+    'Después responde con bolas de fuego: A, S y D (o tocar el carril) levantan un escudo. Cada bola que cae es una vida.',
+  ],
 ];
 
 function empezarEtapa(s: Estado) {
@@ -361,7 +437,7 @@ function manejar(s: Estado, ev: Evento) {
   if (s.fase !== 'juega') return;
   // regañar al caballero antes de que sabotee
   if (ev.k === 'caballero') {
-    if ((s.etapa === 4 || (s.etapa === 5 && s.j.sub === 'receta')) && s.sab.aviso > 0) {
+    if (s.etapa === 4 && s.sab.aviso > 0) {
       s.sab.aviso = 0;
       s.sab.bloqueado = 1;
       s.sab.prox = 5 + Math.random() * 3;
@@ -377,7 +453,12 @@ function manejar(s: Estado, ev: Evento) {
     return;
   }
   if (ev.k === 'accion') {
-    if (s.etapa === 3 || (s.etapa === 5 && s.j.sub === 'rollo')) soltarRollo(s);
+    if (s.etapa === 3) soltarRollo(s);
+    else if (s.etapa === 5) lanzarMaki(s);
+    return;
+  }
+  if (ev.k === 'carril') {
+    escudar(s, ev.i);
     return;
   }
   const i = ev.i;
@@ -427,24 +508,50 @@ function manejar(s: Estado, ev: Evento) {
     }
     return;
   }
-  // etapa 5: seguir la receta en orden
-  if (s.etapa === 5 && s.j.sub === 'receta') {
+  // etapa 5, turno de la persona: repetir el pedido del caballero
+  if (s.etapa === 5 && s.j.sub === 'pedido') {
     pegarDe(s, i);
     const j = s.j;
+    const x = platoX(i) + PLATO.w / 2;
     if (j.receta[j.idx] === i) {
       tocar(SABORES[i].sonido as NombreSonido);
-      acierto(s, platoX(i) + PLATO.w / 2, PLATO.y + 20, SABORES[i].relleno);
+      acierto(s, x, PLATO.y + 20, SABORES[i].relleno);
       j.idx++;
       if (j.idx >= j.receta.length) {
-        j.sub = 'rollo';
+        j.sub = 'lanza';
         j.subT = 0;
-        s.sab.aviso = 0;
-        decir(s, 'Ahora hay que enrollarlo. Perfecto. Qué horror.');
-        s.r.res = null;
-        s.r.ts = 0;
+        j.mov = 0;
+        j.kx = paseo(j);
+        j.lanzado = null;
+        j.res = null;
+        s.destello = 0.1;
+        s.rotulo = { texto: '¡LÁNZALO!', t: 0, color: COLOR.W };
+        tocar('exito');
       }
-    } else perderVida(s, platoX(i) + PLATO.w / 2, PLATO.y + 20);
+    } else {
+      j.idx = 0;
+      perderVida(s, x, PLATO.y + 20);
+    }
   }
+}
+
+/** Tira el maki hacia donde está el caballero justo ahora; llega un instante después, y si se movió, falla. */
+function lanzarMaki(s: Estado) {
+  const j = s.j;
+  if (j.sub !== 'lanza') return;
+  j.lanzado = { dest: j.kx };
+  j.sub = 'vuelo';
+  j.subT = 0;
+  j.res = null;
+  tocar('tic');
+}
+
+function escudar(s: Estado, i: number) {
+  const j = s.j;
+  if (s.etapa !== 5 || j.sub !== 'fuego' || j.enfria[i] > 0) return;
+  j.escudo[i] = 0.3;
+  j.enfria[i] = 0.6;
+  tocar('tic');
 }
 
 function servir(s: Estado, k: number) {
@@ -485,6 +592,10 @@ function soltarRollo(s: Estado) {
 function actualizar(s: Estado, dt: number) {
   s.t += dt;
   s.tf += dt;
+  if (s.congela > 0) {
+    s.congela -= dt;
+    return;
+  }
   s.perdida += dt;
   s.globo.t += dt;
   s.temblor = Math.max(0, s.temblor - dt);
@@ -499,6 +610,12 @@ function actualizar(s: Estado, dt: number) {
   }
   if (s.rotulo) s.rotulo.t += dt;
   s.partículas = avanzar(s.partículas, dt);
+  for (const f of s.textos) f.t += dt;
+  s.textos = s.textos.filter((f) => f.t < 0.9);
+  for (const o of s.ondas) o.t += dt;
+  s.ondas = s.ondas.filter((o) => o.t < o.max);
+  // brasas que suben por la sala del jefe
+  if (s.etapa === 5 && Math.random() < dt * 14) lanzar(s.partículas, rnd(0, ANCHO), ALTO, 1, [COLOR.R, COLOR.Y, COLOR.O], { v: 10, arriba: 40, g: -12, vida: 2.2, tam: 2 });
   if (s.fin) return;
 
   // en las indicaciones el juego espera a que la persona toque para empezar
@@ -508,7 +625,7 @@ function actualizar(s: Estado, dt: number) {
       if (s.etapa >= ETAPAS) {
         s.fin = 'ganada';
         s.cierre = 0;
-        s.rotulo = { texto: '¡PEDIDO LISTO!', t: 0, color: COLOR.Y };
+        s.rotulo = { texto: '¡CABALLERO VENCIDO!', t: 0, color: COLOR.Y };
         tocar('premio');
       } else iniciarEtapa(s, s.etapa + 1);
     }
@@ -624,9 +741,6 @@ function sabotaje(s: Estado, dt: number) {
           cl.paciencia = Math.max(0.5, cl.paciencia - 1.5);
           lanzar(s.partículas, SLOT.x0 + b.objetivo * SLOT.paso + 48, SLOT.y + 24, 18, [COLOR.R, COLOR.Y, COLOR.W], { v: 110, g: 200, vida: 0.7 });
         }
-      } else {
-        s.j.idx = Math.max(0, s.j.idx - 3);
-        lanzar(s.partículas, 160, 118, 18, [COLOR.R, COLOR.Y, COLOR.W], { v: 110, g: 200, vida: 0.7 });
       }
       b.prox = 5 + Math.random() * 3;
     }
@@ -679,27 +793,133 @@ function etapaRollo(s: Estado, dt: number) {
 function etapaJefe(s: Estado, dt: number) {
   const j = s.j;
   j.subT += dt;
-  if (j.sub === 'receta') {
-    j.reloj -= dt;
-    if (j.reloj <= 0) {
-      j.reloj = 14;
-      j.max = 14;
-      perderVida(s, 160, 118);
-      return;
+  for (let i = 0; i < 3; i++) {
+    j.escudo[i] = Math.max(0, j.escudo[i] - dt);
+    j.enfria[i] = Math.max(0, j.enfria[i] - dt);
+  }
+  if (j.sub === 'pedido') {
+    j.kx = 38;
+  } else if (j.sub === 'lanza') {
+    j.mov += dt;
+    j.kx = paseo(j);
+    // si se les pasa el tiempo, el maki se cae solo (sin quitar vida)
+    if (j.subT > LIMITE_LANZA) {
+      j.res = 'mal';
+      j.sub = 'vuelo';
+      j.subT = VUELO + 0.001;
+      decir(s, frase(s.frases.falla, POR_DEFECTO.falla));
+      poner(s, 'caballero_feliz', 1);
     }
-    sabotaje(s, dt);
-  } else if (j.sub === 'rollo') {
-    etapaRollo(s, dt);
-    if (s.r.res === 'ok' && s.r.n >= s.r.total && s.r.resT > 0.8) {
-      j.sub = 'cata';
+  } else if (j.sub === 'vuelo') {
+    if (j.res === null) {
+      j.mov += dt;
+      j.kx = paseo(j);
+      if (j.lanzado) {
+        const q = posMaki(j.lanzado.dest, Math.min(1, j.subT / VUELO));
+        lanzar(s.partículas, q.x, q.y, 2, [COLOR.W, COLOR.Y, COLOR.R], { v: 25, g: 40, vida: 0.35, tam: 2 });
+      }
+      if (j.subT >= VUELO && j.lanzado) resolverLanzamiento(s);
+    } else if (j.subT > 1.3) {
+      j.sub = 'fuego';
       j.subT = 0;
-      decir(s, s.frases.final || POR_DEFECTO.final);
-      poner(s, 'caballero_rosa', 4);
-      tocar('abrir');
+      j.fuegos = [];
+      j.faltan = Math.min(10, 4 + j.ronda);
+      j.sigue = 0.7;
+      j.pausa = 0;
+      j.lanzado = null;
+      decir(s, frase(s.frases.fuego, POR_DEFECTO.fuego));
+      poner(s, 'caballero_espada', 2);
+      s.rotulo = { texto: '¡FUEGO!', t: 0, color: COLOR.R };
+      s.temblor = 0.15;
+      tocar('cuenta');
+    }
+  } else if (j.sub === 'fuego') {
+    j.sigue -= dt;
+    if (j.faltan > 0 && j.sigue <= 0) {
+      const ultimo = j.fuegos.length ? j.fuegos[j.fuegos.length - 1].carril : -1;
+      let carril = Math.floor(Math.random() * 3);
+      if (carril === ultimo && Math.random() < 0.6) carril = (carril + 1 + Math.floor(Math.random() * 2)) % 3;
+      j.fuegos.push({ carril, y: FUEGO.ini });
+      j.faltan--;
+      j.sigue = Math.max(0.5, 0.95 - 0.05 * j.ronda);
+      lanzar(s.partículas, CARRILES[carril], FUEGO.ini, 8, [COLOR.R, COLOR.Y], { v: 50, g: -20, vida: 0.4, tam: 2 });
+      onda(s, CARRILES[carril], FUEGO.ini, COLOR.O, 0.35);
+    }
+    const vel = 120 + 10 * j.ronda;
+    // el caballero echa llamas por las manos
+    if (Math.random() < dt * 30) lanzar(s.partículas, 160 + rnd(-18, 18), 84, 1, [COLOR.R, COLOR.Y], { v: 30, arriba: 50, g: -60, vida: 0.5, tam: 2 });
+    for (const f of j.fuegos) {
+      f.y += vel * dt;
+      if (Math.random() < dt * 40) lanzar(s.partículas, CARRILES[f.carril] + rnd(-4, 4), f.y - 10, 1, [COLOR.R, COLOR.Y, COLOR.O], { v: 15, arriba: -10, g: -40, vida: 0.35, tam: 2 });
+      if (f.y >= FUEGO.bloqueo && j.escudo[f.carril] > 0) {
+        f.y = 9999;
+        lanzar(s.partículas, CARRILES[f.carril], FUEGO.bloqueo, 18, [COLOR.C, COLOR.W, COLOR.Y], { v: 100, g: 120, vida: 0.5 });
+        onda(s, CARRILES[f.carril], FUEGO.bloqueo, COLOR.C);
+        texto(s, CARRILES[f.carril], FUEGO.bloqueo - 6, '¡BLOQUEO!', COLOR.C);
+        tocar('combo');
+      } else if (f.y >= FUEGO.suelo) {
+        f.y = 9999;
+        onda(s, CARRILES[f.carril], FUEGO.suelo, COLOR.R, 0.6);
+        texto(s, CARRILES[f.carril], FUEGO.suelo - 10, '-1', COLOR.R);
+        lanzar(s.partículas, CARRILES[f.carril], FUEGO.suelo, 22, [COLOR.R, COLOR.Y, COLOR.O, COLOR.N], { v: 120, arriba: 60, g: 260, vida: 0.7 });
+        perderVida(s, CARRILES[f.carril], FUEGO.suelo);
+        if (s.fin) return;
+      }
+    }
+    j.fuegos = j.fuegos.filter((f) => f.y < 9000);
+    if (j.faltan === 0 && !j.fuegos.length) {
+      j.pausa += dt;
+      if (j.pausa > 0.8) {
+        j.ronda++;
+        j.sub = 'pedido';
+        j.subT = 0;
+        j.idx = 0;
+        j.receta = recetaJefe(j.golpes);
+        decir(s, frase(s.frases.pedido, POR_DEFECTO.pedido));
+        poner(s, 'caballero_a', 1);
+        s.rotulo = { texto: 'TU TURNO', t: 0, color: COLOR.Y };
+      }
     }
   } else if (j.sub === 'cata') {
     if (Math.random() < dt * 8) lanzar(s.partículas, 40 + rnd(-12, 12), 40, 1, [COLOR.P, COLOR.R], { v: 20, arriba: 40, g: -30, vida: 1, tam: 3 });
-    if (j.subT > 3.6) terminarEtapa(s);
+    if (j.subT > 3.8) terminarEtapa(s);
+  }
+}
+
+function resolverLanzamiento(s: Estado) {
+  const j = s.j;
+  const dest = j.lanzado?.dest ?? j.kx;
+  if (Math.abs(j.kx - dest) <= ACIERTO_LANZA) {
+    j.res = 'ok';
+    j.golpes++;
+    s.temblor = 0.3;
+    s.destello = 0.12;
+    s.congela = 0.09;
+    tocar('golpe');
+    lanzar(s.partículas, j.kx, 66, 34, [COLOR.R, COLOR.Y, COLOR.W, COLOR.E], { v: 150, arriba: 40, g: 200, vida: 0.9 });
+    onda(s, j.kx, 66, COLOR.W, 0.45);
+    onda(s, j.kx, 66, COLOR.Y, 0.6);
+    texto(s, j.kx, 40, j.golpes >= GOLPES ? '¡K.O.!' : '¡GOLPE!', COLOR.Y);
+    if (j.golpes >= GOLPES) {
+      j.sub = 'cata';
+      j.subT = 0;
+      decir(s, s.frases.final || POR_DEFECTO.final);
+      poner(s, 'caballero_rosa', 5);
+      s.rotulo = { texto: '¡K.O.!', t: 0, color: COLOR.Y };
+      lanzar(s.partículas, j.kx, 66, 40, CONFETI, { v: 170, arriba: 70, g: 220, vida: 1.3 });
+      tocar('abrir');
+      return;
+    }
+    decir(s, frase(s.frases.golpe, POR_DEFECTO.golpe));
+    poner(s, 'caballero_niega_centro', 1.2);
+  } else {
+    j.res = 'mal';
+    tocar('error');
+    const d = j.lanzado?.dest ?? j.kx;
+    lanzar(s.partículas, d, 70, 12, [COLOR.W, COLOR.C, COLOR.E], { v: 80, g: 160, vida: 0.5 });
+    texto(s, d, 52, '¡FALLÓ!', COLOR.E);
+    decir(s, frase(s.frases.falla, POR_DEFECTO.falla));
+    poner(s, 'caballero_feliz', 1.2);
   }
 }
 
@@ -874,6 +1094,8 @@ function dibujar(c: CanvasRenderingContext2D, s: Estado) {
   c.fillStyle = COLOR.M;
   for (let y = 172; y < ALTO; y += 20) for (let x = 0; x < ANCHO + 16; x += 4) if ((x + y) % 12 < 8) c.fillRect(x - 8, y, 4, 1);
 
+  if (s.etapa === 5) dibujarSala(c, s);
+
   // etapa y vidas (esquinas de arriba)
   c.fillStyle = COLOR.N;
   c.fillRect(2, 2, 74, 14);
@@ -898,19 +1120,45 @@ function dibujar(c: CanvasRenderingContext2D, s: Estado) {
   // caballero: se queja, sabotea y se pone rosa al probar
   const b = s.sab;
   const avisando = b.aviso > 0;
-  const cata = s.etapa === 5 && s.j.sub === 'cata';
+  const jefe = s.etapa === 5 ? s.j : null;
+  const cata = jefe?.sub === 'cata';
+  const fuego = jefe?.sub === 'fuego';
+  const sinGlobo = jefe?.sub === 'lanza' || jefe?.sub === 'vuelo' || fuego;
   let pose = s.pose?.nombre ?? (Math.floor(s.t * 2) % 2 ? 'caballero_a' : 'caballero_b');
   if (avisando) pose = 'caballero_espada';
   let kx = 38;
   if (s.etapa === 2 && s.entrega > 0) kx = 38 + Math.round(Math.sin((1 - s.entrega / 0.9) * Math.PI) * 70);
-  const tiembla = avisando ? Math.round(Math.sin(s.t * 50) * 2) : 0;
+  if (jefe && (jefe.sub === 'lanza' || jefe.sub === 'vuelo')) kx = Math.round(jefe.kx);
+  if (fuego) kx = 160;
+  const caida = cata && jefe ? Math.min(1, jefe.subT / 0.8) : 0;
+  const tiembla = avisando || fuego ? Math.round(Math.sin(s.t * 50) * 2) : 0;
   c.fillStyle = COLOR.N;
   c.fillRect(kx - 22, 100, 44, 3);
+  if (fuego && jefe) {
+    // aura de fuego que late alrededor del caballero (halo en bandas con corte duro)
+    const lat = 1 + Math.sin(s.t * 9) * 0.12;
+    c.save();
+    c.globalAlpha = 0.18;
+    c.fillStyle = COLOR.R;
+    c.fillRect(kx - Math.round(40 * lat), 28, Math.round(80 * lat), 74);
+    c.fillStyle = COLOR.Y;
+    c.fillRect(kx - Math.round(28 * lat), 38, Math.round(56 * lat), 58);
+    c.restore();
+  }
+  if (jefe && jefe.sub === 'lanza') {
+    // rayitas de velocidad detrás de él
+    const dir = Math.sign(Math.cos(jefe.mov * omega(jefe) - Math.PI / 2)) || 1;
+    c.fillStyle = COLOR.C;
+    for (let k = 0; k < 4; k++) c.fillRect(Math.round(kx - dir * (30 + k * 7 + ((s.t * 90) % 6))), 44 + k * 14, 10 - k * 2, 2);
+  }
+  const parpadeo = !!jefe && jefe.sub === 'vuelo' && jefe.res === 'ok' && jefe.subT < 0.8 && Math.floor(s.t * 24) % 2 === 0;
+  if (!parpadeo) {
   c.save();
-  c.translate(kx + tiembla, 66);
-  c.rotate(cata ? Math.sin(s.t * 6) * 0.05 : avisando ? Math.sin(s.t * 20) * 0.06 : 0);
+  c.translate(kx + tiembla, 66 + Math.round(caida * 22));
+  c.rotate(cata ? -caida * 1.4 : avisando || fuego ? Math.sin(s.t * 20) * 0.06 : 0);
   pintar(c, pose, -32, -32, 2);
   c.restore();
+  }
   if (avisando) {
     c.fillStyle = Math.floor(s.t * 10) % 2 ? COLOR.R : COLOR.Y;
     c.fillRect(kx + 22, 30, 4, 10);
@@ -923,26 +1171,48 @@ function dibujar(c: CanvasRenderingContext2D, s: Estado) {
     }
   }
 
+  // vida del jefe
+  if (jefe) {
+    c.fillStyle = COLOR.N;
+    c.fillRect(92, 2, 136, 16);
+    c.font = '9px "Pixelify Sans", monospace';
+    c.textAlign = 'left';
+    c.fillStyle = COLOR.E;
+    c.fillText('JEFE', 96, 13);
+    for (let i = 0; i < GOLPES; i++) {
+      const viva = i < GOLPES - jefe.golpes;
+      const recien = !viva && i === GOLPES - jefe.golpes && jefe.sub !== 'cata' && jefe.subT < 0.6 && jefe.res === 'ok';
+      c.fillStyle = viva ? COLOR.R : recien && Math.floor(s.t * 20) % 2 ? COLOR.W : COLOR.B;
+      c.fillRect(126 + i * 20, 5, 16, 10);
+      if (viva) {
+        c.fillStyle = COLOR.P;
+        c.fillRect(128 + i * 20, 7, 4, 2);
+      }
+    }
+  }
+
   // globo del caballero, con letras que van saliendo
   const letras = Math.floor(s.globo.t * 55);
   c.font = '11px "Pixelify Sans", monospace';
   const visibles = s.globo.texto.slice(0, letras);
   const ls = lineas(c, s.globo.texto, 214);
   const alto = Math.max(1, ls.length) * 12 + 8;
-  c.fillStyle = COLOR.N;
-  c.fillRect(78, 28, 234, alto + 4);
-  c.fillRect(74, 44, 6, 8);
-  c.fillStyle = COLOR.E;
-  c.fillRect(80, 30, 230, alto);
-  c.fillRect(76, 45, 6, 6);
-  c.fillStyle = COLOR.N;
-  c.textAlign = 'left';
-  let usadas = 0;
-  ls.forEach((l, k) => {
-    const resto = Math.max(0, visibles.length - usadas);
-    c.fillText(l.slice(0, resto), 86, 43 + k * 12);
-    usadas += l.length + 1;
-  });
+  if (!sinGlobo) {
+    c.fillStyle = COLOR.N;
+    c.fillRect(78, 28, 234, alto + 4);
+    c.fillRect(74, 44, 6, 8);
+    c.fillStyle = COLOR.E;
+    c.fillRect(80, 30, 230, alto);
+    c.fillRect(76, 45, 6, 6);
+    c.fillStyle = COLOR.N;
+    c.textAlign = 'left';
+    let usadas = 0;
+    ls.forEach((l, k) => {
+      const resto = Math.max(0, visibles.length - usadas);
+      c.fillText(l.slice(0, resto), 86, 43 + k * 12);
+      usadas += l.length + 1;
+    });
+  }
 
   // contenido de cada etapa
   {
@@ -973,20 +1243,35 @@ function dibujar(c: CanvasRenderingContext2D, s: Estado) {
       c.fillText(`${s.servidos}/${s.total}`, ANCHO - 6, SLOT.y - 6);
     } else dibujarJefe(c, s);
   }
-  if (s.etapa !== 3 && !(s.etapa === 5 && s.j.sub !== 'receta')) for (let i = 0; i < 4; i++) plato(c, i, s);
+  if (s.etapa !== 3 && !(s.etapa === 5 && s.j.sub !== 'pedido')) for (let i = 0; i < 4; i++) plato(c, i, s);
 
   pintarParticulas(c, s.partículas);
+  for (const o of s.ondas) {
+    const k = o.t / o.max;
+    const r = Math.round(6 + k * 42);
+    const g = k < 0.5 ? 3 : 2;
+    c.fillStyle = o.color;
+    c.fillRect(Math.round(o.x) - r, Math.round(o.y) - r, r * 2, g);
+    c.fillRect(Math.round(o.x) - r, Math.round(o.y) + r - g, r * 2, g);
+    c.fillRect(Math.round(o.x) - r, Math.round(o.y) - r, g, r * 2);
+    c.fillRect(Math.round(o.x) + r - g, Math.round(o.y) - r, g, r * 2);
+  }
+  for (const f of s.textos) {
+    const sube = Math.round(f.t * 34);
+    const crece = f.t < 0.12 ? 15 : 12;
+    textoCentrado(c, f.txt, Math.round(f.x), Math.round(f.y) - sube, f.color, crece);
+  }
 
   // indicaciones de la etapa
   if (s.fase === 'intro') panelIndicaciones(c, s);
 
   // rótulo grande, con rebote
-  const rot = s.fase === 'intro' ? null : s.rotulo;
+  const rot = s.fase === 'intro' ? null : s.etapa === 5 && s.fase === 'juega' && !s.fin && s.j.sub !== 'cata' && s.rotulo && s.rotulo.t > 1.1 ? null : s.rotulo;
   if (rot) {
     const k = Math.min(1, rot.t / 0.25);
     const esc = 0.3 + 0.7 * k + Math.sin(k * Math.PI) * 0.4;
     c.save();
-    c.translate(ANCHO / 2, 126);
+    c.translate(ANCHO / 2, s.etapa === 5 && s.fase === 'juega' && !s.fin ? 176 : 126);
     c.scale(esc, esc);
     c.font = '22px "Pixelify Sans", monospace';
     c.textAlign = 'center';
@@ -997,6 +1282,13 @@ function dibujar(c: CanvasRenderingContext2D, s: Estado) {
     c.restore();
   }
 
+  if (s.etapa === 5 && s.vidas === 1 && !s.fin && Math.floor(s.t * 3) % 2 === 0) {
+    c.fillStyle = COLOR.R;
+    c.fillRect(0, 0, ANCHO, 2);
+    c.fillRect(0, ALTO - 2, ANCHO, 2);
+    c.fillRect(0, 0, 2, ALTO);
+    c.fillRect(ANCHO - 2, 0, 2, ALTO);
+  }
   if (s.destello > 0) {
     c.fillStyle = COLOR.W;
     c.fillRect(0, 0, ANCHO, 3);
@@ -1078,9 +1370,89 @@ function dibujarRollo(c: CanvasRenderingContext2D, s: Estado) {
   c.fillText(r.res === 'mal' ? '¡Se deshizo!' : r.res === 'ok' ? '¡Bien enrollado!' : 'Suelta en lo verde: toca o usa espacio', ANCHO / 2, 214);
 }
 
+/** La sala del jefe: muro de piedra, antorchas que parpadean y suelo de losas. */
+function dibujarSala(c: CanvasRenderingContext2D, s: Estado) {
+  c.fillStyle = COLOR.N;
+  c.fillRect(-8, -8, ANCHO + 16, ALTO + 16);
+  // muro de ladrillos
+  for (let fila = 0; fila < 12; fila++) {
+    const y = 6 + fila * 11;
+    for (let x = (fila % 2) * -12 - 8; x < ANCHO + 8; x += 24) {
+      c.fillStyle = (fila + Math.floor(x / 24)) % 5 === 0 ? COLOR.N : COLOR.A;
+      c.fillRect(x + 1, y, 22, 9);
+    }
+  }
+  // suelo de losas con perspectiva
+  c.fillStyle = COLOR.N;
+  c.fillRect(-8, 144, ANCHO + 16, ALTO);
+  for (let y = 146; y < ALTO; y += 20) {
+    for (let x = -8; x < ANCHO + 16; x += 40) {
+      c.fillStyle = COLOR.A;
+      c.fillRect(x + (Math.floor(y / 20) % 2) * 20, y, 38, 17);
+    }
+  }
+  // antorchas
+  for (const tx of [16, ANCHO - 16]) {
+    const f = Math.floor(s.t * 10) % 3;
+    c.save();
+    c.globalAlpha = 0.1;
+    c.fillStyle = COLOR.Y;
+    c.fillRect(tx - 44, 40, 88, 100);
+    c.fillRect(tx - 30, 52, 60, 76);
+    c.restore();
+    c.fillStyle = COLOR.N;
+    c.fillRect(tx - 3, 78, 6, 44);
+    c.fillStyle = COLOR.M;
+    c.fillRect(tx - 2, 80, 4, 40);
+    c.fillStyle = COLOR.K;
+    c.fillRect(tx - 5, 74, 10, 8);
+    c.fillStyle = COLOR.N;
+    c.fillRect(tx - 7, 58 - f, 14, 18);
+    c.fillStyle = COLOR.R;
+    c.fillRect(tx - 5, 60 - f, 10, 14);
+    c.fillRect(tx - 2, 54 - f * 2, 4, 8);
+    c.fillStyle = COLOR.Y;
+    c.fillRect(tx - 3, 64 - f, 6, 9);
+    c.fillStyle = COLOR.W;
+    c.fillRect(tx - 1, 68 - f, 2, 4);
+  }
+  // en el turno del caballero la sala se tiñe de rojo, a bandas
+  if (s.j.sub === 'fuego') {
+    c.save();
+    c.globalAlpha = 0.08 + 0.04 * Math.sin(s.t * 8);
+    c.fillStyle = COLOR.R;
+    c.fillRect(0, 0, ANCHO, ALTO);
+    c.restore();
+  }
+}
+
+function textoCentrado(c: CanvasRenderingContext2D, texto: string, x: number, y: number, color: string, px = 11) {
+  c.font = `${px}px "Pixelify Sans", monospace`;
+  c.textAlign = 'center';
+  c.fillStyle = COLOR.N;
+  c.fillText(texto, x + 1, y + 1);
+  c.fillStyle = color;
+  c.fillText(texto, x, y);
+}
+
+/** Una bola de fuego pixelada que cae, con llama que parpadea. */
+function bolaFuego(c: CanvasRenderingContext2D, x: number, y: number, t: number) {
+  const k = Math.floor(t * 12) % 2;
+  c.fillStyle = COLOR.N;
+  c.fillRect(x - 9, y - 9, 18, 18);
+  c.fillStyle = COLOR.R;
+  c.fillRect(x - 7, y - 7, 14, 14);
+  c.fillRect(x - 3, y - 15 - k * 2, 6, 8);
+  c.fillStyle = COLOR.Y;
+  c.fillRect(x - 5, y - 5, 10, 10);
+  c.fillRect(x - 2, y - 12 - k * 2, 4, 6);
+  c.fillStyle = COLOR.W;
+  c.fillRect(x - 2, y - 2, 4, 4);
+}
+
 function dibujarJefe(c: CanvasRenderingContext2D, s: Estado) {
   const j = s.j;
-  if (j.sub === 'receta') {
+  if (j.sub === 'pedido') {
     const n = j.receta.length;
     const x0 = ANCHO / 2 - ((n - 1) * 24) / 2;
     c.fillStyle = COLOR.N;
@@ -1095,33 +1467,93 @@ function dibujarJefe(c: CanvasRenderingContext2D, s: Estado) {
         c.fillRect(cx - 4, 126, 8, 3);
       }
     }
-    // reloj
-    const q = Math.max(0, j.reloj / j.max);
-    c.fillStyle = COLOR.N;
-    c.fillRect(19, 134, 282, 6);
-    c.fillStyle = q < 0.3 && Math.floor(s.t * 8) % 2 ? COLOR.R : COLOR.Y;
-    c.fillRect(20, 135, Math.round(280 * Math.min(1, q)), 4);
-    if (s.sab.aviso > 0) {
-      c.fillStyle = Math.floor(s.t * 10) % 2 ? COLOR.R : COLOR.Y;
-      c.font = '10px "Pixelify Sans", monospace';
-      c.textAlign = 'center';
-      c.fillText('¡Tócalo antes de que barra la receta!', ANCHO / 2, 98);
-    }
-  } else if (j.sub === 'rollo') {
-    dibujarRollo(c, s);
-  } else {
-    // cata: el maki perfecto en un plato grande, con brillos
+    textoCentrado(c, 'Repite el pedido con los platos', ANCHO / 2, 142, COLOR.E, 10);
+  } else if (j.sub === 'lanza' || j.sub === 'vuelo') {
+    // el maki en la mano, listo para tirarlo
     const cx = ANCHO / 2;
+    const l = j.lanzado;
+    if (l && j.sub === 'vuelo' && j.res === null) {
+      const p = Math.min(1, j.subT / VUELO);
+      const q = posMaki(l.dest, p);
+      c.save();
+      c.translate(Math.round(q.x), Math.round(q.y));
+      c.rotate(p * Math.PI * 4);
+      miniMaki(c, 0, 0, j.receta[0], false, 10 - Math.round(p * 3));
+      c.restore();
+    } else if (!l) {
+      const flota = Math.round(Math.sin(s.t * 5) * 2);
+      c.fillStyle = Math.floor(s.t * 6) % 2 ? COLOR.Y : COLOR.W;
+      for (const [dx, dy] of [[-18, -6], [18, -10], [0, -20]]) c.fillRect(cx + dx, 200 + dy + flota, 2, 2);
+      miniMaki(c, cx, 200 + flota, j.receta[0], false, 10);
+    }
     c.fillStyle = COLOR.N;
-    c.fillRect(cx - 40, 168, 80, 14);
-    c.fillStyle = COLOR.E;
-    c.fillRect(cx - 38, 166, 76, 12);
-    miniMaki(c, cx, 156 - Math.round(Math.abs(Math.sin(s.t * 3)) * 3), 0, false);
+    c.fillRect(cx - 30, 214, 60, 4);
+    if (j.sub === 'lanza') {
+      const q = Math.max(0, 1 - j.subT / LIMITE_LANZA);
+      c.fillStyle = COLOR.N;
+      c.fillRect(19, 232, 282, 6);
+      c.fillStyle = q < 0.3 && Math.floor(s.t * 8) % 2 ? COLOR.R : COLOR.Y;
+      c.fillRect(20, 233, Math.round(280 * q), 4);
+      textoCentrado(c, '¡Lánzalo! Toca o usa espacio', ANCHO / 2, 226, COLOR.W, 11);
+    } else if (j.res) textoCentrado(c, j.res === 'ok' ? '¡Le diste!' : '¡Falló!', ANCHO / 2, 150, j.res === 'ok' ? COLOR.Y : COLOR.R, 18);
+  } else if (j.sub === 'fuego') {
+    for (let i = 0; i < 3; i++) {
+      const x = CARRILES[i];
+      // carril con rayitas, línea de peligro y tecla
+      c.fillStyle = COLOR.B;
+      for (let y = FUEGO.ini + 4; y < 205; y += 8) {
+        c.fillRect(x - 26, y, 2, 4);
+        c.fillRect(x + 24, y, 2, 4);
+      }
+      if (j.fuegos.some((f) => f.carril === i)) {
+        c.save();
+        c.globalAlpha = 0.14;
+        c.fillStyle = COLOR.R;
+        c.fillRect(x - 24, FUEGO.ini, 48, 102);
+        c.restore();
+      }
+      c.fillStyle = COLOR.R;
+      for (let dx = -26; dx < 26; dx += 8) c.fillRect(x + dx, FUEGO.suelo + 6, 4, 2);
+      const lista = j.enfria[i] <= 0;
+      c.fillStyle = COLOR.N;
+      c.fillRect(x - 14, 212, 28, 22);
+      c.fillStyle = j.escudo[i] > 0 ? COLOR.W : lista ? COLOR.C : COLOR.B;
+      c.fillRect(x - 12, 214, 24, 18);
+      c.font = '14px "Pixelify Sans", monospace';
+      c.textAlign = 'center';
+      c.fillStyle = COLOR.N;
+      c.fillText('ASD'[i], x, 228);
+      if (j.escudo[i] > 0) {
+        // escudo activo
+        c.fillStyle = COLOR.N;
+        c.fillRect(x - 25, 170, 50, 12);
+        c.fillRect(x - 19, 164, 38, 8);
+        c.fillStyle = COLOR.C;
+        c.fillRect(x - 23, 172, 46, 8);
+        c.fillRect(x - 17, 166, 34, 6);
+        c.fillStyle = COLOR.W;
+        c.fillRect(x - 15, 168, 14, 2);
+      }
+    }
+    for (const f of j.fuegos) bolaFuego(c, CARRILES[f.carril], Math.round(f.y), s.t);
+  } else {
+    // cae vencido: rayos que giran y estrellitas
+    const cx = 38;
+    c.save();
+    c.globalAlpha = 0.18;
+    c.fillStyle = COLOR.Y;
+    c.translate(cx, 90);
+    for (let k = 0; k < 8; k++) {
+      c.save();
+      c.rotate(s.t * 0.8 + (k * Math.PI) / 4);
+      c.fillRect(10, -3, 90, 6);
+      c.restore();
+    }
+    c.restore();
     c.fillStyle = Math.floor(s.t * 6) % 2 ? COLOR.Y : COLOR.W;
-    for (const [dx, dy] of [[-22, -8], [22, -6], [0, -22]]) c.fillRect(cx + dx, 150 + dy, 3, 3);
+    for (const [dx, dy] of [[-22, -8], [22, -6], [0, -22]]) c.fillRect(cx + dx, 80 + dy, 3, 3);
   }
 }
-
 
 function panelIndicaciones(c: CanvasRenderingContext2D, s: Estado) {
   const x = 12;
