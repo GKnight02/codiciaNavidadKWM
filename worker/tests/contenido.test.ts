@@ -46,7 +46,7 @@ describe('docs/CONTENIDO.md', () => {
   });
 
   it('la migración generada está al día con CONTENIDO.md', () => {
-    const migracion = readFileSync(join(raiz, 'migrations/0008_premios_chifles.sql'), 'utf8');
+    const migracion = readFileSync(join(raiz, 'migrations/0010_escudo_una_vida.sql'), 'utf8');
     expect(migracion.replace(/\r\n/g, '\n')).toBe(aSql(dias));
   });
 

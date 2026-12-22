@@ -18,7 +18,7 @@ const DIRS = [
   { nombre: 'abajo', dx: 0, dy: 1, origen: { x: 160, y: 226 } },
   { nombre: 'izquierda', dx: -1, dy: 0, origen: { x: 28, y: 132 } },
 ] as const;
-const DURA_ESCUDO = 0.95; // el escudo se baja solo: hay que subirlo en el momento justo
+const DURA_ESCUDO = 0.6; // el escudo se baja solo: hay que subirlo en el momento justo
 const VENTANA = [0.6, 0.95]; // tramo del recorrido en que el escudo desvía el rayo
 
 type Rayo = { dir: number; p: number; dur: number; rapido: boolean; rebota: number; resuelto: boolean };
@@ -53,7 +53,7 @@ type Estado = {
  */
 export default function Escudo({ config, iniciarPartida, enviarPuntaje }: PropsJuego<Config>) {
   const duracion = config.duracion_seg;
-  const maxVidas = config.vidas ?? 3;
+  const maxVidas = config.vidas ?? 1;
   const { partida, empezar, pidiendo, error } = usePartida(iniciarPartida);
   const [jugando, setJugando] = useState(false);
   const [hud, setHud] = useState({ t: 0, vidas: maxVidas, racha: 0 });
@@ -139,9 +139,11 @@ export default function Escudo({ config, iniciarPartida, enviarPuntaje }: PropsJ
           enunciado={config.enunciado}
           reglas={[
             'Flechas, WASD o toca el lado del que viene el rayo para subir el escudo hacia allá.',
-            'El escudo se baja solo en cerca de un segundo: súbelo cuando el rayo ya esté llegando.',
+            'El escudo se baja solo en menos de un segundo: súbelo cuando el rayo ya esté llegando.',
             'Los rayos desviados se devuelven y revientan al dron.',
-            `Aguanta ${duracion} segundos. Cada rayo que te pega te quita una de tus ${maxVidas} vidas.`,
+            maxVidas === 1
+              ? `Aguanta ${duracion} segundos. Solo tienes una vida: si te pega un rayo, se acabó.`
+              : `Aguanta ${duracion} segundos. Cada rayo que te pega te quita una de tus ${maxVidas} vidas.`,
           ]}
           boton="Escudo arriba"
           pidiendo={pidiendo}
@@ -182,7 +184,7 @@ export default function Escudo({ config, iniciarPartida, enviarPuntaje }: PropsJ
         }}
         aria-label="Azotea de la ciudad: toca el lado del que viene el rayo para subir el escudo"
       />
-      <p className={e.ayudita}>Flechas, WASD o toca el lado del rayo. El escudo dura casi un segundo.</p>
+      <p className={e.ayudita}>Flechas, WASD o toca el lado del rayo. El escudo dura menos de un segundo.</p>
     </section>
   );
 }
@@ -217,7 +219,7 @@ function actualizar(s: Estado, dt: number, azar: () => number) {
       // ráfaga: dos del mismo lado, separados un instante
       s.cola.push({ en: 0.6, dir, rapido: false });
     }
-    s.proximo = 1.55 - prog * 0.4 + azar() * 0.35;
+    s.proximo = 0.95 - prog * 0.2 + azar() * 0.2;
   }
   for (const q of s.cola) q.en -= dt;
   for (const q of s.cola.filter((x) => x.en <= 0)) {

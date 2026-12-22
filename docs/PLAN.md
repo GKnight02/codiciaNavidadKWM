@@ -22,7 +22,7 @@ caballero oscuro (yelmo cerrado, nunca se le ve la cara) entrega una «codicia»
 |---|---|---|---|
 | `penales` | Mira que se mueve + barra de fuerza; el arquero aprende tu lado | 5 de 5 seguidos | partida de un uso, ≥ 12,5 s reales, máx. 5 |
 | `michi` | La gata blanca de moño rosa y gafas esquiva perros que la quieren dejar en la esquina | sobrevivir 70 s | partida de un uso, ≥ 70 s reales, máx. segundos transcurridos |
-| `escudo` (día 8) | Escudo de héroe contra rayos de 4 drones; se baja solo | aguantar 40 s con 3 vidas | partida de un uso, ≥ 40 s reales, máx. 1 punto por segundo |
+| `escudo` (día 8) | Escudo de héroe contra rayos de 4 drones; se baja solo | aguantar 60 s con 1 vida | partida de un uso, ≥ 60 s reales, máx. 1 punto por segundo |
 | `trivia` (sin usar) | Marvel, 12 s por pregunta | 10 aciertos, 1 error perdonado | el servidor manda una pregunta a la vez y guarda la respuesta |
 | `engano` | Frases (¿verdad o engaño?) y trilero; cada error es una lata de Mike's y marea más | 8 aciertos antes de la 4.ª lata | igual que trivia; el trile lo sortea el servidor |
 | `esquiva` | Latas de Mike's de mango caen con sombra de aviso; cada golpe es un trago, 3 y pierdes | aguantar 45 s | partida de un uso, ≥ 45 s reales, máx. segundos transcurridos |

@@ -13,7 +13,7 @@ Navidad, difíciles. Si los gana, el caballero oscuro tiene que cumplir una codi
 | 20 dic · media | Ritmo de cascabeles: 40 de 56 notas | 3 helados de menos de 5 soles |
 | 21 dic | Penales contra el arquero oscuro: 5 de 5 | 3 anticuchos |
 | 22 dic | La michi no se queda en la esquina: 70 s esquivando perros | Una cosa a elección de la tienda |
-| 23 dic | El escudo del héroe: desviar rayos de drones, 40 s con 3 vidas | 6 alitas |
+| 23 dic | El escudo del héroe: desviar rayos de drones, 60 s con 1 vida | 6 alitas |
 | 24 dic | Ni una Mike's: esquiva las latas que lanza el caballero (45 s, 3 tragos) | Una pizza |
 | 25 dic | El pedido de makis: repite de memoria la secuencia (9 rondas, 3 vidas) | Un pedido de makis |
 

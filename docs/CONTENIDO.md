@@ -271,7 +271,7 @@ Hay `notas` notas en total y necesitas `puntaje_min`. Cada acierto suena en la e
 
 El escudo del héroe: cuatro drones del villano disparan rayos desde arriba, abajo y los costados de una azotea. Se sube el escudo
 hacia donde viene cada rayo (flechas, WASD o tocando ese lado) y se baja solo en menos de un segundo, así que hay que subirlo a tiempo.
-Los rayos desviados vuelven y revientan al dron. Gana quien aguanta `duracion_seg` segundos con 3 vidas.
+Los rayos desviados vuelven y revientan al dron. Gana quien aguanta `duracion_seg` segundos con 1 sola vida.
 
 ```json
 {
@@ -279,12 +279,12 @@ Los rayos desviados vuelven y revientan al dron. Gana quien aguanta `duracion_se
   "titulo": "El escudo del héroe",
   "tipo": "escudo",
   "config": {
-    "enunciado": "Los drones del villano disparan desde los cuatro lados de la azotea. Sube el escudo hacia donde viene cada rayo, pero ojo: se baja solo. Aguanta 40 segundos con 3 vidas.",
-    "duracion_seg": 40,
-    "vidas": 3
+    "enunciado": "Los drones del villano disparan desde los cuatro lados de la azotea. Sube el escudo hacia donde viene cada rayo, pero ojo: se baja solo. Aguanta 60 segundos con una sola vida.",
+    "duracion_seg": 60,
+    "vidas": 1
   },
   "respuestas": null,
-  "puntaje_min": 40,
+  "puntaje_min": 60,
   "pistas": [
     "No subas el escudo apenas dispara el dron: espera a que el rayo esté cerca, porque el escudo dura menos de un segundo.",
     "Cuando vienen dos rayos seguidos, mira de dónde sale el segundo mientras desvías el primero."
